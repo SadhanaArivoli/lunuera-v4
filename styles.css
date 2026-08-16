@@ -1260,3 +1260,21 @@ html.higher-contrast .guide-conversation,html.higher-contrast .guide-mode-rail,h
   .home-index-trail{z-index:1;margin-top:48px}
   .home-module-journal,.home-module-kit,.home-module-research,.home-index-trail{position:relative;top:0;transform:none}
 }
+
+/* Calmer homepage hierarchy: fewer oversized elements competing at once */
+@media(min-width:1101px){
+  .home-canvas{gap:14px;padding-top:34px}
+  .home-intro{padding-top:10px;padding-right:46px}
+  .home-intro h1{max-width:520px;margin-top:.32em;font-size:clamp(58px,4.7vw,76px);line-height:.91}
+  .home-intro .home-lede{max-width:46ch;font-size:15px;line-height:1.58}
+  .home-definition{gap:6px;margin-top:15px}
+  .home-definition>div{padding:8px 10px}
+  .home-tool-guide{gap:6px;padding:16px 18px;border-radius:18px;box-shadow:0 16px 38px -34px rgba(48,75,82,.3)}
+  .home-tool-guide header{margin-bottom:3px}
+  .home-tool-guide header p{font-size:22px}
+  .home-tool-guide header span{font-size:10px}
+  .home-tool-guide button{min-height:51px;border-radius:10px;padding:7px 9px}
+  .home-tool-guide button>span{width:21px;height:21px}
+  .home-tool-guide button strong{font-size:11.5px}
+  .home-tool-guide button small{font-size:8.5px}
+}
