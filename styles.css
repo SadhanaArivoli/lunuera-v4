@@ -1265,10 +1265,14 @@ html.higher-contrast .guide-conversation,html.higher-contrast .guide-mode-rail,h
 @media(min-width:1101px){
   .home-canvas{gap:14px;padding-top:34px}
   .home-intro{padding-top:10px;padding-right:46px}
-  .home-intro h1{max-width:520px;margin-top:.32em;font-size:clamp(58px,4.7vw,76px);line-height:.91}
-  .home-intro .home-lede{max-width:46ch;font-size:15px;line-height:1.58}
+  .home-intro h1{max-width:540px;margin:.42em 0 .38em;font-size:clamp(50px,3.4vw,56px);line-height:.94;letter-spacing:-.045em}
+  .home-intro .home-lede{max-width:45ch;font-size:14px;line-height:1.55}
   .home-definition{gap:6px;margin-top:15px}
-  .home-definition>div{padding:8px 10px}
+  .home-definition>div{grid-template-columns:21px 1fr;gap:7px;padding:7px 9px}
+  .home-definition span{width:20px;height:20px;font-size:9px}
+  .home-definition p{font-size:10.5px;line-height:1.42}
+  .home-purpose{flex-wrap:nowrap;gap:5px;margin-top:12px}
+  .home-purpose span{padding:5px 7px;font-size:8px;letter-spacing:.035em;white-space:nowrap}
   .home-tool-guide{gap:6px;padding:16px 18px;border-radius:18px;box-shadow:0 16px 38px -34px rgba(48,75,82,.3)}
   .home-tool-guide header{margin-bottom:3px}
   .home-tool-guide header p{font-size:22px}
