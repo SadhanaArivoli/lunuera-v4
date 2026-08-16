@@ -1286,3 +1286,9 @@ html.higher-contrast .guide-conversation,html.higher-contrast .guide-mode-rail,h
 @media(min-width:1500px){
   .home-tool-guide{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
+
+/* Give each homepage tool its own visual breathing room. */
+@media(min-width:1101px){
+  .home-tool-guide{column-gap:12px;row-gap:10px;padding:18px 20px}
+  .home-tool-guide header{margin-bottom:5px}
+}
