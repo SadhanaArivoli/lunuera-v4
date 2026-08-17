@@ -848,6 +848,11 @@ function parents() {
     ["Task initiation", "Difficulty starting is not proof of laziness or defiance.", ["Reveal hidden steps.", "Offer a starting bridge.", "Check whether the task, timing, or environment is the barrier."]],
   ];
   return experienceShell("parents", "parents-h", "For parents & supporters", "Understand the person, not manage the behavior", "Centered on understanding, consent, and practical support.", `
+    <a class="parent-school-guide" href="504iep.html">
+      <span>School support guide</span>
+      <strong>IEPs and 504 Plans for an Autistic Child</strong>
+      <small>Open the separate parent guide →</small>
+    </a>
     <div class="parent-clipboard">
       <div class="clipboard-clip" aria-hidden="true"><span></span></div>
       <div class="clipboard-paper">

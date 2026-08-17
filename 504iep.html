@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>School Support Guide</title>
+  </head>
+  <body>
+    <p>Opening the School Support Guide…</p>
+    <script>
+      fetch("504iep")
+        .then(response => {
+          if (!response.ok) throw new Error("The guide could not be loaded.");
+          return response.text();
+        })
+        .then(source => {
+          document.open();
+          document.write(source);
+          document.close();
+        })
+        .catch(() => {
+          document.body.innerHTML = '<p>The School Support Guide could not be opened. <a href="./#parents">Return to Luneura</a></p>';
+        });
+    </script>
+  </body>
+</html>
