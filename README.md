@@ -8,7 +8,7 @@ Luneura does not diagnose, treat, or replace professional care. It is a support 
 
 This is an **ASDRP** project conducted under the **Sahar Jahanikia Lab**.
 
-**Editors:** Sadhana, Lorem Ipsum, Lorem Ipsum
+**Editors:** Sadhana Arivoli, Lorem Ipsum, Lorem Ipsum
 
 ## What's inside
 

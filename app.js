@@ -1179,6 +1179,47 @@ function experienceShell(place, id, kicker, title, description, panel, extraClas
 }
 
 // ---- Home: a completely new editorial composition, not a room ---------------------
+const HOME_TOUR_STEPS = [
+  { title: "Welcome to Luneura", body: "A private, interactive space to understand yourself, find what helps, and keep useful things close. It is not a diagnosis, and it does not replace professional care." },
+  { title: "Journal", route: "journal", body: "Write privately, whenever you want. Entries stay on this device — nothing is shared automatically." },
+  { title: "Support kit", route: "coping", body: "Try different supports, record what actually helped, and build a kit that's genuinely yours." },
+  { title: "Communicate", route: "communicate", body: "Prepare words in advance for moments that are hard to explain in the moment." },
+  { title: "Calm reset", route: "reset", body: "A guided way to step back when things feel like a lot. Nothing is forced, and you can stop anytime." },
+  { title: "Plan", route: "plan", body: "Sort what's actually happening into Now, Later, and Not Today — not an overwhelming to-do list." },
+  { title: "Understand", route: "understand", body: "Plain-language explanations of common autistic experiences, without labels or checklists." },
+  { title: "Evidence", route: "research", body: "Real, cited research on autism — what's known, what isn't, and where it came from." },
+  { title: "Notice patterns", route: "assessment", body: "A reflective set of questions about yourself — never a score, a diagnosis, or a percentage." },
+  { title: "Stories", route: "stories", body: "First-person perspectives from other autistic people, clearly labeled as editorial, not case studies." },
+  { title: "Resources", route: "resources", body: "A curated list of outside organizations and support — including where to go for urgent help." },
+  { title: "Parents & supporters", route: "parents", body: "Guidance for the people around you — observing and asking, rather than assuming." },
+  { title: "My Luneura", route: "profile", body: "Everything you choose to keep — journal pages, kit items, plans — lives together in your own private scrapbook." },
+  { title: "Trust", route: "trust", body: "How Luneura works: what's local, what's cited, what's not medical advice, and what to do in a crisis." },
+  { title: "That's everything", body: "Explore in any order — nothing here needs to be finished, and nothing is required." },
+];
+let homeTourOpen = false;
+let homeTourStep = 0;
+function homeTourModal() {
+  const step = HOME_TOUR_STEPS[homeTourStep];
+  const last = homeTourStep === HOME_TOUR_STEPS.length - 1;
+  return `<div class="home-tour-overlay">
+    <div class="home-tour-card" role="dialog" aria-modal="true" aria-labelledby="home-tour-title">
+      <button class="home-tour-close" data-action="home-tour-close" aria-label="Close tour">×</button>
+      <p class="home-tour-step-label">Step ${homeTourStep + 1} of ${HOME_TOUR_STEPS.length}</p>
+      <h2 id="home-tour-title" tabindex="-1">${step.title}</h2>
+      <p>${step.body}</p>
+      ${step.route ? `<button class="home-tour-goto" data-action="home-tour-goto" data-tour-route="${step.route}">Go to this page →</button>` : ""}
+      <div class="home-tour-dots" aria-hidden="true">${HOME_TOUR_STEPS.map((_, i) => `<i class="${i === homeTourStep ? "is-active" : ""}"></i>`).join("")}</div>
+      <div class="home-tour-actions">
+        <button class="text-action" data-action="home-tour-close">Skip</button>
+        <div>
+          ${homeTourStep > 0 ? `<button data-action="home-tour-prev">← Back</button>` : ""}
+          ${last ? `<button class="primary" data-action="home-tour-close">Get started →</button>` : `<button class="primary" data-action="home-tour-next">Next →</button>`}
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
 function home() {
   const bookSettings = scrapbookSettings();
   const entries = journalEntries().slice().sort((a, b) => new Date(b.date) - new Date(a.date));
@@ -1200,7 +1241,7 @@ function home() {
     <div class="home-canvas">
       <div class="home-intro">
         <p class="exp-kicker">Private support for autistic girls and women</p>
-        <h1 id="home-h"><span>Understand yourself.</span><br>Find what helps.</h1>
+        <h1 id="home-h" tabindex="-1"><span>Understand yourself.</span><br>Find what helps.</h1>
         <p class="home-lede"><strong>Luneura is a private self-support website.</strong> Use its interactive tools to notice your patterns, cope with overwhelm, prepare what to say, and organize everyday life in a way that works for you.</p>
         <div class="home-definition" aria-label="What Luneura is and is not">
           <div><span aria-hidden="true">✓</span><p><strong>It is</strong> a place to journal, plan, make communication cards, build a coping kit, read research, and find outside support.</p></div>
@@ -1217,28 +1258,25 @@ function home() {
             <span class="home-book-title" id="home-book-title">${escapeHTML(bookSettings.title)}</span>
             <strong>${escapeHTML(bookSettings.subtitle)}</strong>
             <small>${entries.length} journal ${entries.length===1?"entry":"entries"} · ${kit.length} kit ${kit.length===1?"item":"items"}${planText?" · plan started":""}</small>
-            ${["Planner","Journal","Supports","Flashcards","Saved","Noticed","Share"].map((label,i)=>`<i class="home-book-tab" style="--tab-i:${i}">${label}</i>`).join("")}
+            ${["Planner","Supports","Journal","More"].map((label,i)=>`<i class="home-book-tab" style="--tab-i:${i}">${label}</i>`).join("")}
           </button>
           <button class="home-open-book" data-route="profile">Open My Luneura →</button>
         </div>
-        <svg class="home-book-connectors" viewBox="0 0 760 520" preserveAspectRatio="none" aria-hidden="true"><path d="M390 120 C470 120 480 74 535 74"/><path d="M405 250 C470 250 480 256 535 256"/><path d="M390 380 C470 380 480 438 535 438"/></svg>
+        <svg class="home-book-connectors" aria-hidden="true"></svg>
         <div class="home-book-previews" aria-label="A preview of what your scrapbook can contain">
           <button class="hm-peek-card hm-peek-plan" data-route="plan">
-            ${plannerPeek.example ? `<span class="hm-peek-tag">Example preview</span>` : `<span class="hm-peek-tag is-yours">Your saved data</span>`}
-            <h3>Planner</h3>
+            <div class="hm-peek-head"><h3>Planner</h3>${plannerPeek.example ? `<span class="hm-peek-tag">Example preview</span>` : `<span class="hm-peek-tag is-yours">Your saved data</span>`}</div>
             <div class="hm-mini-calendar" aria-hidden="true"><b>M</b><b>T</b><b>W</b><b>T</b><b>F</b><i></i><i></i><i class="has-note"></i><i></i><i></i></div>
             <p>${escapeHTML(plannerPeek.text.slice(0, 92))}${plannerPeek.text.length>92?"…":""}</p>
             <small>${plannerPeek.meta}</small>
           </button>
           <button class="hm-peek-card hm-peek-kit" data-route="coping">
-            ${kitPeek.example ? `<span class="hm-peek-tag">Example preview</span>` : `<span class="hm-peek-tag is-yours">Your saved data</span>`}
-            <h3>Support kit</h3>
+            <div class="hm-peek-head"><h3>Support kit</h3>${kitPeek.example ? `<span class="hm-peek-tag">Example preview</span>` : `<span class="hm-peek-tag is-yours">Your saved data</span>`}</div>
             <ul>${kitPeek.items.map(name => `<li>${escapeHTML(name)}</li>`).join("")}</ul>
             <small>${kitPeek.meta}</small>
           </button>
           <button class="hm-peek-card hm-peek-journal" data-route="journal">
-            ${journalPeek.example ? `<span class="hm-peek-tag">Example preview</span>` : `<span class="hm-peek-tag is-yours">Your saved data</span>`}
-            <h3>Journal</h3>
+            <div class="hm-peek-head"><h3>Journal</h3>${journalPeek.example ? `<span class="hm-peek-tag">Example preview</span>` : `<span class="hm-peek-tag is-yours">Your saved data</span>`}</div>
             <p>${escapeHTML(journalPeek.text.slice(0, 100))}${journalPeek.text.length > 100 ? "…" : ""}</p>
             <small>${journalPeek.meta}</small>
           </button>
@@ -1246,6 +1284,7 @@ function home() {
         <nav class="home-book-more" aria-label="More pages inside My Luneura"><span>Also inside your book</span><button data-route="communicate">Flashcards</button><button data-route="profile">Saved</button><button data-route="assessment">Noticed</button><button data-route="profile">Share</button></nav>
       </section>
     </div>
+    ${homeTourOpen ? homeTourModal() : ""}
   </section>`;
 }
 
@@ -1287,6 +1326,40 @@ function enhanceScrapbook(){
 const scrapbookEnhancerObserver=new MutationObserver(()=>{if(currentRoute==="profile")enhanceScrapbook();});
 scrapbookEnhancerObserver.observe(main,{childList:true,subtree:true});
 
+function enhanceHomeConnectors(){
+  const svg=main.querySelector(".home-book-connectors");
+  const tabs=main.querySelectorAll(".home-book-tab");
+  const cards=main.querySelectorAll(".home-book-previews .hm-peek-card");
+  if(!svg||!tabs.length||!cards.length)return;
+  const svgRect=svg.getBoundingClientRect();
+  if(svgRect.width<1||svgRect.height<1)return;
+  svg.setAttribute("viewBox",`0 0 ${svgRect.width} ${svgRect.height}`);
+  const paths=[];
+  tabs.forEach((tab,i)=>{
+    const card=cards[i];
+    if(!card)return;
+    const tabRect=tab.getBoundingClientRect(),cardRect=card.getBoundingClientRect();
+    const x1=tabRect.right-svgRect.left,y1=tabRect.top+tabRect.height/2-svgRect.top;
+    const x2=cardRect.left-svgRect.left,y2=cardRect.top+cardRect.height/2-svgRect.top;
+    const midX=(x1+x2)/2;
+    paths.push(`M${x1.toFixed(1)} ${y1.toFixed(1)} C${midX.toFixed(1)} ${y1.toFixed(1)} ${midX.toFixed(1)} ${y2.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`);
+  });
+  svg.innerHTML=paths.map(d=>`<path d="${d}"/>`).join("");
+}
+let homeConnectorResizeTimer=null;
+window.addEventListener("resize",()=>{
+  if(currentRoute!=="home")return;
+  clearTimeout(homeConnectorResizeTimer);
+  homeConnectorResizeTimer=setTimeout(enhanceHomeConnectors,120);
+});
+document.addEventListener("keydown",event=>{
+  if(event.key==="Escape"&&homeTourOpen){
+    homeTourOpen=false;
+    main.innerHTML=home();
+    main.querySelector("#home-h")?.focus({preventScroll:true});
+  }
+});
+
 function render(route, announce = true) {
   currentRoute = routes[route] ? route : "home";
   document.body.dataset.currentRoute = currentRoute;
@@ -1295,8 +1368,18 @@ function render(route, announce = true) {
   if (currentRoute !== "research") researchDetailId = null;
   if (currentRoute !== "understand") understandOpen = null;
   if (currentRoute !== "stories") storyOpen = null;
+  if (currentRoute === "home") {
+    let tourSeen = true;
+    try { tourSeen = localStorage.getItem("luneura-v4-tour-seen") === "true"; } catch {}
+    if (!tourSeen) {
+      homeTourOpen = true;
+      homeTourStep = 0;
+      try { localStorage.setItem("luneura-v4-tour-seen", "true"); } catch {}
+    }
+  }
   main.innerHTML = routes[currentRoute]();
   if(currentRoute==="profile")enhanceScrapbook();
+  if(currentRoute==="home"){requestAnimationFrame(enhanceHomeConnectors);setTimeout(enhanceHomeConnectors,300);}
   if (!document.documentElement.classList.contains("reduce-motion")) {
     main.animate([{ opacity: .3, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }], { duration: 420, easing: "cubic-bezier(.2,.75,.2,1)" });
   }
@@ -1332,6 +1415,29 @@ document.addEventListener("click", event => {
   }
 
   // ---- homepage live modules ----
+  if (event.target.closest("[data-action='home-tour-next']")) {
+    homeTourStep = Math.min(homeTourStep + 1, HOME_TOUR_STEPS.length - 1);
+    main.innerHTML = home();
+    main.querySelector("#home-tour-title")?.focus({ preventScroll: true });
+    return;
+  }
+  if (event.target.closest("[data-action='home-tour-prev']")) {
+    homeTourStep = Math.max(homeTourStep - 1, 0);
+    main.innerHTML = home();
+    main.querySelector("#home-tour-title")?.focus({ preventScroll: true });
+    return;
+  }
+  if (event.target.closest("[data-action='home-tour-close']")) {
+    homeTourOpen = false;
+    main.innerHTML = home();
+    main.querySelector("#home-h")?.focus({ preventScroll: true });
+    return;
+  }
+  const tourGoto = event.target.closest("[data-action='home-tour-goto']");
+  if (tourGoto) {
+    homeTourOpen = false;
+    return render(tourGoto.dataset.tourRoute);
+  }
   const homeResearchOpen = event.target.closest("[data-home-research-open]");
   if (homeResearchOpen) {
     researchDetailId = homeResearchOpen.dataset.homeResearchOpen;
@@ -1882,6 +1988,13 @@ document.querySelector("#close-preferences").addEventListener("click", () => {
   preferencesPanel.hidden = true;
   preferencesButton.setAttribute("aria-expanded", "false");
   preferencesButton.focus();
+});
+document.querySelector("#replay-tour").addEventListener("click", () => {
+  preferencesPanel.hidden = true;
+  preferencesButton.setAttribute("aria-expanded", "false");
+  homeTourOpen = true;
+  homeTourStep = 0;
+  render("home");
 });
 const placesButton = document.querySelector("#places-button");
 const placesPanel = document.querySelector("#places-panel");
