@@ -918,6 +918,11 @@ function resources() {
       <h1 id="resources-h">Where would you like to go next?</h1>
       <p class="exp-lede">A small, curated set of external autism and women-focused organizations. Luneura does not rank or endorse every service they may offer—check fit, location, cost, and privacy for yourself.</p>
     </header>
+    <a class="resource-feature-guide" href="books.html">
+      <span>Reading guide</span>
+      <strong>Books on Autism</strong>
+      <small>Open the separate reading guide →</small>
+    </a>
     <div class="urgent-help-banner" role="region" aria-labelledby="urgent-help-h">
       <p class="urgent-help-kicker">If you need help right now</p>
       <h2 id="urgent-help-h">Luneura is not built for emergencies. Here is where to go instead.</h2>

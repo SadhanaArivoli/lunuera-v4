@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Books on Autism — A Reading Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#17293D; --teal:#3E7C8C; --teal-deep:#2C5C68; --paper:#EFF4F7;
+  --card:#FFFFFF; --amber:#C98A3E; --sage:#6B8F71; --line:#D8E2E8; --muted:#5B6E7C; --radius:14px;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-family:'Inter',sans-serif;}
+h1,h2,h3{font-family:'Fraunces',serif;font-weight:600;letter-spacing:-0.01em;margin:0 0 .4em;}
+.mono{font-family:'IBM Plex Mono',monospace;}
+.wrap{max-width:820px;margin:0 auto;padding:32px 20px 90px;}
+body{border-top:4px solid var(--teal);}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--line);margin-bottom:32px;gap:16px;flex-wrap:wrap;}
+.topbar .brand{display:flex;align-items:center;gap:10px;font-family:'Fraunces',serif;font-size:1.15rem;font-weight:600;color:var(--ink);text-decoration:none;}
+.brand-mark{width:26px;height:26px;border-radius:50%;background:var(--teal);flex-shrink:0;}
+.topbar nav{display:flex;gap:22px;flex-wrap:wrap;}
+.topbar nav a{font-family:'Inter',sans-serif;font-size:.92rem;font-weight:500;color:var(--muted);text-decoration:none;}
+.topbar nav a:hover{color:var(--teal-deep);}
+.topbar nav a.current{color:var(--ink);}
+.topbar-cta{font-family:'Inter',sans-serif;font-weight:600;font-size:.85rem;color:#fff;background:var(--teal);border:none;border-radius:999px;padding:9px 18px;text-decoration:none;white-space:nowrap;}
+.exp-kicker{display:inline-block;font-family:'Inter',sans-serif;font-weight:600;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;color:var(--teal-deep);background:#E3EEF1;border-radius:999px;padding:6px 14px;margin-bottom:18px;}
+.exp-head h1{font-size:2.1rem;line-height:1.2;}
+.exp-lede{font-size:1.1rem;color:var(--muted);line-height:1.6;max-width:640px;}
+.hero h1{font-size:2.1rem;line-height:1.2;}
+.hero p.lede{font-size:1.1rem;color:var(--muted);line-height:1.6;max-width:640px;}
+.disclaimer{background:#E3EEF1;border:1px solid #C6DBE1;border-radius:10px;padding:14px 16px;font-size:.85rem;color:var(--teal-deep);margin:20px 0 8px;}
+section{margin-top:52px;}
+section h2{font-size:1.4rem;margin-bottom:14px;}
+section p.sub{color:var(--muted);margin:-6px 0 18px;font-size:.95rem;}
+p{line-height:1.65;}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;}
+th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line);font-size:.92rem;vertical-align:top;}
+th{background:#F7FBFC;font-family:'IBM Plex Mono',monospace;font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:var(--teal-deep);}
+tr:last-child td{border-bottom:none;}
+.filter-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px;}
+.chip{font-family:'Inter',sans-serif;font-weight:500;font-size:.85rem;padding:11px 18px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;user-select:none;}
+.chip:hover{background:#E3EEF1;}
+.chip.active{background:var(--teal);color:#fff;}
+.book-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+@media(max-width:640px){.book-grid{grid-template-columns:1fr;}}
+.book-card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:var(--ink);transition:box-shadow .15s ease, transform .15s ease;}
+.book-card:hover{box-shadow:0 6px 18px rgba(23,41,61,.1);transform:translateY(-2px);}
+.book-card:focus-visible{outline:2px solid var(--teal-deep);outline-offset:2px;}
+.cover{position:relative;aspect-ratio:5/3;display:flex;flex-direction:column;justify-content:space-between;padding:18px 20px;color:#fff;overflow:hidden;}
+.cover::after{content:"↗";position:absolute;top:12px;right:14px;font-size:.9rem;opacity:.8;}
+.cover .cov-cat{font-family:'IBM Plex Mono',monospace;font-size:.65rem;text-transform:uppercase;letter-spacing:.08em;opacity:.85;}
+.cover .cov-title{font-family:'Fraunces',serif;font-weight:600;font-size:1.3rem;line-height:1.18;}
+.cover .cov-author{font-family:'Inter',sans-serif;font-size:.78rem;opacity:.9;}
+.cover{background:var(--teal);}
+.book-info{padding:16px 20px 20px;display:flex;flex-direction:column;gap:8px;flex-grow:1;}
+.book-info p.blurb{font-size:.87rem;color:var(--muted);margin:0;line-height:1.5;}
+.book-info .amz-label{margin-top:auto;font-family:'IBM Plex Mono',monospace;font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;color:var(--teal-deep);}
+.book-card:hover .amz-label{text-decoration:underline;}
+ul.tick{list-style:none;padding:0;margin:0;}
+ul.tick li{position:relative;padding:8px 0 8px 26px;line-height:1.55;}
+ul.tick li::before{content:"";position:absolute;left:0;top:14px;width:8px;height:8px;border-radius:50%;background:var(--teal);}
+.faq{border-top:1px solid var(--line);}
+.faq-item{border-bottom:1px solid var(--line);padding:16px 0;}
+.faq-item h3{font-size:.98rem;margin-bottom:6px;}
+.faq-item p{color:var(--muted);font-size:.92rem;margin:0;}
+.res-list{display:flex;flex-direction:column;gap:10px;margin-top:6px;}
+.res-item{display:flex;flex-direction:column;gap:2px;padding:12px 0;border-bottom:1px solid var(--line);}
+.res-item strong{font-size:.95rem;}
+.res-item span{color:var(--muted);font-size:.85rem;}
+footer.legal{margin-top:50px;text-align:center;font-size:.75rem;color:var(--muted);}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="brand" href="./#home"><span class="brand-mark" aria-hidden="true"></span>Luneura</a>
+    <nav aria-label="Luneura">
+      <a href="./#journal">Reflect</a>
+      <a href="./#coping">Support kit</a>
+      <a href="./#understand">Explore</a>
+      <a href="./#research">Evidence</a>
+      <a href="./#resources" class="current">Resources</a>
+    </nav>
+    <a class="topbar-cta" href="./#resources">Back to Resources</a>
+  </div>
+
+  <section class="exp-head">
+    <p class="exp-kicker">Book resources</p>
+    <h1>Books on Autism, for Girls &amp; Women</h1>
+    <p class="exp-lede">Luneura is built for autistic girls and women — so this shelf is too. Memoirs, guides, and research chosen because they speak to experiences that general autism reading lists often miss: masking, late diagnosis, periods, relationships, and growing up as a girl who didn't fit the boy-centered picture of autism.</p>
+    <div class="disclaimer">These are personal accounts, parenting guides, and clinical perspectives — not medical advice, and not every book will fit every reader. Read a sample or reviews before buying if a title's approach matters to you (some older books use language now considered outdated).</div>
+  </section>
+
+  <section>
+    <h2>Find your starting point</h2>
+    <table>
+      <tr><th>If you are</th><th>Start with</th></tr>
+      <tr>
+        <td>Newly diagnosed or self-identifying as an autistic woman</td>
+        <td>Unmasking Autism, or Divergent Mind</td>
+      </tr>
+      <tr>
+        <td>A parent of a newly diagnosed autistic girl</td>
+        <td>Ten Things Every Child with Autism Wishes You Knew, or Uniquely Human</td>
+      </tr>
+      <tr>
+        <td>An autistic teen girl, or the parent of one</td>
+        <td>Autism in Heels, or Aspergirls</td>
+      </tr>
+      <tr>
+        <td>Looking for a young autistic girl's own story, fiction or real</td>
+        <td>A Kind of Spark, or The Reason I Jump</td>
+      </tr>
+      <tr>
+        <td>Diagnosed late, after years of being told it was anxiety or "too sensitive"</td>
+        <td>Odd Girl Out, or Camouflage</td>
+      </tr>
+    </table>
+    <p style="margin-top:14px;color:var(--muted);font-size:.9rem;">This is a starting point, not a ranking — the right book depends more on tone and format (memoir vs. guide vs. research) than on any list order.</p>
+  </section>
+
+  <section>
+    <h2>The shelf</h2>
+    <p class="sub">Browse by category, or scroll — every title links out to Amazon to buy, borrow via Kindle, or check reviews.</p>
+
+    <div class="filter-row" role="group" aria-label="Filter by category">
+      <button class="chip active" data-filter="all">All</button>
+      <button class="chip" data-filter="adults">For adults</button>
+      <button class="chip" data-filter="parents">For parents</button>
+      <button class="chip" data-filter="teens">For teens</button>
+      <button class="chip" data-filter="voices">First-person</button>
+      <button class="chip" data-filter="research">History &amp; research</button>
+      <button class="chip" data-filter="relationships">Relationships &amp; health</button>
+    </div>
+
+    <div class="book-grid">
+
+      <a class="book-card" data-cat="adults" href="https://www.amazon.com/s?k=Unmasking+Autism+Devon+Price" target="_blank" rel="noopener">
+        <div class="cover"><div class="cov-cat">For autistic adults</div><div><div class="cov-title">Unmasking Autism</div><div class="cov-author">Devon Price</div></div></div>
+        <div class="book-info"><p class="blurb">A clinical psychologist and late-identified autistic writer on the cost of masking, and what it looks like to stop.</p><span class="amz-label">Find on Amazon →</span></div>
+      </a>
+
+      <a class="book-card" data-cat="adults" href="https://www.amazon.com/s?k=Divergent+Mind+Jenara+Nerenberg" target="_blank" rel="noopener">
+        <div class="cover"><div class="cov-cat">For autistic adults</div><div><div class="cov-title">Divergent Mind</div><div class="cov-author">Jenara Nerenberg</div></div></div>
+        <div class="book-info"><p class="blurb">On autism and ADHD in women and people socialized as women, many of whom go undiagnosed into adulthood.</p><span class="amz-label">Find on Amazon →</span></div>
+      </a>
+
+      <a class="book-card" data-cat="adults" href="https://www.amazon.com/s?k=Aspergirls+Rudy+Simone" target="_blank" rel="noopener">
+        <div class="cover"><div class="cov-cat">For autistic adults</div><div><div class="cov-title">Aspergirls</div><div class="cov-author">Rudy Simone</div></div></div>
+        <div class="book-info"><p class="blurb">Written specifically for autistic women and girls — how autism can look and feel different for us than the male-centered picture most people know.</p><span class="amz-label">Find on Amazon →</span></div>
+      </a>
+
+      <a class="book-card" data-cat="adults" href="https://www.amazon.com/s?k=Odd+Girl+Out+Laura+James" target="_blank" rel="noopener">
+        <div class="cover"><div class="cov-cat">For autistic adults</div><div><div class="cov-title">Odd Girl Out</div><div class="cov-author">Laura James</div></div></div>
+        <div class="book-info"><p class="blurb">A journalist's memoir of being diagnosed at 45, after decades of being told she was "too much" or "too sensitive."</p><span class="amz-label">Find on Amazon →</span></div>
+      </a>
+
+      <a class="book-card" data-cat="parents" href="https://www.amazon.com/s?k=Ten+Things+Every+Child+with+Autism+Wishes+You+Knew+Ellen+Notbohm" target="_blank" rel="noopener">
+        <div class="cover"><div class="cov-cat">For parents</div><div><div class="cov-title">Ten Things Every Child with Autism Wishes You Knew</div><div class="cov-author">Ellen Notbohm</div></div></div>
+        <div class="book-info"><p class="blurb">Short, practical chapters written from the child's point of view — widely recommended as a first read after diagnosis.</p><span class="amz-label">Find on Amazon →</span></div>
+      </a>
+
+      <a class="book-card" data-cat="parents" href="https://www.amazon.com/s?k=Uniquely+Human+Barry+Prizant" target="_blank" rel="noopener">
+        <div class="cover"><div class="cov-cat">For parents</div><div><div class="cov-title">Uniquely Human</div><div class="cov-author">Barry M. Prizant</div></div></div>
+        <div class="book-info"><p class="blurb">A speech-language pathologist reframes autistic behaviors as coping strategies, not symptoms to eliminate.</p><span class="amz-label">Find on Amazon →</span></div>
+      </a>
+
+      <a class="book-card" data-cat="parents" href="https://www.amazon.com/s?k=An+Early+Start+for+Your+Child+with+Autism+Sally+Rogers" target="_blank" rel="noopener">
+        <div class="cover"><div class="cov-cat">For parents</div><div><div class="cov-title">An Early Start for Your Child with Autism</div><div class="cov-author">Sally J. Rogers, Geraldine Dawson &amp; Laurie A. Vismara</div></div></div>
+        <div class="book-info"><p class="blurb">Everyday, play-based strategies for parents of very young children, from the developers of the Early Start Denver Model.</p><span class="amz-label">Find on Amazon →</span></div>
+      </a>
+
+      <a class="book-card" data-cat="teens" href="https://www.amazon.com/s?k=Autism+in+Heels+Jennifer+Cook+OToole" target="_blank" rel="noopener">
+        <div class="cover"><div class="cov-cat">For teens</div><div><div class="cov-title">Autism in Heels</div><div class="cov-author">Jennifer Cook O'Toole</div></div></div>
+        <div class="book-info"><p class="blurb">A memoir on masking femininity and autism together, and what it cost to keep both hidden for so long.</p><span class="amz-label">Find on Amazon →</span></div>
+      </a>
+
+      <a class="book-card" data-cat="teens" href="https://www.amazon.com/s?k=Nerdy+Shy+and+Socially+Inappropriate+Cynthia+Kim" target="_blank" rel="noopener">
+        <div class="cover"><div class="cov-cat">For teens</div><div><div class="cov-title">Nerdy, Shy, and Socially Inappropriate</div><div class="cov-author">Cynthia Kim</div></div></div>
+        <div class="book-info"><p class="blurb">A late-diagnosed adult's honest, often funny essays on relationships and work — accessible for older teens too.</p><span class="amz-label">Find on Amazon →</span></div>
+      </a>
+
+      <a class="book-card" data-cat="teens" href="https://www.amazon.com/s?k=All+Cats+Are+on+the+Autism+Spectrum+Kathy+Hoopmann" target="_blank" rel="noopener">
+        <div class="cover"><div class="cov-cat">For younger readers</div><div><div class="cov-title">All Cats Are on the Autism Spectrum</div><div class="cov-author">Kathy Hoopmann</div></div></div>
+        <div class="book-info"><p class="blurb">A gentle, illustrated book that explains autistic traits through cat behavior — good for younger kids or a family read-aloud.</p><span class="amz-label">Find on Amazon →</span></div>
+      </a>
+
+      <a class="book-card" data-cat="teens" href="https://www.amazon.com/s?k=A+Kind+of+Spark+Elle+McNicoll" target="_blank" rel="noopener">
+        <div class="cover"><div class="cov-cat">For younger readers</div><div><div class="cov-title">A Kind of Spark</div><div class="cov-author">Elle McNicoll</div></div></div>
+        <div class="book-info"><p class="blurb">An award-winning novel narrated by an 11-year-old autistic girl campaigning for her town to remember its history of persecuting "different" people — written by an autistic author.</p><span class="amz-label">Find on Amazon →</span></div>
+      </a>
+
+      <a class="book-card" data-cat="voices" href="https://www.amazon.com/s?k=The+Reason+I+Jump+Naoki+Higashida" target="_blank" rel="noopener">
+        <div class="cover"><div class="cov-cat">First-person</div><div><div class="cov-title">The Reason I Jump</div><div class="cov-author">Naoki Higashida</div></div></div>
+        <div class="book-info"><p class="blurb">Written by a nonspeaking autistic teenager, answering common questions about his own inner experience directly.</p><span class="amz-label">Find on Amazon →</span></div>
+      </a>
+
+      <a class="book-card" data-cat="research" href="https://www.amazon.com/s?k=NeuroTribes+Steve+Silberman" target="_blank" rel="noopener">
+        <div class="cover"><div class="cov-cat">History &amp; research</div><div><div class="cov-title">NeuroTribes</div><div class="cov-author">Steve Silberman</div></div></div>
+        <div class="book-info"><p class="blurb">A National Book Award finalist tracing the history of autism research and the emergence of the neurodiversity movement.</p><span class="amz-label">Find on Amazon →</span></div>
+      </a>
+
+      <a class="book-card" data-cat="relationships" href="https://www.amazon.com/s?k=Autism+Spectrum+Guide+to+Sexuality+and+Relationships+Emma+Goodall" target="_blank" rel="noopener">
+        <div class="cover"><div class="cov-cat">Relationships</div><div><div class="cov-title">The Autism Spectrum Guide to Sexuality and Relationships</div><div class="cov-author">Emma Goodall</div></div></div>
+        <div class="book-info"><p class="blurb">A direct, practical guide for autistic teens and adults navigating dating, consent, and relationships.</p><span class="amz-label">Find on Amazon →</span></div>
+      </a>
+
+      <a class="book-card" data-cat="relationships" href="https://www.amazon.com/s?k=The+Autism+Friendly+Guide+to+Periods+Robyn+Steward" target="_blank" rel="noopener">
+        <div class="cover"><div class="cov-cat">Health</div><div><div class="cov-title">The Autism-Friendly Guide to Periods</div><div class="cov-author">Robyn Steward</div></div></div>
+        <div class="book-info"><p class="blurb">A clear, sensory-aware guide to menstruation written specifically for autistic readers, with minimal ambiguity.</p><span class="amz-label">Find on Amazon →</span></div>
+      </a>
+
+      <a class="book-card" data-cat="voices" href="https://www.amazon.com/s?k=Camouflage+The+Hidden+Lives+of+Autistic+Women+Sarah+Bargiela" target="_blank" rel="noopener">
+        <div class="cover"><div class="cov-cat">First-person</div><div><div class="cov-title">Camouflage</div><div class="cov-author">Dr. Sarah Bargiela, illus. Sophie Standing</div></div></div>
+        <div class="book-info"><p class="blurb">A short illustrated book explaining why autism in women is so often missed or misdiagnosed, told through real stories.</p><span class="amz-label">Find on Amazon →</span></div>
+      </a>
+
+    </div>
+  </section>
+
+  <section>
+    <h2>How to pick a good one</h2>
+    <div class="card">
+      <ul class="tick">
+        <li>Prefer books written or co-written by autistic authors when you're looking for lived experience, not just clinical description.</li>
+        <li>Check the publication date — language and understanding around autism has shifted quickly, and a book from the 2000s may use framings that feel outdated now.</li>
+        <li>"Cure" or "recovery" framed books reflect one specific, contested approach — read the reviews first if that framing matters to you.</li>
+        <li>Use Amazon's "Look inside" preview or sample a library copy before committing, especially for parenting guides where the specific approach matters a lot.</li>
+        <li>A book written for one audience (say, parents of toddlers) often doesn't transfer well to another (say, late-diagnosed adults) — match the book to the reader, not just the topic.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Common questions</h2>
+    <div class="faq">
+      <div class="faq-item">
+        <h3>Are these links affiliate links?</h3>
+        <p>No — these are plain Amazon search links for each title so you can find current editions, formats, and prices yourself, not a specific storefront or affiliate program.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Why a search link instead of a direct product link?</h3>
+        <p>Direct product links go stale or point to the wrong edition over time. A search by title and author reliably surfaces the current paperback, hardcover, Kindle, and audiobook options side by side.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Should I read the book myself, or with my child?</h3>
+        <p>Depends on the book. Memoirs and clinical guides (most of this list) are written for adult readers. All Cats Are on the Autism Spectrum is the exception here — it's meant to be read with or by kids directly.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What if a book doesn't feel right for us?</h3>
+        <p>Put it down. No single book speaks for the whole autistic experience, and a mismatch in tone or approach doesn't mean something is wrong with you or your child — it just means that one wasn't the right fit.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Where to go for more</h2>
+    <div class="res-list">
+      <div class="res-item"><strong>Your local library</strong><span>Most library systems carry several of these titles and can interlibrary-loan the rest at no cost.</span></div>
+      <div class="res-item"><strong>Goodreads "Autism" shelf</strong><span>Community reading lists and reviews, useful for finding newer titles not listed here.</span></div>
+      <div class="res-item"><strong>Autistic-run book communities and podcasts</strong><span>A good way to hear how a book landed with autistic readers specifically, before buying.</span></div>
+    </div>
+  </section>
+
+  <footer class="legal">This page shares reading recommendations only and is not medical, therapeutic, or legal advice.</footer>
+</div>
+<script>
+document.querySelectorAll('.chip[data-filter]').forEach(chip=>{
+  chip.addEventListener('click',()=>{
+    document.querySelectorAll('.chip[data-filter]').forEach(c=>c.classList.remove('active'));
+    chip.classList.add('active');
+    const value=chip.dataset.filter;
+    document.querySelectorAll('.book-card').forEach(card=>{
+      card.style.display=(value==='all'||card.dataset.cat===value)?'':'none';
+    });
+  });
+});
+</script>
+</body>
+</html>
