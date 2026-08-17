@@ -1335,7 +1335,10 @@ function worldMemory() {
 
 function resourceGuideSubpage(kind) {
   const isBooks = kind === "books";
-  const source = globalThis.LuneuraResourceGuides?.[kind] || "";
+  const storedSource = globalThis.LuneuraResourceGuides?.[kind] || "";
+  const source = isBooks
+    ? storedSource.replace(/<div class="topbar">[\s\S]*?<\/div>\s*<section class="exp-head">/, '<section class="exp-head">')
+    : storedSource;
   const returnRoute = isBooks ? "resources" : "parents";
   const title = isBooks ? "Books on Autism" : "IEPs and 504 Plans";
   return `<section class="scene resource-guide-subpage" aria-labelledby="resource-guide-title">
