@@ -1180,6 +1180,7 @@ function experienceShell(place, id, kicker, title, description, panel, extraClas
 
 // ---- Home: a completely new editorial composition, not a room ---------------------
 function home() {
+  const bookSettings = scrapbookSettings();
   const entries = journalEntries().slice().sort((a, b) => new Date(b.date) - new Date(a.date));
   const kit = kitState();
   const planText = localStorage.getItem("luneura-v4-plan") || "";
@@ -1210,12 +1211,13 @@ function home() {
 
       <section class="home-scrapbook-hub" aria-labelledby="home-book-title">
         <div class="home-book-wrap">
-          <button class="home-book" data-route="profile" aria-label="Open My Luneura scrapbook">
+          <button class="home-book cover-${bookSettings.cover} accent-${bookSettings.accent} paper-${bookSettings.paper} type-${bookSettings.type} tape-${bookSettings.tape} bookmark-${bookSettings.bookmark}" data-route="profile" aria-label="Open My Luneura scrapbook">
             <span class="home-book-rings" aria-hidden="true"></span>
-            <span class="home-book-title" id="home-book-title">My Luneura</span>
-            <strong>Your private scrapbook</strong>
+            <span class="home-book-tape" aria-hidden="true"></span><span class="home-book-bookmark" aria-hidden="true"></span>
+            <span class="home-book-title" id="home-book-title">${escapeHTML(bookSettings.title)}</span>
+            <strong>${escapeHTML(bookSettings.subtitle)}</strong>
             <small>${entries.length} journal ${entries.length===1?"entry":"entries"} · ${kit.length} kit ${kit.length===1?"item":"items"}${planText?" · plan started":""}</small>
-            <i class="home-book-tab tab-plan">Plan</i><i class="home-book-tab tab-kit">Keep</i><i class="home-book-tab tab-journal">Reflect</i>
+            ${["Planner","Journal","Supports","Flashcards","Saved","Noticed","Share"].map((label,i)=>`<i class="home-book-tab" style="--tab-i:${i}">${label}</i>`).join("")}
           </button>
           <button class="home-open-book" data-route="profile">Open My Luneura →</button>
         </div>
@@ -1241,13 +1243,8 @@ function home() {
             <small>${journalPeek.meta}</small>
           </button>
         </div>
+        <nav class="home-book-more" aria-label="More pages inside My Luneura"><span>Also inside your book</span><button data-route="communicate">Flashcards</button><button data-route="profile">Saved</button><button data-route="assessment">Noticed</button><button data-route="profile">Share</button></nav>
       </section>
-
-      <nav class="home-index-trail" aria-label="More in Luneura">
-        <p>Other ways in</p>
-        <button data-route="parents"><span>Understand, don't manage</span><b>For supporters</b></button>
-        <button data-route="trust"><span>Privacy, sources & boundaries</span><b>How Luneura works</b></button>
-      </nav>
     </div>
   </section>`;
 }
