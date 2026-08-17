@@ -30,6 +30,24 @@ function removeKnowledge(id){savePersonalKnowledge(personalKnowledge().filter(it
 function knowledgeByType(type){return personalKnowledge().filter(item=>item.type===type).sort((a,b)=>(a.order||0)-(b.order||0));}
 function isKnowledgeKept(type,sourceId){return personalKnowledge().some(item=>item.type===type&&item.sourceId===sourceId);}
 function escapeHTML(value=""){return String(value).replace(/[&<>'"]/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;","'":"&#39;",'"':"&quot;"})[char]);}
+const LUNEURA_TRANSLATIONS = {
+  en: {},
+  es: {"nav-explore":"Explorar","nav-reflect":"Reflexionar","nav-kit":"Kit de apoyo","nav-evidence":"Evidencia","nav-patterns":"Notar patrones","nav-all":"Todos los espacios","preferences-button":"Haz esta página más fácil","preferences-title":"Haz esta página más fácil","preferences-colors":"Colores más suaves","preferences-text":"Texto más grande","preferences-contrast":"Mayor contraste","preferences-motion":"Reducir movimiento","language-title":"Idioma","preferences-tour":"Repetir el recorrido de bienvenida","preferences-done":"Listo","space-guide":"Guía Luneura · Háblalo","space-evidence":"Evidencia · Biblioteca de investigación","space-reset":"Pausa de calma","space-communicate":"Espacio de comunicación","space-plan":"Hacer un plan","space-stories":"Historias","space-resources":"Encontrar recursos","space-parents":"Para madres, padres y personas de apoyo","space-profile":"Mi Luneura","space-soundscapes":"Paisajes sonoros","space-trust":"Confianza, privacidad y cómo funciona","sound-kicker":"Paisajes sonoros","sound-title":"Encuentra un sonido que deje espacio para ti","sound-lede":"Una pequeña colección de listas de Spotify para estudiar, descansar o cambiar cómo se siente un espacio. Tú eres la experta en lo que te ayuda, te resulta neutral o es demasiado.","sound-note-title":"No existe una banda sonora correcta.","sound-note":"Prueba unos segundos, ajusta el volumen, sáltala o elige silencio. Una lista es solo una opción, no un tratamiento ni una prueba.","sound-volume":"Consejo de volumen","sound-volume-copy":"¿Usas auriculares? Empieza con el volumen de tu dispositivo al 10 % y ajústalo poco a poco.","sound-player":"Espacio visual de escucha","sound-none":"Todavía no hay nada seleccionado","sound-player-empty":"Elige una lista y colócala aquí si un poco de ritmo visual te resulta agradable.","sound-search":"Buscar listas","sound-sort":"Ordenar","sound-all":"Todas las listas","sound-study":"Estudiar","sound-transitions":"Transiciones","sound-rest":"Descansar","sound-custom-kicker":"Tu propio sonido seguro","sound-custom-title":"Fija una lista de Spotify que ya te encanta","sound-custom-copy":"Se queda en esta página, en este navegador. Ponle el nombre que quieras.","sound-name":"Nombre","sound-url":"URL de la lista de Spotify","sound-add":"Añadir mi lista","sound-private":"Las selecciones guardadas se quedan solo en este navegador. Spotify se abre por separado y usa su propia configuración de servicio y privacidad."},
+  fr: {"nav-explore":"Explorer","nav-reflect":"Réfléchir","nav-kit":"Kit de soutien","nav-evidence":"Données","nav-patterns":"Repérer des tendances","nav-all":"Tous les espaces","preferences-button":"Faciliter cette page","preferences-title":"Faciliter cette page","preferences-colors":"Couleurs plus douces","preferences-text":"Texte plus grand","preferences-contrast":"Contraste renforcé","preferences-motion":"Réduire les animations","language-title":"Langue","preferences-tour":"Revoir la visite de bienvenue","preferences-done":"Terminé","space-guide":"Guide Luneura · En parler","space-evidence":"Données · Bibliothèque de recherche","space-reset":"Pause calme","space-communicate":"Espace de communication","space-plan":"Faire un plan","space-stories":"Récits","space-resources":"Trouver des ressources","space-parents":"Pour les parents et les proches","space-profile":"Mon Luneura","space-soundscapes":"Paysages sonores","space-trust":"Confiance, confidentialité et fonctionnement","sound-kicker":"Paysages sonores","sound-title":"Trouve un son qui te laisse de la place","sound-lede":"Une petite collection de playlists Spotify pour étudier, se reposer ou changer l'ambiance d'un espace. Tu es la mieux placée pour savoir ce qui t'aide, te laisse neutre ou devient trop intense.","sound-note-title":"Il n'existe pas de bonne bande-son.","sound-note":"Essaie quelques secondes, ajuste le volume, passe-la ou choisis le silence. Une playlist est seulement une option, pas un traitement ni un test.","sound-volume":"Conseil de volume","sound-volume-copy":"Avec un casque ? Commence avec le volume de ton appareil à 10 % et augmente doucement.","sound-player":"Espace d'écoute visuel","sound-none":"Rien n'est encore sélectionné","sound-player-empty":"Choisis une playlist, puis place-la ici si un peu de rythme visuel te fait du bien.","sound-search":"Rechercher des playlists","sound-sort":"Trier","sound-all":"Toutes les playlists","sound-study":"Étudier","sound-transitions":"Transitions","sound-rest":"Se reposer","sound-custom-kicker":"Ton propre son sûr","sound-custom-title":"Épingle une playlist Spotify que tu aimes déjà","sound-custom-copy":"Elle reste sur cette page, dans ce navigateur. Donne-lui le nom que tu veux.","sound-name":"Nom","sound-url":"URL de la playlist Spotify","sound-add":"Ajouter ma playlist","sound-private":"Les choix enregistrés restent uniquement dans ce navigateur. Spotify s'ouvre séparément et utilise ses propres paramètres de service et de confidentialité."}
+};
+let currentLanguage = localStorage.getItem("luneura-v4-language") || "en";
+if (!LUNEURA_TRANSLATIONS[currentLanguage]) currentLanguage = "en";
+const ENGLISH_LABELS = {};
+function t(key, fallback = key){ return LUNEURA_TRANSLATIONS[currentLanguage]?.[key] || fallback; }
+function applyLanguage(){
+  document.documentElement.lang = currentLanguage;
+  document.querySelectorAll("[data-i18n]").forEach(node => {
+    const key = node.dataset.i18n;
+    if (!ENGLISH_LABELS[key]) ENGLISH_LABELS[key] = node.textContent;
+    node.textContent = t(key, ENGLISH_LABELS[key]);
+  });
+  document.querySelectorAll("[data-language]").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.language === currentLanguage)));
+}
 function scrapbookSettings(){const s=Object.assign({title:"My Luneura",subtitle:"My private planner, scrapbook, and collection",cover:"linen",accent:"terracotta",paper:"warm",type:"editorial",tabs:"paper",tape:"linen",bookmark:"coral",decor:"botanical",density:"cozy",startPage:1,customizerOpen:false,lastPage:0},readJSON("luneura-v4-scrapbook-settings",{}));const coverMap={honey:"warm",peach:"warm",sage:"cloth",sky:"paper"},paperMap={cream:"warm",white:"plain",linen:"lined"},accentMap={sage:"green",deep:"ink"};s.cover=coverMap[s.cover]||s.cover;s.paper=paperMap[s.paper]||s.paper;s.accent=accentMap[s.accent]||s.accent;return s;}
 
 // ---- Journal ---------------------------------------------------------------
@@ -220,6 +238,66 @@ function journalScene() {
         <fieldset class="journal-sticker-picker decoration-picker"><legend>Cute extras</legend><div>${JOURNAL_STICKERS.slice(7).map(item=>`<button data-add-journal-sticker="${item[0]}" aria-label="Add ${item[2]} sticker">${journalStickerVisual(item)}<small>${item[2]}</small></button>`).join("")}</div></fieldset>`:""}
         </div></details>
       </aside>
+    </div>
+    <button class="return-home" data-route="home">Return home</button>
+  </section>`;
+}
+
+// ---- Soundscapes ------------------------------------------------------------
+// These are optional Spotify listening starting points, not prescribed sensory
+// supports. The only preference stored here is a user's own saved playlist IDs.
+const SOUNDSCAPES = [
+  { id: "piano", title: "Peaceful Piano", intent: "Soft focus", description: "Unhurried piano with space between the notes.", color: "peach", situations: ["study", "rest"], url: "https://open.spotify.com/playlist/37i9dQZF1DX4sWSpwq3LiO" },
+  { id: "focus", title: "Deep Focus", intent: "Settle into a task", description: "Low-distraction instrumental music for reading or working.", color: "sage", situations: ["study"], url: "https://open.spotify.com/playlist/37i9dQZF1DWZeKCadgRdKQ" },
+  { id: "lofi", title: "lofi beats", intent: "A gentle study rhythm", description: "A steady beat for when silence feels too empty.", color: "gold", situations: ["study", "transition"], url: "https://open.spotify.com/playlist/37i9dQZF1DWWQRwui0ExPn" },
+  { id: "ambient", title: "Ambient Relaxation", intent: "Lower the volume of the day", description: "Slow, spacious sounds with no demand to follow along.", color: "blue", situations: ["rest", "transition"], url: "https://open.spotify.com/playlist/37i9dQZF1DX3Ogo9pFvBkY" },
+  { id: "instrumental", title: "Instrumental Study", intent: "Read without lyrics", description: "Contemplative piano for a quieter study session.", color: "lilac", situations: ["study", "rest"], url: "https://open.spotify.com/playlist/37i9dQZF1DX9sIqqvKsjG8" },
+  { id: "jazz", title: "Jazz Vibes", intent: "Ease into a routine", description: "Warm, familiar background sound for a slower start.", color: "coral", situations: ["transition", "study"], url: "https://open.spotify.com/playlist/37i9dQZF1DXbITWG1ZJKYt" },
+  { id: "nature", title: "Nature Noise", intent: "Make a softer backdrop", description: "Nature sounds for when music is not what you want.", color: "sage", situations: ["rest", "transition"], url: "https://open.spotify.com/playlist/37i9dQZF1DX4PP3DA4J0N8" },
+  { id: "white-noise", title: "White Noise", intent: "Cover small interruptions", description: "A steady sound option for a busy environment.", color: "blue", situations: ["study", "rest"], url: "https://open.spotify.com/playlist/37i9dQZF1DX4hpot8sYudB" }
+];
+function savedSoundscapes(){ return readJSON("luneura-v4-soundscapes", []); }
+function customSoundscapes(){ const items=readJSON("luneura-v4-custom-soundscapes",[]); return Array.isArray(items)?items.filter(item=>item?.id&&item?.title&&item?.url):[]; }
+function soundscapeNow(){ return readJSON("luneura-v4-soundscapes-now", null); }
+function soundscapeSettings(){ return Object.assign({ recordTheme:"gold" }, readJSON("luneura-v4-soundscapes-settings", {})); }
+let soundscapeFilter = "all", soundscapeQuery = "", soundscapeSort = "recommended";
+let soundscapeTimer = { total: 25 * 60, left: 25 * 60, running: false }, soundscapeTimerInterval = null;
+function clearSoundscapeTimer(){ if(soundscapeTimerInterval){ clearInterval(soundscapeTimerInterval); soundscapeTimerInterval = null; } }
+function soundscapeTimerText(){ const minutes=Math.floor(soundscapeTimer.left/60),seconds=soundscapeTimer.left%60; return `${String(minutes).padStart(2,"0")}:${String(seconds).padStart(2,"0")}`; }
+function updateSoundscapeTimer(){ const clock=document.querySelector("[data-focus-clock]"); if(clock)clock.textContent=soundscapeTimerText(); const toggle=document.querySelector("[data-focus-timer-toggle]"); if(toggle)toggle.textContent=soundscapeTimer.running?"Pause timer":"Start timer"; }
+function startSoundscapeTimer(){ clearSoundscapeTimer(); soundscapeTimer.running=true; soundscapeTimerInterval=setInterval(()=>{ if(soundscapeTimer.left>0){soundscapeTimer.left--;updateSoundscapeTimer();}else{clearSoundscapeTimer();soundscapeTimer.running=false;updateSoundscapeTimer();live.textContent="Focus timer finished. You can stop here or begin another gentle block.";} },1000); }
+function soundscapesScene(){
+  const saved = savedSoundscapes();
+  const settings = soundscapeSettings();
+  const all = [...SOUNDSCAPES, ...customSoundscapes()];
+  const now = soundscapeNow();
+  const current = now ? all.find(item=>item.id===now.id) : null;
+  const visible = all.filter(item => (soundscapeFilter === "all" || item.situations.includes(soundscapeFilter)) && (!soundscapeQuery || `${item.title} ${item.intent} ${item.description}`.toLowerCase().includes(soundscapeQuery.toLowerCase()))).sort((a,b)=>soundscapeSort==="a-z"?a.title.localeCompare(b.title):soundscapeSort==="saved"?(Number(saved.includes(b.id))-Number(saved.includes(a.id))):0);
+  return `<section class="scene soundscapes-experience" aria-labelledby="soundscapes-h">
+    <header class="exp-head soundscapes-head">
+      <p class="exp-kicker">${t("sound-kicker", "Soundscapes")}</p>
+      <h1 id="soundscapes-h">${t("sound-title", "Find a sound that leaves room for you")}</h1>
+      <p class="exp-lede">${t("sound-lede", "A small collection of Spotify playlists for studying, resting, or changing the feel of a space. You are the expert on what feels supportive, neutral, or like too much.")}</p>
+    </header>
+    <div class="soundscapes-layout">
+      <aside class="soundscapes-note" aria-label="A note about choosing sound"><span aria-hidden="true">⌇⌇⌇</span><h2>${t("sound-note-title", "There is no right soundtrack.")}</h2><p>${t("sound-note", "Try a few seconds, adjust the volume, skip it, or choose quiet. A playlist is just an option—not a treatment or a test.")}</p><div class="volume-tip"><b>${t("sound-volume", "Volume tip")}</b><p>${t("sound-volume-copy", "Using headphones? Start with your device volume at 10% and adjust slowly.")}</p></div></aside>
+      <div class="soundscapes-main">
+        <div class="sound-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <section class="soundscape-player ${now?.playing?"is-spinning":""} record-${settings.recordTheme}" aria-label="${t("sound-player", "Visual listening space")}"><div class="record"><span></span><i></i></div><div><p>${t("sound-player", "Visual listening space")}</p><h2>${current?escapeHTML(current.title):t("sound-none", "Nothing selected yet")}</h2><small>${current?"This record moves while you want it to. Open the playlist in Spotify for the actual audio.":t("sound-player-empty", "Choose a playlist, then set it here if a little visual rhythm feels nice.")}</small>${current?`<button data-soundscape-now="${current.id}">${now.playing?"Pause the visual" : "Spin the record"}</button>`:""}</div></section>
+        <section class="soundscape-focus" aria-labelledby="soundscape-focus-h"><div><p class="exp-kicker">A gentle focus block</p><h2 id="soundscape-focus-h">Make room for one thing</h2><strong data-focus-clock>${soundscapeTimerText()}</strong><span>Visual only · no pressure to finish</span></div><div class="focus-timer-actions"><div role="group" aria-label="Focus timer length">${[10,25,45].map(minutes=>`<button data-focus-minutes="${minutes}" aria-pressed="${soundscapeTimer.total===minutes*60}">${minutes} min</button>`).join("")}</div><button class="primary-action" data-focus-timer-toggle>${soundscapeTimer.running?"Pause timer":"Start timer"}</button><button class="text-action" data-focus-timer-reset>Reset</button></div></section>
+        <section class="record-themes" aria-labelledby="record-theme-h"><div><p class="exp-kicker">Make it yours</p><h2 id="record-theme-h">Record color</h2></div><div role="group" aria-label="Choose record color">${[["gold","Warm gold"],["coral","Coral"],["sage","Sage"],["plum","Plum"]].map(([value,label])=>`<button class="record-theme-${value}" data-soundscape-theme="${value}" aria-label="${label} record" aria-pressed="${settings.recordTheme===value}"></button>`).join("")}</div></section>
+        <div class="soundscapes-toolbar"><label>${t("sound-search", "Search playlists")}<input type="search" id="soundscape-search" value="${escapeHTML(soundscapeQuery)}" placeholder="Piano, study, nature…"></label><label>${t("sound-sort", "Sort")}<select id="soundscape-sort"><option value="recommended" ${soundscapeSort==="recommended"?"selected":""}>Recommended</option><option value="a-z" ${soundscapeSort==="a-z"?"selected":""}>A–Z</option><option value="saved" ${soundscapeSort==="saved"?"selected":""}>Saved first</option></select></label></div>
+        <div class="soundscapes-intents" aria-label="Filter playlists by situation">${[["all","sound-all","All playlists"],["study","sound-study","Studying"],["transition","sound-transitions","Transitions"],["rest","sound-rest","Resting"]].map(([id,key,label])=>`<button data-soundscape-filter="${id}" aria-pressed="${soundscapeFilter===id}">${t(key,label)}</button>`).join("")}</div>
+        <div class="soundscape-grid">
+          ${visible.length ? visible.map((playlist, index) => `<article class="soundscape-card sound-${playlist.color}">
+            <div class="soundscape-art" aria-hidden="true"><span>${String(index + 1).padStart(2, "0")}</span><i></i><i></i><i></i><i></i><i></i></div>
+            <p>${playlist.intent}</p><h2>${playlist.title}</h2><small>${playlist.description}</small>
+            <div><a class="soundscape-listen" href="${playlist.url}" target="_blank" rel="noopener noreferrer">Open in Spotify <span aria-hidden="true">↗</span></a><button data-soundscape-now="${playlist.id}">${now?.id===playlist.id?"In visual player":"Set here"}</button><button data-soundscape-save="${playlist.id}" aria-pressed="${saved.includes(playlist.id)}">${saved.includes(playlist.id) ? "Saved ✓" : "Save"}</button>${playlist.custom?`<button class="soundscape-remove" data-soundscape-remove="${playlist.id}" aria-label="Remove ${escapeHTML(playlist.title)}">×</button>`:""}</div>
+          </article>`).join(""):`<p class="soundscape-empty">Nothing matched that search. Try a different word or show all playlists.</p>`}
+        </div>
+        <section class="soundscape-custom" aria-labelledby="soundscape-custom-h"><div><p class="exp-kicker">${t("sound-custom-kicker", "Your own safe track")}</p><h2 id="soundscape-custom-h">${t("sound-custom-title", "Pin a Spotify playlist you already love")}</h2><p>${t("sound-custom-copy", "It stays on this page in this browser. Give it any name you like.")}</p></div><div><label>${t("sound-name", "Name")} <input id="soundscape-custom-title" maxlength="48" placeholder="e.g. My rainy-day playlist"></label><label>${t("sound-url", "Spotify playlist URL")} <input id="soundscape-custom-url" type="url" placeholder="https://open.spotify.com/playlist/…"></label><button class="primary-action" data-action="soundscape-custom-add">${t("sound-add", "Add my playlist")}</button></div></section>
+        <p class="soundscapes-private">${t("sound-private", "Saved picks stay in this browser only. Spotify opens separately and uses Spotify’s own service and privacy settings.")}</p>
+      </div>
     </div>
     <button class="return-home" data-route="home">Return home</button>
   </section>`;
@@ -1293,6 +1371,7 @@ const HOME_TOUR_STEPS = [
   { title: "Support kit", route: "coping", body: "Try different supports, record what actually helped, and build a kit that's genuinely yours." },
   { title: "Communicate", route: "communicate", body: "Prepare words in advance for moments that are hard to explain in the moment." },
   { title: "Calm reset", route: "reset", body: "A guided way to step back when things feel like a lot. Nothing is forced, and you can stop anytime." },
+  { title: "Soundscapes", route: "soundscapes", body: "Optional Spotify playlists for studying, resting, or changing the feel of a room. Keep only what works for you." },
   { title: "Plan", route: "plan", body: "Sort what's actually happening into Now, Later, and Not Today — not an overwhelming to-do list." },
   { title: "Understand", route: "understand", body: "Plain-language explanations of common autistic experiences, without labels or checklists." },
   { title: "Evidence", route: "research", body: "Real, cited research on autism — what's known, what isn't, and where it came from." },
@@ -1349,7 +1428,7 @@ function home() {
   const activeNeed = homeFlows?.panel(homeNeedOpen);
   let lastRoute = "";
   try { lastRoute = localStorage.getItem("luneura-v4-last-space") || ""; } catch {}
-  const routeLabels = { journal:"Journal", coping:"Support kit", communicate:"Communication", plan:"Plan", assessment:"Notice patterns", understand:"Explore", research:"Evidence", reset:"Calm reset", stories:"Stories", resources:"Resources", parents:"Parents & supporters" };
+  const routeLabels = { journal:"Journal", coping:"Support kit", communicate:"Communication", plan:"Plan", assessment:"Notice patterns", understand:"Explore", research:"Evidence", reset:"Calm reset", soundscapes:"Soundscapes", stories:"Stories", resources:"Resources", parents:"Parents & supporters" };
   const hasPersonalData = entries.length > 0 || kit.length > 0 || Boolean(planText);
 
   return `<section class="scene home-experience" aria-labelledby="home-h">
@@ -1447,7 +1526,7 @@ function resourceGuideSubpage(kind) {
 function schoolGuide(){ return resourceGuideSubpage("school"); }
 function booksGuide(){ return resourceGuideSubpage("books"); }
 
-const routes = { home, checkin, coping: kitScene, reset, journal: journalScene, communicate, plan, understand, stories, profile, parents, assessment, research: researchScene, resources, schoolguide: schoolGuide, books: booksGuide, guide, trust };
+const routes = { home, checkin, coping: kitScene, reset, journal: journalScene, soundscapes: soundscapesScene, communicate, plan, understand, stories, profile, parents, assessment, research: researchScene, resources, schoolguide: schoolGuide, books: booksGuide, guide, trust };
 let currentRoute = "home";
 let resetStep = 0;
 
@@ -1524,6 +1603,7 @@ function render(route, announce = true) {
     try { localStorage.setItem("luneura-v4-last-space", currentRoute); } catch {}
   }
   main.innerHTML = routes[currentRoute]();
+  applyLanguage();
   if(currentRoute==="schoolguide"||currentRoute==="books") window.scrollTo({top:0,behavior:"auto"});
   if(currentRoute==="profile")enhanceScrapbook();
   if(currentRoute==="home"){requestAnimationFrame(enhanceHomeConnectors);setTimeout(enhanceHomeConnectors,300);}
@@ -1545,6 +1625,16 @@ function render(route, announce = true) {
 }
 
 document.addEventListener("click", event => {
+  const languageButton = event.target.closest("[data-language]");
+  if (languageButton) {
+    currentLanguage = languageButton.dataset.language;
+    localStorage.setItem("luneura-v4-language", currentLanguage);
+    main.innerHTML = routes[currentRoute]();
+    applyLanguage();
+    languageButton.focus({ preventScroll: true });
+    live.textContent = currentLanguage === "es" ? "Idioma cambiado a español" : currentLanguage === "fr" ? "Langue changée en français" : "Language changed to English";
+    return;
+  }
   const guideStarter=event.target.closest("[data-guide-starter]");
   if(guideStarter){sendGuideMessage(guideStarter.dataset.guideStarter);return;}
   if(event.target.closest("[data-home-all-spaces]")){placesPanel.hidden=false;placesButton.setAttribute("aria-expanded","true");placesPanel.querySelector("button")?.focus();return;}
@@ -1562,6 +1652,66 @@ document.addEventListener("click", event => {
     if(routeButton.dataset.seedResearch) pendingResearchQuery=routeButton.dataset.seedResearch;
     if(routeButton.dataset.seedMessage) localStorage.setItem("luneura-v4-communicate-draft",routeButton.dataset.seedMessage);
     return render(routeButton.dataset.route);
+  }
+
+  const soundscapeSave = event.target.closest("[data-soundscape-save]");
+  if (soundscapeSave) {
+    const id = soundscapeSave.dataset.soundscapeSave;
+    const saved = savedSoundscapes();
+    writeJSON("luneura-v4-soundscapes", saved.includes(id) ? saved.filter(item => item !== id) : [...saved, id]);
+    main.innerHTML = soundscapesScene();
+    document.querySelector(`[data-soundscape-save="${id}"]`)?.focus({ preventScroll: true });
+    live.textContent = saved.includes(id) ? "Playlist removed from saved picks" : "Playlist saved on this device";
+    return;
+  }
+  const soundscapeFilterButton = event.target.closest("[data-soundscape-filter]");
+  if (soundscapeFilterButton) {
+    soundscapeFilter = soundscapeFilterButton.dataset.soundscapeFilter;
+    main.innerHTML = soundscapesScene();
+    document.querySelector(`[data-soundscape-filter="${soundscapeFilter}"]`)?.focus({ preventScroll: true });
+    return;
+  }
+  const soundscapeTheme = event.target.closest("[data-soundscape-theme]");
+  if (soundscapeTheme) {
+    const settings=soundscapeSettings(); settings.recordTheme=soundscapeTheme.dataset.soundscapeTheme; writeJSON("luneura-v4-soundscapes-settings",settings);
+    main.innerHTML=soundscapesScene(); document.querySelector(`[data-soundscape-theme="${settings.recordTheme}"]`)?.focus({preventScroll:true}); live.textContent="Record color saved on this device"; return;
+  }
+  const focusMinutes=event.target.closest("[data-focus-minutes]");
+  if(focusMinutes){ clearSoundscapeTimer(); const total=Number(focusMinutes.dataset.focusMinutes)*60; soundscapeTimer={total,left:total,running:false}; main.innerHTML=soundscapesScene(); document.querySelector(`[data-focus-minutes="${total/60}"]`)?.focus({preventScroll:true}); return; }
+  if(event.target.closest("[data-focus-timer-toggle]")){ if(soundscapeTimer.running){clearSoundscapeTimer();soundscapeTimer.running=false;}else startSoundscapeTimer();updateSoundscapeTimer();return; }
+  if(event.target.closest("[data-focus-timer-reset]")){clearSoundscapeTimer();soundscapeTimer.left=soundscapeTimer.total;soundscapeTimer.running=false;updateSoundscapeTimer();live.textContent="Focus timer reset";return;}
+  const soundscapeNowButton = event.target.closest("[data-soundscape-now]");
+  if (soundscapeNowButton) {
+    const id = soundscapeNowButton.dataset.soundscapeNow, current = soundscapeNow();
+    writeJSON("luneura-v4-soundscapes-now", { id, playing: current?.id === id ? !current.playing : true });
+    main.innerHTML = soundscapesScene();
+    document.querySelector(`[data-soundscape-now="${id}"]`)?.focus({ preventScroll: true });
+    live.textContent = current?.id === id && current.playing ? "Visual record paused. Audio in Spotify is unchanged." : "Visual record spinning. Audio plays separately in Spotify.";
+    return;
+  }
+  const removeSoundscape = event.target.closest("[data-soundscape-remove]");
+  if (removeSoundscape) {
+    const id = removeSoundscape.dataset.soundscapeRemove;
+    writeJSON("luneura-v4-custom-soundscapes", customSoundscapes().filter(item => item.id !== id));
+    if (soundscapeNow()?.id === id) writeJSON("luneura-v4-soundscapes-now", null);
+    main.innerHTML = soundscapesScene(); live.textContent = "Your custom playlist was removed from this browser";
+    return;
+  }
+  if (event.target.closest("[data-action='soundscape-custom-add']")) {
+    const title = document.querySelector("#soundscape-custom-title")?.value.trim();
+    const url = document.querySelector("#soundscape-custom-url")?.value.trim();
+    let parsed;
+    try { parsed = new URL(url); } catch {}
+    if (!title || !parsed || parsed.protocol !== "https:" || !/(^|\.)spotify\.com$/i.test(parsed.hostname) || !parsed.pathname.includes("/playlist/")) {
+      live.textContent = "Add a name and a Spotify playlist link, like open.spotify.com/playlist/…";
+      document.querySelector(!title ? "#soundscape-custom-title" : "#soundscape-custom-url")?.focus();
+      return;
+    }
+    const items = customSoundscapes();
+    items.push({ id: `custom-${Date.now()}`, title, intent: "Your saved pick", description: "A playlist you chose for yourself.", color: "coral", situations: ["study", "transition", "rest"], url: parsed.href, custom: true });
+    writeJSON("luneura-v4-custom-soundscapes", items); soundscapeFilter = "all"; soundscapeQuery = "";
+    main.innerHTML = soundscapesScene(); live.textContent = `${title} added to Soundscapes on this device`;
+    return;
   }
 
   // ---- homepage live modules ----
@@ -2089,6 +2239,11 @@ document.addEventListener("drop", event => {
 });
 
 document.addEventListener("input", event => {
+  if (event.target.id === "soundscape-search") {
+    soundscapeQuery = event.target.value;
+    main.innerHTML = soundscapesScene();
+    const next = document.querySelector("#soundscape-search"); next?.focus(); next?.setSelectionRange(soundscapeQuery.length, soundscapeQuery.length);
+  }
   if(event.target.matches("[data-scrapbook-text]")){const settings=scrapbookSettings();settings[event.target.dataset.scrapbookText]=event.target.value;writeJSON("luneura-v4-scrapbook-settings",settings);const cover=document.querySelector(".sb-cover");if(cover){if(event.target.dataset.scrapbookText==="title")cover.querySelector("h2").textContent=event.target.value||"My Luneura";if(event.target.dataset.scrapbookText==="subtitle")cover.querySelector("h2+p").textContent=event.target.value;}live.textContent="Book title saved";}
   if(event.target.matches("[data-memory-note]")){const items=personalKnowledge(),item=items.find(x=>x.id===event.target.dataset.memoryNote);if(item){item.note=event.target.value;savePersonalKnowledge(items);}}
   if(event.target.matches("[data-kit-note]")){const records=kitRecords(),id=event.target.dataset.kitNote,record=Object.assign({contexts:[],outcome:"",note:""},records[id]||{});record.note=event.target.value;records[id]=record;writeJSON("luneura-v4-kit-records",records);}
@@ -2129,6 +2284,13 @@ document.addEventListener("input", event => {
     const box = document.querySelector(".parent-checklist"); const total = box?.querySelectorAll("input").length || 0; const checked = box?.querySelectorAll("input:checked").length || 0;
     const progress = document.querySelector(".parent-progress"); if (progress) progress.textContent = `${checked} of ${total} ideas marked useful`;
   }
+});
+
+document.addEventListener("change", event => {
+  if (event.target.id !== "soundscape-sort") return;
+  soundscapeSort = event.target.value;
+  main.innerHTML = soundscapesScene();
+  document.querySelector("#soundscape-sort")?.focus({ preventScroll: true });
 });
 
 const preferencesButton = document.querySelector("#preferences-button");
@@ -2184,6 +2346,7 @@ document.querySelectorAll("[data-customize]").forEach(button => button.addEventL
 });
 
 applyAppearance();
+applyLanguage();
 const requestedBookPage=new URLSearchParams(location.search).get("book");
 if(requestedBookPage&&location.hash.slice(1)==="profile"){const pages={cover:0,planner:1,journal:2,supports:3,flashcards:4,saved:5,noticed:6,share:7};if(requestedBookPage in pages)profileBookPage=pages[requestedBookPage];}
 render(location.hash.slice(1) || "home", false);

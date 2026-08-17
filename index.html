@@ -15,37 +15,39 @@
         <strong>Luneura</strong>
       </button>
       <nav aria-label="Main navigation">
-        <button data-route="understand">Explore</button>
-        <button data-route="journal">Reflect</button>
-        <button data-route="coping">Support kit</button>
-        <button data-route="research">Evidence</button>
-        <button data-route="assessment">Notice patterns</button>
-        <button id="places-button" aria-expanded="false">All spaces <span class="nav-chevron" aria-hidden="true">⌄</span><small>11 more</small></button>
+        <button data-route="understand" data-i18n="nav-explore">Explore</button>
+        <button data-route="journal" data-i18n="nav-reflect">Reflect</button>
+        <button data-route="coping" data-i18n="nav-kit">Support kit</button>
+        <button data-route="research" data-i18n="nav-evidence">Evidence</button>
+        <button data-route="assessment" data-i18n="nav-patterns">Notice patterns</button>
+        <button id="places-button" aria-expanded="false"><span data-i18n="nav-all">All spaces</span> <span class="nav-chevron" aria-hidden="true">⌄</span><small>12 more</small></button>
       </nav>
-      <button class="preferences" id="preferences-button" aria-expanded="false"><span aria-hidden="true">◐</span> Make this easier</button>
+      <button class="preferences" id="preferences-button" aria-expanded="false"><span aria-hidden="true">◐</span> <span data-i18n="preferences-button">Make this easier</span></button>
     </header>
 
     <aside class="places-panel" id="places-panel" hidden>
       <p>All Luneura spaces</p>
-      <button data-route="guide"><span>00</span>Luneura Guide · Talk it through</button>
-      <button data-route="research" class="places-mobile-only"><span>01</span>Evidence · Research library</button>
-      <button data-route="assessment" class="places-mobile-only"><span>02</span>Notice patterns</button>
-      <button data-route="reset"><span>03</span>Calm reset</button>
-      <button data-route="communicate"><span>04</span>Communication workbench</button>
-      <button data-route="plan"><span>05</span>Make a plan</button>
-      <button data-route="stories"><span>06</span>Stories</button>
-      <button data-route="resources"><span>07</span>Find resources</button>
-      <button data-route="parents"><span>08</span>For parents & supporters</button>
-      <button data-route="profile"><span>09</span>My Luneura</button>
-      <button data-route="trust"><span>10</span>Trust, privacy & how it works</button>
+      <button data-route="guide"><span>00</span><b data-i18n="space-guide">Luneura Guide · Talk it through</b></button>
+      <button data-route="research" class="places-mobile-only"><span>01</span><b data-i18n="space-evidence">Evidence · Research library</b></button>
+      <button data-route="assessment" class="places-mobile-only"><span>02</span><b data-i18n="nav-patterns">Notice patterns</b></button>
+      <button data-route="reset"><span>03</span><b data-i18n="space-reset">Calm reset</b></button>
+      <button data-route="communicate"><span>04</span><b data-i18n="space-communicate">Communication workbench</b></button>
+      <button data-route="plan"><span>05</span><b data-i18n="space-plan">Make a plan</b></button>
+      <button data-route="stories"><span>06</span><b data-i18n="space-stories">Stories</b></button>
+      <button data-route="resources"><span>07</span><b data-i18n="space-resources">Find resources</b></button>
+      <button data-route="parents"><span>08</span><b data-i18n="space-parents">For parents & supporters</b></button>
+      <button data-route="profile"><span>09</span><b data-i18n="space-profile">My Luneura</b></button>
+      <button data-route="soundscapes"><span>10</span><b data-i18n="space-soundscapes">Soundscapes</b></button>
+      <button data-route="trust"><span>11</span><b data-i18n="space-trust">Trust, privacy & how it works</b></button>
     </aside>
 
     <aside class="preferences-panel" id="preferences-panel" hidden>
-      <h2>Make this page easier</h2>
-      <label><input type="checkbox" id="calmer-colors" /> Calmer colors</label>
-      <label><input type="checkbox" id="larger-text" /> Larger text</label>
-      <label><input type="checkbox" id="higher-contrast" /> Higher contrast</label>
-      <label><input type="checkbox" id="reduce-motion" /> Reduce motion</label>
+      <h2 data-i18n="preferences-title">Make this page easier</h2>
+      <label><input type="checkbox" id="calmer-colors" /> <span data-i18n="preferences-colors">Calmer colors</span></label>
+      <label><input type="checkbox" id="larger-text" /> <span data-i18n="preferences-text">Larger text</span></label>
+      <label><input type="checkbox" id="higher-contrast" /> <span data-i18n="preferences-contrast">Higher contrast</span></label>
+      <label><input type="checkbox" id="reduce-motion" /> <span data-i18n="preferences-motion">Reduce motion</span></label>
+      <section class="language-controls" aria-labelledby="language-title"><h3 id="language-title" data-i18n="language-title">Language</h3><div role="group" aria-label="Language"><button data-language="en">English</button><button data-language="es">Español</button><button data-language="fr">Français</button></div></section>
       <section class="appearance-controls" aria-labelledby="appearance-title">
         <h3 id="appearance-title">Personalize</h3>
         <p>Choose what feels closest. Saved only on this device.</p>
@@ -60,8 +62,8 @@
         </fieldset>
         <p class="appearance-note">Your journal's cover, paper, and tint are personalized from within the journal itself.</p>
       </section>
-      <button id="replay-tour" class="text-action">Replay the welcome tour</button>
-      <button id="close-preferences">Done</button>
+      <button id="replay-tour" class="text-action" data-i18n="preferences-tour">Replay the welcome tour</button>
+      <button id="close-preferences" data-i18n="preferences-done">Done</button>
     </aside>
 
     <button class="guide-access" data-route="guide" aria-label="Open Luneura Guide — Talk it through"><span class="guide-glyph" aria-hidden="true"><i></i><i></i></span><span class="guide-access-copy"><b>Luneura Guide</b><small>Talk it through</small></span></button>
@@ -69,6 +71,6 @@
     <div class="live-region" aria-live="polite" aria-atomic="true"></div>
     <script src="home-flows.js?v=1"></script>
     <script src="resource-guides.js?v=1"></script>
-    <script src="app.js?v=24"></script>
+    <script src="app.js?v=27"></script>
   </body>
 </html>
