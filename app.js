@@ -1029,7 +1029,7 @@ const GUIDE_RULES=[
   {keywords:["write","journal","vent","get this out"],text:"Journal is a private space. Nothing you write there is shared anywhere automatically.",routes:[["journal","Journal"]]},
   {keywords:["plan","organize","to-do","todo","schedule"],text:"Plan sorts things into Now, Later, and Not Today, instead of one long overwhelming list.",routes:[["plan","Plan"]]},
   {keywords:["mask","masking","hide","pretend","pass as"],text:"Masking is a well-documented autistic experience. Understand has a plain-language page on it, and Evidence has the actual research behind it.",routes:[["understand","Understand"],["research","Evidence"]]},
-  {keywords:["burnout","exhausted","no energy","tired all the time"],text:"Autistic burnout is real and distinct from ordinary tiredness. Evidence has the research, and Support Kit has things people use to recover.",routes:[["research","Evidence"],["coping","Support Kit"]]},
+  {keywords:["burnout","burned out","burnt out","burning out","exhausted","no energy","tired all the time"],text:"Autistic burnout is real and distinct from ordinary tiredness. Evidence has the research, and Support Kit has things people use to recover.",routes:[["research","Evidence"],["coping","Support Kit"]]},
   {keywords:["sensory","loud","bright","texture","too noisy"],text:"Support Kit has sensory tools people actually keep and use, and Understand explains why sensory input can feel more intense.",routes:[["coping","Support Kit"],["understand","Understand"]]},
   {keywords:["am i autistic","do i have autism","diagnos","is this autism","could i be autistic"],text:"I can't tell you that, and I wouldn't want to guess. Notice Your Patterns is a reflective set of questions, not a score or a diagnosis, that some people find useful before or alongside talking to a professional.",routes:[["assessment","Notice Your Patterns"],["trust","How Luneura works"]]},
   {keywords:["pattern","notice something","reflect on myself"],text:"Notice Your Patterns walks through reflective questions about yourself. It never produces a score or a label.",routes:[["assessment","Notice Your Patterns"]]},
@@ -1063,22 +1063,23 @@ function sendGuideMessage(text){
 function guide(){
   const copy=GUIDE_COPY;
   return `<section class="scene guide-experience" aria-labelledby="guide-h">
-    <header class="guide-head"><div><p class="exp-kicker">${copy.eyebrow}</p><h1 id="guide-h">${copy.title}</h1><p>${copy.intro}</p></div></header>
-    <div class="guide-workspace">
-      <nav class="guide-mode-rail" aria-label="Conversation starters">${GUIDE_STARTERS.map(item=>`<button data-guide-starter="${escapeHTML(item.prompt)}"><b>${item.label}</b></button>`).join("")}</nav>
-      <section class="guide-conversation" aria-label="Luneura Guide conversation">
-        <div class="guide-thread" role="log" aria-live="polite" aria-label="Conversation">
-          ${guideThread.length?guideThread.map(m=>m.role==="user"
-            ?`<article class="guide-message guide-message-user"><span>You</span><div><p>${escapeHTML(m.text)}</p></div></article>`
-            :`<article class="guide-message guide-message-response"><span>Luneura Guide</span><div><p>${escapeHTML(m.text)}</p>${m.routes?`<div class="guide-route-strip">${m.routes.map(([route,label])=>`<button data-route="${route}">${label} →</button>`).join("")}</div>`:""}</div></article>`
-          ).join(""):`<p class="guide-preview-label">Try a starter above, or type your own message below.</p>`}
-        </div>
-        <form class="guide-composer" aria-label="Guide message composer" data-guide-form><div class="guide-composer-top"><label for="guide-message">What would you like to talk through?</label><span>Not saved once you leave this page</span></div><div class="guide-compose-row"><textarea id="guide-message" rows="3" placeholder="Type a message…">${escapeHTML(guideDraft)}</textarea><button type="submit">Send</button></div></form>
-        <p class="guide-session-note">Nothing here is saved automatically. Anything you want to keep in Journal, Plan, Communicate, Support Kit, or My Luneura requires a separate, explicit choice there.</p>
-      </section>
-      <aside class="guide-action-drawer"><p>Jump straight there</p>${[["journal","Write privately"],["communicate","Make a communication card"],["plan","Add something to Plan"],["profile","Keep something in My Luneura"],["resources","Find outside support"]].map(([route,label])=>`<button data-route="${route}">${label}<span>→</span></button>`).join("")}<div><strong>Need urgent help?</strong><p>The Guide will not provide emergency support. Use local emergency or crisis services when someone may be in immediate danger.</p><button data-route="resources">Open resources →</button></div></aside>
+    <header class="guide-chat-topbar">
+      <div><p class="exp-kicker">${copy.eyebrow}</p><h1 id="guide-h">${copy.title}</h1></div>
+      <button class="text-action" data-route="trust">Not AI · privacy & boundaries →</button>
+    </header>
+    <div class="guide-chat-shell">
+      <div class="guide-chat-thread" role="log" aria-live="polite" aria-label="Conversation with Luneura Guide">
+        ${guideThread.length?guideThread.map(m=>m.role==="user"
+          ?`<div class="guide-bubble guide-bubble-user"><p>${escapeHTML(m.text)}</p></div>`
+          :`<div class="guide-bubble guide-bubble-guide"><span class="guide-avatar" aria-hidden="true">◐</span><div><p>${escapeHTML(m.text)}</p>${m.routes?`<div class="guide-bubble-routes">${m.routes.map(([route,label])=>`<button data-route="${route}">${label} →</button>`).join("")}</div>`:""}</div></div>`
+        ).join(""):`<div class="guide-chat-empty"><span class="guide-avatar" aria-hidden="true">◐</span><p>Hi — I'm the Luneura Guide. Ask me something, or try one of these:</p><div class="guide-chat-starters">${GUIDE_STARTERS.map(item=>`<button data-guide-starter="${escapeHTML(item.prompt)}">${item.label}</button>`).join("")}</div></div>`}
+      </div>
+      <form class="guide-chat-composer" aria-label="Message the Guide" data-guide-form>
+        <textarea id="guide-message" rows="1" placeholder="Type a message…" aria-label="Type a message">${escapeHTML(guideDraft)}</textarea>
+        <button type="submit">Send</button>
+      </form>
     </div>
-    <footer class="guide-boundary"><strong>The Guide will help you use Luneura. It will not replace it.</strong><span>Not AI · not therapy · not diagnosis · not crisis care · nothing sent externally</span><button data-route="trust">Read privacy and boundaries →</button></footer>
+    <p class="guide-chat-footnote"><strong>Not therapy, not crisis care.</strong> Nothing typed here is saved once you leave this page. If you need help urgently, <button class="inline-link" data-route="resources">open Resources</button> for crisis lines.</p>
   </section>`;
 }
 
