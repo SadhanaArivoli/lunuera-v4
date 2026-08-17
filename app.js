@@ -1308,15 +1308,6 @@ function home() {
 
       ${hasPersonalData || routeLabels[lastRoute] ? `<aside class="home-returning" aria-label="Continue in Luneura"><div><span>Welcome back</span><strong>Your things are still here.</strong></div>${hasPersonalData ? `<button data-route="profile">Open My Luneura →</button>` : ""}${routeLabels[lastRoute] ? `<button data-route="${lastRoute}">Continue ${routeLabels[lastRoute]} →</button>` : ""}</aside>` : ""}
 
-      <section class="home-explore" id="home-explore" aria-labelledby="home-explore-title">
-        <header><p class="exp-kicker">For when you know where you want to go</p><h2 id="home-explore-title">Explore Luneura</h2><span>All spaces, in your own order.</span></header>
-        <div>${[
-          ["journal","Journal","Write privately"],["coping","Support kit","Collect what helps"],["communicate","Communicate","Prepare words"],["plan","Plan","Choose one next step"],
-          ["understand","Understand","Plain-language field guide"],["research","Research","Read the evidence"],["assessment","Notice patterns","Reflect without a score"],["stories","Stories","Hear other voices"],
-          ["resources","Resources","Find outside support"],["parents","Parents & supporters","Supporting someone?"],["profile","My Luneura","Open your scrapbook"],["trust","Trust & privacy","See how it works"]
-        ].map(([route,label,note],index)=>`<button data-route="${route}"><span>${String(index+1).padStart(2,"0")}</span><strong>${label}</strong><small>${note}</small><b aria-hidden="true">→</b></button>`).join("")}</div>
-        <button class="home-supporting" data-route="parents"><strong>Supporting someone?</strong><span>Open Parents & Supporters →</span></button>
-      </section>
     </div>
     ${homeTourOpen ? homeTourModal() : ""}
   </section>`;
@@ -1435,7 +1426,7 @@ document.addEventListener("click", event => {
   const homeNeed = event.target.closest("[data-home-need]");
   if(homeNeed){homeNeedOpen=homeNeed.dataset.homeNeed;main.innerHTML=home();main.querySelector("#home-need-panel-title")?.focus({preventScroll:true});live.textContent="A smaller set of choices is open";return;}
   if(event.target.closest("[data-home-need-back]")){homeNeedOpen=null;main.innerHTML=home();main.querySelector("#home-need-title")?.focus({preventScroll:true});live.textContent="All starting points are shown";return;}
-  if(event.target.closest("[data-home-explore]")){homeNeedOpen=null;main.innerHTML=home();main.querySelector("#home-explore")?.scrollIntoView({behavior:document.documentElement.classList.contains("reduce-motion")?"auto":"smooth",block:"start"});main.querySelector("#home-explore-title")?.focus({preventScroll:true});live.textContent="All Luneura spaces are shown";return;}
+  if(event.target.closest("[data-home-explore]")){placesPanel.hidden=false;placesButton.setAttribute("aria-expanded","true");placesPanel.querySelector("button")?.focus();live.textContent="All Luneura spaces are open";return;}
   if (event.target.closest("#places-button")) {
     placesPanel.hidden = !placesPanel.hidden;
     placesButton.setAttribute("aria-expanded", String(!placesPanel.hidden));
