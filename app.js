@@ -848,11 +848,11 @@ function parents() {
     ["Task initiation", "Difficulty starting is not proof of laziness or defiance.", ["Reveal hidden steps.", "Offer a starting bridge.", "Check whether the task, timing, or environment is the barrier."]],
   ];
   return experienceShell("parents", "parents-h", "For parents & supporters", "Understand the person, not manage the behavior", "Centered on understanding, consent, and practical support.", `
-    <a class="parent-school-guide" href="504iep.html">
+    <button class="parent-school-guide" data-route="schoolguide">
       <span>School support guide</span>
       <strong>IEPs and 504 Plans for an Autistic Child</strong>
-      <small>Open the separate parent guide →</small>
-    </a>
+      <small>Open the guide →</small>
+    </button>
     <div class="parent-clipboard">
       <div class="clipboard-clip" aria-hidden="true"><span></span></div>
       <div class="clipboard-paper">
@@ -918,11 +918,11 @@ function resources() {
       <h1 id="resources-h">Where would you like to go next?</h1>
       <p class="exp-lede">A small, curated set of external autism and women-focused organizations. Luneura does not rank or endorse every service they may offer—check fit, location, cost, and privacy for yourself.</p>
     </header>
-    <a class="resource-feature-guide" href="books.html">
+    <button class="resource-feature-guide" data-route="books">
       <span>Reading guide</span>
       <strong>Books on Autism</strong>
-      <small>Open the separate reading guide →</small>
-    </a>
+      <small>Open the reading guide →</small>
+    </button>
     <div class="urgent-help-banner" role="region" aria-labelledby="urgent-help-h">
       <p class="urgent-help-kicker">If you need help right now</p>
       <h2 id="urgent-help-h">Luneura is not built for emergencies. Here is where to go instead.</h2>
@@ -1333,7 +1333,20 @@ function worldMemory() {
   } catch { return { journal: false, bag: 0, plan: "" }; }
 }
 
-const routes = { home, checkin, coping: kitScene, reset, journal: journalScene, communicate, plan, understand, stories, profile, parents, assessment, research: researchScene, resources, guide, trust };
+function resourceGuideSubpage(kind) {
+  const isBooks = kind === "books";
+  const source = globalThis.LuneuraResourceGuides?.[kind] || "";
+  const returnRoute = isBooks ? "resources" : "parents";
+  const title = isBooks ? "Books on Autism" : "IEPs and 504 Plans";
+  return `<section class="scene resource-guide-subpage" aria-labelledby="resource-guide-title">
+    <header><button class="text-action" data-route="${returnRoute}">← Return to ${isBooks ? "Resources" : "Parents & supporters"}</button><span>Luneura guide</span><h1 id="resource-guide-title">${title}</h1></header>
+    <iframe title="${title}" srcdoc="${escapeHTML(source)}" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"></iframe>
+  </section>`;
+}
+function schoolGuide(){ return resourceGuideSubpage("school"); }
+function booksGuide(){ return resourceGuideSubpage("books"); }
+
+const routes = { home, checkin, coping: kitScene, reset, journal: journalScene, communicate, plan, understand, stories, profile, parents, assessment, research: researchScene, resources, schoolguide: schoolGuide, books: booksGuide, guide, trust };
 let currentRoute = "home";
 let resetStep = 0;
 
@@ -1409,6 +1422,7 @@ function render(route, announce = true) {
     try { localStorage.setItem("luneura-v4-last-space", currentRoute); } catch {}
   }
   main.innerHTML = routes[currentRoute]();
+  if(currentRoute==="schoolguide"||currentRoute==="books") window.scrollTo({top:0,behavior:"auto"});
   if(currentRoute==="profile")enhanceScrapbook();
   if(currentRoute==="home"){requestAnimationFrame(enhanceHomeConnectors);setTimeout(enhanceHomeConnectors,300);}
   if (!document.documentElement.classList.contains("reduce-motion")) {
