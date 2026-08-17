@@ -1286,3 +1286,11 @@ html.higher-contrast .guide-conversation,html.higher-contrast .guide-mode-rail,h
 @media(min-width:1500px){
   .home-tool-guide{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
+
+/* Separate the major homepage modules—not the small tool choices. */
+@media(min-width:1101px){
+  .home-canvas{column-gap:26px;row-gap:26px}
+  .home-module .hm-kicker,.home-module .hm-journal-heading .hm-kicker{font-size:12px}
+  .home-module .hm-kicker span,.home-module .hm-journal-heading>span{font-size:10.5px}
+  .home-index-trail{margin-top:26px}
+}
