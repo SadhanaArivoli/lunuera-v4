@@ -1289,13 +1289,6 @@ html.higher-contrast .guide-conversation,html.higher-contrast .guide-mode-rail,h
 
 /* Give each homepage tool its own visual breathing room. */
 @media(min-width:1101px){
-  .home-tool-guide{column-gap:18px;row-gap:15px;padding:22px 24px}
-  .home-tool-guide header{margin-bottom:7px}
-  .home-tool-guide header p{font-size:22px}
-  .home-tool-guide header span{font-size:10px}
-  .home-tool-guide button{min-height:52px;padding:8px 10px;gap:7px}
-  .home-tool-guide button>span{width:22px;height:22px;font-size:8px}
-  .home-tool-guide button strong{font-size:12px}
-  .home-tool-guide button small{font-size:9px}
-  .home-tool-guide button>b{font-size:13px}
+  .home-tool-guide{column-gap:12px;row-gap:10px;padding:18px 20px}
+  .home-tool-guide header{margin-bottom:5px}
 }
