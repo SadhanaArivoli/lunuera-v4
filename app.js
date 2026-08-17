@@ -1198,6 +1198,7 @@ const HOME_TOUR_STEPS = [
 ];
 let homeTourOpen = false;
 let homeTourStep = 0;
+let homeNeedOpen = null;
 function homeTourModal() {
   const step = HOME_TOUR_STEPS[homeTourStep];
   const last = homeTourStep === HOME_TOUR_STEPS.length - 1;
@@ -1221,6 +1222,7 @@ function homeTourModal() {
 }
 
 function home() {
+  const homeFlows = globalThis.LuneuraHomeFlows;
   const bookSettings = scrapbookSettings();
   const entries = journalEntries().slice().sort((a, b) => new Date(b.date) - new Date(a.date));
   const kit = kitState();
@@ -1236,6 +1238,11 @@ function home() {
   const plannerPeek = planText
     ? { example: false, text: planText, meta: "Your current plan · saved in this browser" }
     : { example: true, text: "Tuesday: quiet morning, appointment at 2, recovery time afterward.", meta: "Example planner — yours will appear here" };
+  const activeNeed = homeFlows?.panel(homeNeedOpen);
+  let lastRoute = "";
+  try { lastRoute = localStorage.getItem("luneura-v4-last-space") || ""; } catch {}
+  const routeLabels = { journal:"Journal", coping:"Support kit", communicate:"Communication", plan:"Plan", assessment:"Notice patterns", understand:"Explore", research:"Evidence", reset:"Calm reset", stories:"Stories", resources:"Resources", parents:"Parents & supporters" };
+  const hasPersonalData = entries.length > 0 || kit.length > 0 || Boolean(planText);
 
   return `<section class="scene home-experience" aria-labelledby="home-h">
     <div class="home-canvas">
@@ -1249,6 +1256,23 @@ function home() {
         </div>
         <div class="home-purpose"><span>No account needed</span><span>Saved on this device</span><span>Delete anytime</span></div>
       </div>
+
+      <section class="home-need-first" aria-labelledby="home-need-title">
+        <header>
+          <div><p class="exp-kicker">Start with what you need</p><h2 id="home-need-title">What would help right now?</h2></div>
+          <span>Pick one. You do not need to use everything.</span>
+        </header>
+        ${activeNeed ? `<div class="home-need-panel" aria-live="polite">
+          <button class="home-need-back" data-home-need-back>← All starting points</button>
+          <h3 tabindex="-1" id="home-need-panel-title">${activeNeed.title}</h3>
+          <p>${activeNeed.note}</p>
+          <div class="home-need-actions">${activeNeed.actions.map((action, index) => `<button class="${action.primary ? "is-primary" : ""}" ${action.route ? `data-route="${action.route}"` : "data-home-explore"}${action.seedMessage ? ` data-seed-message="${escapeHTML(action.seedMessage)}"` : ""}>
+            <span>${String(index + 1).padStart(2,"0")}</span><strong>${action.label}</strong>${action.detail ? `<small>${action.detail}</small>` : ""}${action.development ? `<em>In development</em>` : ""}<b aria-hidden="true">→</b>
+          </button>`).join("")}</div>
+        </div>` : `<div class="home-need-choices">${(homeFlows?.choices || []).map((choice, index) => `<button data-home-need="${choice.id}"><span>${String(index + 1).padStart(2,"0")}</span><strong>${choice.label}</strong><small>${choice.note}</small><b aria-hidden="true">→</b></button>`).join("")}</div>`}
+      </section>
+
+      ${hasPersonalData || routeLabels[lastRoute] ? `<aside class="home-returning" aria-label="Continue in Luneura"><div><span>Welcome back</span><strong>Your things are still here.</strong></div>${hasPersonalData ? `<button data-route="profile">Open My Luneura →</button>` : ""}${routeLabels[lastRoute] ? `<button data-route="${lastRoute}">Continue ${routeLabels[lastRoute]} →</button>` : ""}</aside>` : ""}
 
       <section class="home-scrapbook-hub" aria-labelledby="home-book-title">
         <div class="home-book-wrap">
@@ -1282,6 +1306,15 @@ function home() {
           </button>
         </div>
         <nav class="home-book-more" aria-label="More pages inside My Luneura"><span>Also inside your book</span><button data-route="communicate">Flashcards</button><button data-route="profile">Saved</button><button data-route="assessment">Noticed</button><button data-route="profile">Share</button></nav>
+      </section>
+      <section class="home-explore" id="home-explore" aria-labelledby="home-explore-title">
+        <header><p class="exp-kicker">For when you know where you want to go</p><h2 id="home-explore-title">Explore Luneura</h2><span>All spaces, in your own order.</span></header>
+        <div>${[
+          ["journal","Journal","Write privately"],["coping","Support kit","Collect what helps"],["communicate","Communicate","Prepare words"],["plan","Plan","Choose one next step"],
+          ["understand","Understand","Plain-language field guide"],["research","Research","Read the evidence"],["assessment","Notice patterns","Reflect without a score"],["stories","Stories","Hear other voices"],
+          ["resources","Resources","Find outside support"],["parents","Parents & supporters","Supporting someone?"],["profile","My Luneura","Open your scrapbook"],["trust","Trust & privacy","See how it works"]
+        ].map(([route,label,note],index)=>`<button data-route="${route}"><span>${String(index+1).padStart(2,"0")}</span><strong>${label}</strong><small>${note}</small><b aria-hidden="true">→</b></button>`).join("")}</div>
+        <button class="home-supporting" data-route="parents"><strong>Supporting someone?</strong><span>Open Parents & Supporters →</span></button>
       </section>
     </div>
     ${homeTourOpen ? homeTourModal() : ""}
@@ -1369,13 +1402,9 @@ function render(route, announce = true) {
   if (currentRoute !== "understand") understandOpen = null;
   if (currentRoute !== "stories") storyOpen = null;
   if (currentRoute === "home") {
-    let tourSeen = true;
-    try { tourSeen = localStorage.getItem("luneura-v4-tour-seen") === "true"; } catch {}
-    if (!tourSeen) {
-      homeTourOpen = true;
-      homeTourStep = 0;
-      try { localStorage.setItem("luneura-v4-tour-seen", "true"); } catch {}
-    }
+    homeNeedOpen = null;
+  } else {
+    try { localStorage.setItem("luneura-v4-last-space", currentRoute); } catch {}
   }
   main.innerHTML = routes[currentRoute]();
   if(currentRoute==="profile")enhanceScrapbook();
@@ -1402,6 +1431,10 @@ document.addEventListener("click", event => {
   const guideChoice=event.target.closest("[data-guide-mode]");
   if(guideChoice){guideMode=guideChoice.dataset.guideMode;main.innerHTML=guide();document.querySelector(`[data-guide-mode="${guideMode}"]`)?.focus({preventScroll:true});live.textContent=`${GUIDE_MODES.find(x=>x.id===guideMode)?.label||"Guide mode"} selected`;return;}
   if(event.target.closest("[data-home-all-spaces]")){placesPanel.hidden=false;placesButton.setAttribute("aria-expanded","true");placesPanel.querySelector("button")?.focus();return;}
+  const homeNeed = event.target.closest("[data-home-need]");
+  if(homeNeed){homeNeedOpen=homeNeed.dataset.homeNeed;main.innerHTML=home();main.querySelector("#home-need-panel-title")?.focus({preventScroll:true});live.textContent="A smaller set of choices is open";return;}
+  if(event.target.closest("[data-home-need-back]")){homeNeedOpen=null;main.innerHTML=home();main.querySelector("#home-need-title")?.focus({preventScroll:true});live.textContent="All starting points are shown";return;}
+  if(event.target.closest("[data-home-explore]")){homeNeedOpen=null;main.innerHTML=home();main.querySelector("#home-explore")?.scrollIntoView({behavior:document.documentElement.classList.contains("reduce-motion")?"auto":"smooth",block:"start"});main.querySelector("#home-explore-title")?.focus({preventScroll:true});live.textContent="All Luneura spaces are shown";return;}
   if (event.target.closest("#places-button")) {
     placesPanel.hidden = !placesPanel.hidden;
     placesButton.setAttribute("aria-expanded", String(!placesPanel.hidden));
