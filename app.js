@@ -1179,17 +1179,21 @@ function experienceShell(place, id, kicker, title, description, panel, extraClas
 }
 
 // ---- Home: a completely new editorial composition, not a room ---------------------
-let homeDraftEntryId = null;
-let homeInspectedKit = null;
-
 function home() {
   const entries = journalEntries().slice().sort((a, b) => new Date(b.date) - new Date(a.date));
-  const draft = homeDraftEntryId ? entries.find(e => e.id === homeDraftEntryId) : null;
-  const latest = draft || entries[0] || null;
   const kit = kitState();
-  const kitPreviewIds = [...kit, ...KIT_ITEMS.map(i => i.id).filter(id => !kit.includes(id))].slice(0, 3);
-  const inspected = KIT_ITEMS.find(i => i.id === homeInspectedKit);
-  const savedResearch = readJSON("luneura-v4-research-saved", []);
+  const planText = localStorage.getItem("luneura-v4-plan") || "";
+
+  const journalPeek = entries.length
+    ? { example: false, text: entries[0].text || "A blank page, waiting.", meta: `Entry ${entries.length} · saved in this browser` }
+    : { example: true, text: "Loud hallway before first period. Put my headphones on and it actually helped.", meta: "Example entry — yours will look like this" };
+  const kitNames = kit.map(id => KIT_ITEMS.find(i => i.id === id)?.name).filter(Boolean);
+  const kitPeek = kitNames.length
+    ? { example: false, items: kitNames.slice(0, 3), meta: `${kitNames.length} kept in your kit` }
+    : { example: true, items: ["Noise-reducing headphones", "A scripted exit line", "Something to fidget with"], meta: "Example kit — build your own" };
+  const plannerPeek = planText
+    ? { example: false, text: planText, meta: "Your current plan · saved in this browser" }
+    : { example: true, text: "Tuesday: quiet morning, appointment at 2, recovery time afterward.", meta: "Example planner — yours will appear here" };
 
   return `<section class="scene home-experience" aria-labelledby="home-h">
     <div class="home-canvas">
@@ -1204,49 +1208,44 @@ function home() {
         <div class="home-purpose"><span>No account needed</span><span>Saved on this device</span><span>Delete anytime</span></div>
       </div>
 
-      <aside class="home-tool-guide" aria-label="Luneura tools">
-        <header><p>What would help right now?</p><span>Pick one. You do not need to use everything.</span></header>
-        ${[["journal","Journal","Write privately"],["coping","Support kit","Collect what helps"],["communicate","Flashcards","Prepare words"],["plan","Planner","Plan gently"],["assessment","Notice patterns","Explore what feels familiar"],["research","Evidence","Read the research"],["resources","Resources","Find outside support"],["stories","Stories","Hear other voices"],["reset","Calm reset","When it's all a lot"],["understand","Understand","Open the field guide"],["checkin","Check-in","Not sure where to start"],["guide","Luneura Guide","Talk it through"]].map(([route,name,note],i)=>`<button data-route="${route}"><span>${String(i+1).padStart(2,"0")}</span><strong>${name}</strong><small>${note}</small><b>→</b></button>`).join("")}
-      </aside>
-
-      <div class="home-module home-module-journal">
-        <div class="hm-journal-heading"><p class="hm-kicker">Your journal</p><span>${entries.length ? `Entry ${entries.length}` : "A blank page"}</span></div>
-        <div class="hm-scrap-label" aria-hidden="true">private thoughts · kept here</div>
-        ${journalPrivacyMode()?`<div class="hm-journal-paper">
-          <textarea id="home-quick-entry" aria-label="Start writing — this becomes a real journal entry" placeholder="Start a thought here…">${latest ? latest.text : ""}</textarea>
+      <section class="home-scrapbook-hub" aria-labelledby="home-book-title">
+        <div class="home-book-wrap">
+          <button class="home-book" data-route="profile" aria-label="Open My Luneura scrapbook">
+            <span class="home-book-rings" aria-hidden="true"></span>
+            <span class="home-book-title" id="home-book-title">My Luneura</span>
+            <strong>Your private scrapbook</strong>
+            <small>${entries.length} journal ${entries.length===1?"entry":"entries"} · ${kit.length} kit ${kit.length===1?"item":"items"}${planText?" · plan started":""}</small>
+            <i class="home-book-tab tab-plan">Plan</i><i class="home-book-tab tab-kit">Keep</i><i class="home-book-tab tab-journal">Reflect</i>
+          </button>
+          <button class="home-open-book" data-route="profile">Open My Luneura →</button>
         </div>
-        <div class="hm-module-foot">
-          <span class="hm-hint">${journalPrivacyMode()==="session"?"Session only — not kept after refresh":entries.length ? `${entries.length} entr${entries.length === 1 ? "y" : "ies"} saved in this browser` : "Saved in this browser as you type"}</span>
-          <button class="text-action" data-action="home-open-journal">Open full journal →</button>
-        </div>`:`<div class="hm-journal-paper hm-journal-privacy"><p>Choose how private writing should be handled before starting.</p><button class="text-action" data-route="journal">Choose privacy first →</button></div>`}
-      </div>
-
-      <div class="home-module home-module-kit">
-        <p class="hm-kicker">My support kit <span>${kit.length ? `${kit.length} kept` : "start here"}</span></p>
-        <div class="hm-kit-row" role="group" aria-label="Inspect a support">
-          ${kitPreviewIds.map(id => { const i = KIT_ITEMS.find(x => x.id === id); return `<button class="hm-kit-item ${kit.includes(id) ? "is-packed" : ""} ${homeInspectedKit === id ? "is-active" : ""}" data-home-inspect="${id}" aria-pressed="${homeInspectedKit === id}" aria-label="${i.name}">${itemIcon(id)}</button>`; }).join("")}
+        <svg class="home-book-connectors" viewBox="0 0 760 520" preserveAspectRatio="none" aria-hidden="true"><path d="M390 120 C470 120 480 74 535 74"/><path d="M405 250 C470 250 480 256 535 256"/><path d="M390 380 C470 380 480 438 535 438"/></svg>
+        <div class="home-book-previews" aria-label="A preview of what your scrapbook can contain">
+          <button class="hm-peek-card hm-peek-plan" data-route="plan">
+            ${plannerPeek.example ? `<span class="hm-peek-tag">Example preview</span>` : `<span class="hm-peek-tag is-yours">Your saved data</span>`}
+            <h3>Planner</h3>
+            <div class="hm-mini-calendar" aria-hidden="true"><b>M</b><b>T</b><b>W</b><b>T</b><b>F</b><i></i><i></i><i class="has-note"></i><i></i><i></i></div>
+            <p>${escapeHTML(plannerPeek.text.slice(0, 92))}${plannerPeek.text.length>92?"…":""}</p>
+            <small>${plannerPeek.meta}</small>
+          </button>
+          <button class="hm-peek-card hm-peek-kit" data-route="coping">
+            ${kitPeek.example ? `<span class="hm-peek-tag">Example preview</span>` : `<span class="hm-peek-tag is-yours">Your saved data</span>`}
+            <h3>Support kit</h3>
+            <ul>${kitPeek.items.map(name => `<li>${escapeHTML(name)}</li>`).join("")}</ul>
+            <small>${kitPeek.meta}</small>
+          </button>
+          <button class="hm-peek-card hm-peek-journal" data-route="journal">
+            ${journalPeek.example ? `<span class="hm-peek-tag">Example preview</span>` : `<span class="hm-peek-tag is-yours">Your saved data</span>`}
+            <h3>Journal</h3>
+            <p>${escapeHTML(journalPeek.text.slice(0, 100))}${journalPeek.text.length > 100 ? "…" : ""}</p>
+            <small>${journalPeek.meta}</small>
+          </button>
         </div>
-        <div class="hm-kit-reveal" aria-live="polite">
-          ${inspected ? `<strong>${inspected.name}</strong><p>${inspected.when}</p>` : `<p class="hm-quiet">Tap something to see what it actually does.</p>`}
-        </div>
-        <button class="text-action" data-route="coping">Build your kit →${kit.length ? ` (${kit.length} packed)` : ""}</button>
-      </div>
-
-      <div class="home-module home-module-research">
-        <p class="hm-kicker">Follow the evidence <span>${savedResearch.length ? `${savedResearch.length} saved` : "plain-language research"}</span></p>
-        <label class="visually-hidden" for="home-research-quick">Search research</label>
-        <input id="home-research-quick" type="search" placeholder="Try “masking” or “burnout”…" autocomplete="off"/>
-        <div id="home-research-live-results" class="hm-live-results"></div>
-      </div>
+      </section>
 
       <nav class="home-index-trail" aria-label="More in Luneura">
         <p>Other ways in</p>
-        <button data-route="communicate"><span>Assemble language</span><b>Communicate</b></button>
-        <button data-route="plan"><span>Reduce the noise</span><b>Plan</b></button>
-        <button data-route="resources"><span>Narrow the search</span><b>Resources</b></button>
-        <button data-route="stories"><span>Encounter a voice</span><b>Stories</b></button>
         <button data-route="parents"><span>Understand, don't manage</span><b>For supporters</b></button>
-        <button data-route="assessment"><span>Explore what feels familiar</span><b>Notice patterns</b></button>
         <button data-route="trust"><span>Privacy, sources & boundaries</span><b>How Luneura works</b></button>
       </nav>
     </div>
@@ -1336,17 +1335,6 @@ document.addEventListener("click", event => {
   }
 
   // ---- homepage live modules ----
-  if (event.target.closest("[data-action='home-open-journal']")) {
-    activeEntryId = homeDraftEntryId || journalEntries().slice().sort((a, b) => new Date(b.date) - new Date(a.date))[0]?.id || null;
-    return render("journal");
-  }
-  const homeInspect = event.target.closest("[data-home-inspect]");
-  if (homeInspect) {
-    homeInspectedKit = homeInspectedKit === homeInspect.dataset.homeInspect ? null : homeInspect.dataset.homeInspect;
-    main.innerHTML = home();
-    document.querySelector(`[data-home-inspect="${homeInspect.dataset.homeInspect}"]`)?.focus({ preventScroll: true });
-    return;
-  }
   const homeResearchOpen = event.target.closest("[data-home-research-open]");
   if (homeResearchOpen) {
     researchDetailId = homeResearchOpen.dataset.homeResearchOpen;
@@ -1861,18 +1849,6 @@ document.addEventListener("input", event => {
       const match = !q || item.textContent.toLowerCase().includes(q);
       item.closest("li").hidden = !match;
     });
-  }
-  if (event.target.id === "home-quick-entry") {
-    const entries = journalEntries();
-    if (!homeDraftEntryId) {
-      homeDraftEntryId = "e" + Date.now();
-      entries.push({ id: homeDraftEntryId, date: new Date().toISOString(), text: "" });
-    }
-    const entry = entries.find(e => e.id === homeDraftEntryId);
-    if (entry) entry.text = event.target.value;
-    writeJournalEntries(entries);
-    const hint = document.querySelector(".hm-module-journal .hm-hint");
-    if (hint) hint.textContent = "Saving on this device…";
   }
   if (event.target.id === "home-research-quick") {
     const q = event.target.value;
