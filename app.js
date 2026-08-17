@@ -1257,23 +1257,6 @@ function home() {
         <div class="home-purpose"><span>No account needed</span><span>Saved on this device</span><span>Delete anytime</span></div>
       </div>
 
-      <section class="home-need-first" aria-labelledby="home-need-title">
-        <header>
-          <div><p class="exp-kicker">Start with what you need</p><h2 id="home-need-title">What would help right now?</h2></div>
-          <span>Pick one. You do not need to use everything.</span>
-        </header>
-        ${activeNeed ? `<div class="home-need-panel" aria-live="polite">
-          <button class="home-need-back" data-home-need-back>← All starting points</button>
-          <h3 tabindex="-1" id="home-need-panel-title">${activeNeed.title}</h3>
-          <p>${activeNeed.note}</p>
-          <div class="home-need-actions">${activeNeed.actions.map((action, index) => `<button class="${action.primary ? "is-primary" : ""}" ${action.route ? `data-route="${action.route}"` : "data-home-explore"}${action.seedMessage ? ` data-seed-message="${escapeHTML(action.seedMessage)}"` : ""}>
-            <span>${String(index + 1).padStart(2,"0")}</span><strong>${action.label}</strong>${action.detail ? `<small>${action.detail}</small>` : ""}${action.development ? `<em>In development</em>` : ""}<b aria-hidden="true">→</b>
-          </button>`).join("")}</div>
-        </div>` : `<div class="home-need-choices">${(homeFlows?.choices || []).map((choice, index) => `<button data-home-need="${choice.id}"><span>${String(index + 1).padStart(2,"0")}</span><strong>${choice.label}</strong><small>${choice.note}</small><b aria-hidden="true">→</b></button>`).join("")}</div>`}
-      </section>
-
-      ${hasPersonalData || routeLabels[lastRoute] ? `<aside class="home-returning" aria-label="Continue in Luneura"><div><span>Welcome back</span><strong>Your things are still here.</strong></div>${hasPersonalData ? `<button data-route="profile">Open My Luneura →</button>` : ""}${routeLabels[lastRoute] ? `<button data-route="${lastRoute}">Continue ${routeLabels[lastRoute]} →</button>` : ""}</aside>` : ""}
-
       <section class="home-scrapbook-hub" aria-labelledby="home-book-title">
         <div class="home-book-wrap">
           <button class="home-book cover-${bookSettings.cover} accent-${bookSettings.accent} paper-${bookSettings.paper} type-${bookSettings.type} tape-${bookSettings.tape} bookmark-${bookSettings.bookmark}" data-route="profile" aria-label="Open My Luneura scrapbook">
@@ -1307,6 +1290,24 @@ function home() {
         </div>
         <nav class="home-book-more" aria-label="More pages inside My Luneura"><span>Also inside your book</span><button data-route="communicate">Flashcards</button><button data-route="profile">Saved</button><button data-route="assessment">Noticed</button><button data-route="profile">Share</button></nav>
       </section>
+
+      <section class="home-need-first" aria-labelledby="home-need-title">
+        <header>
+          <div><p class="exp-kicker">Start with what you need</p><h2 id="home-need-title">What would help right now?</h2></div>
+          <span>Pick one. You do not need to use everything.</span>
+        </header>
+        ${activeNeed ? `<div class="home-need-panel" aria-live="polite">
+          <button class="home-need-back" data-home-need-back>← All starting points</button>
+          <h3 tabindex="-1" id="home-need-panel-title">${activeNeed.title}</h3>
+          <p>${activeNeed.note}</p>
+          <div class="home-need-actions">${activeNeed.actions.map((action, index) => `<button class="${action.primary ? "is-primary" : ""}" ${action.route ? `data-route="${action.route}"` : "data-home-explore"}${action.seedMessage ? ` data-seed-message="${escapeHTML(action.seedMessage)}"` : ""}>
+            <span>${String(index + 1).padStart(2,"0")}</span><strong>${action.label}</strong>${action.detail ? `<small>${action.detail}</small>` : ""}${action.development ? `<em>In development</em>` : ""}<b aria-hidden="true">→</b>
+          </button>`).join("")}</div>
+        </div>` : `<div class="home-need-choices">${(homeFlows?.choices || []).map((choice, index) => `<button data-home-need="${choice.id}"><span>${String(index + 1).padStart(2,"0")}</span><strong>${choice.label}</strong><small>${choice.note}</small><b aria-hidden="true">→</b></button>`).join("")}</div>`}
+      </section>
+
+      ${hasPersonalData || routeLabels[lastRoute] ? `<aside class="home-returning" aria-label="Continue in Luneura"><div><span>Welcome back</span><strong>Your things are still here.</strong></div>${hasPersonalData ? `<button data-route="profile">Open My Luneura →</button>` : ""}${routeLabels[lastRoute] ? `<button data-route="${lastRoute}">Continue ${routeLabels[lastRoute]} →</button>` : ""}</aside>` : ""}
+
       <section class="home-explore" id="home-explore" aria-labelledby="home-explore-title">
         <header><p class="exp-kicker">For when you know where you want to go</p><h2 id="home-explore-title">Explore Luneura</h2><span>All spaces, in your own order.</span></header>
         <div>${[
