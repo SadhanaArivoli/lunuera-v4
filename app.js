@@ -236,6 +236,10 @@ const KIT_ITEMS = [
   { id: "weighted", name: "A weighted lap pad", what: "A small weighted item for your lap or shoulders.", when: "Anxious, restless, or hard-to-settle moments.", why: "Deep pressure input is calming for many people.", evidence: "Mixed but generally positive research on weighted items for anxiety and sleep; effect sizes are modest.", caution: "Not a substitute for addressing the source of distress when that's possible." },
   { id: "card", name: "A prepared communication card", what: "A card that states a need without requiring speech in the moment.", when: "When speaking becomes difficult under stress.", why: "Removes the added load of producing speech while still communicating something true.", evidence: "Widely used in AAC (augmentative and alternative communication) practice with strong practical support.", caution: "Works best when people around you already know it exists." },
   { id: "breathing", name: "A breathing or grounding prompt", what: "A short written script for slowing down — count, name, breathe.", when: "Rising anxiety or a spiraling thought loop.", why: "Externalizing a simple structure can be easier to follow than trying to self-direct from inside overwhelm.", evidence: "Grounding techniques have reasonable general anxiety-reduction evidence; not autism-specific.", caution: "Not effective for shutdown or sensory overload — it targets anxious spiraling specifically." },
+  { id: "body-doubling", name: "Body doubling", what: "Working alongside someone else, in person or on a call, while you each do your own task.", when: "Starting something feels harder than actually doing it, once you're in it.", why: "Another person's presence can act as an external cue for starting, taking some of the load off self-generated motivation.", evidence: "A 2024 peer-reviewed study (ACM) found neurodivergent users overwhelmingly used it to initiate, stay motivated during, and complete tasks — an emerging but real evidence base.", caution: "Patches task initiation for a session; it isn't a substitute for addressing why starting is hard in the first place." },
+  { id: "task-chunking", name: "Breaking a task into visible steps", what: "Writing out a task as a list of small, concrete next actions instead of one big vague goal.", when: "A task feels too big or unclear to start.", why: "Naming the very next small step lowers the activation barrier — you're only committing to something small and achievable.", evidence: "A commonly cited executive-function strategy in both autism and ADHD literature for reducing task-initiation demands.", caution: "Breaking a task down takes some planning itself — sometimes worth doing with someone else, at least the first time." },
+  { id: "visual-timer", name: "A visual timer", what: "A timer that shows time passing as a shrinking shape or color, not just numbers.", when: "Transitions, or tasks with an unclear or hard-to-feel endpoint.", why: "It turns an abstract sense of time into something you can see, which several studies link to better on-task behavior and less transition resistance.", evidence: "Studied in both autism and ADHD contexts, including improved self-regulation in young children using visual timers.", caution: "Some people find a visible countdown adds pressure rather than easing it — worth trying before relying on it." },
+  { id: "if-then-plan", name: "An if-then plan", what: "Deciding in advance: 'If X happens, then I will do Y' — for a specific, likely moment.", when: "Before a transition or situation you know is usually hard to navigate in the moment.", why: "Pre-deciding removes the need to improvise a response while already under load.", evidence: "Gollwitzer and Gawrilow's research found if-then planning improved follow-through and response inhibition in children with ADHD; autism research separately shows planning itself is often the harder step.", caution: "Works best for one specific, anticipated moment — not as a general all-purpose rule." },
 ];
 
 function kitState() {
@@ -256,6 +260,10 @@ function itemIcon(id) {
     weighted: `<rect x="4" y="9" width="16" height="10" rx="3" fill="currentColor" opacity=".8"/><path d="M8 9V7a4 4 0 0 1 8 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/>`,
     card: `<rect x="3" y="6" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 11h10M7 14h6" stroke="currentColor" stroke-width="1.4"/>`,
     breathing: `<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="3 4"/><circle cx="12" cy="12" r="3.5" fill="currentColor" opacity=".7"/>`,
+    "body-doubling": `<circle cx="9" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="16" cy="9" r="2.4" fill="currentColor" opacity=".55"/><path d="M4 20v-2a5 5 0 0 1 10 0v2M14 20v-1.5a4 4 0 0 1 7-2.6" fill="none" stroke="currentColor" stroke-width="1.6"/>`,
+    "task-chunking": `<rect x="4" y="4.5" width="4" height="4" rx="1" fill="currentColor" opacity=".85"/><rect x="4" y="10" width="4" height="4" rx="1" fill="currentColor" opacity=".6"/><rect x="4" y="15.5" width="4" height="4" rx="1" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M11 6.5h9M11 12h9M11 17.5h9" stroke="currentColor" stroke-width="1.4"/>`,
+    "visual-timer": `<circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 13V6a7 7 0 0 1 0 14" fill="currentColor" opacity=".55"/><path d="M9.5 2.5h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>`,
+    "if-then-plan": `<path d="M5 6h6" stroke="currentColor" stroke-width="1.6"/><circle cx="5" cy="6" r="2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M13 6h2a3 3 0 0 1 3 3v3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M15 18h4M19 18l-2.4-2.4M19 18l-2.4 2.4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
   };
   return `<svg viewBox="0 0 24 24" aria-hidden="true">${icons[id] || icons.stim}</svg>`;
 }
@@ -636,8 +644,59 @@ function reset() {
       <button class="primary-action" data-action="next-reset">Next step</button>
       <button class="primary-action quiet-button" data-action="leave-reset">Stop here</button>
     </div>
+    <div class="reset-tools">
+      <details class="reset-tool">
+        <summary>Try a breathing visual <small>(optional)</small></summary>
+        <div class="breathing-widget">
+          <div class="breathing-circle" data-breathing-circle><span data-breathing-label>Ready</span></div>
+          <div class="breathing-controls">
+            <button class="primary-action" data-action="breathing-start">Start</button>
+            <button class="primary-action quiet-button" data-action="breathing-stop" hidden>Stop</button>
+          </div>
+          <p class="reset-tool-note">In, hold, out, hold — about 4 seconds each. Stop anytime; nothing is timed against you.</p>
+        </div>
+      </details>
+      <details class="reset-tool">
+        <summary>Try a grounding checklist <small>(optional)</small></summary>
+        <ul class="grounding-list">
+          <li><b>5</b> things you can see</li>
+          <li><b>4</b> things you can feel</li>
+          <li><b>3</b> things you can hear</li>
+          <li><b>2</b> things you can smell</li>
+          <li><b>1</b> thing you can taste</li>
+        </ul>
+        <p class="reset-tool-note">Go at whatever pace feels right. Skipping a sense is completely fine.</p>
+      </details>
+    </div>
     <button class="return-home" data-route="home">Return home</button>
   </section>`;
+}
+let breathingTimer = null;
+function stopBreathing(){
+  clearTimeout(breathingTimer);
+  breathingTimer = null;
+  const circle = main.querySelector("[data-breathing-circle]");
+  const label = main.querySelector("[data-breathing-label]");
+  if (circle) circle.className = "breathing-circle";
+  if (label) label.textContent = "Ready";
+  main.querySelector("[data-action='breathing-start']")?.removeAttribute("hidden");
+  main.querySelector("[data-action='breathing-stop']")?.setAttribute("hidden", "");
+}
+function startBreathing(){
+  const circle = main.querySelector("[data-breathing-circle]");
+  const label = main.querySelector("[data-breathing-label]");
+  if (!circle) return;
+  const phases = [["Breathe in", "phase-in"], ["Hold", "phase-hold1"], ["Breathe out", "phase-out"], ["Hold", "phase-hold2"]];
+  let i = 0;
+  const step = () => {
+    circle.className = "breathing-circle " + phases[i][1];
+    if (label) label.textContent = phases[i][0];
+    i = (i + 1) % phases.length;
+    breathingTimer = setTimeout(step, 4000);
+  };
+  step();
+  main.querySelector("[data-action='breathing-start']")?.setAttribute("hidden", "");
+  main.querySelector("[data-action='breathing-stop']")?.removeAttribute("hidden");
 }
 
 // ---- Communicate ---------------------------------------------------------------
@@ -949,39 +1008,77 @@ function resources() {
   </section>`;
 }
 
-// ---- Luneura Guide shell -------------------------------------------------------
-// UI copy and future service boundaries stay separate from the route renderer.
-// No provider, translation, safety inference, chat history, or memory exists yet.
-const GUIDE_LANGUAGES=[{id:"en",label:"English",status:"current"}];
-const GUIDE_COPY={en:{
-  eyebrow:"Luneura Guide",title:"Talk it through.",lede:"Write in the language that feels easiest.",
-  intro:"The Luneura Guide is being designed to help you find where to start, understand something, or prepare what you want to say.",
-  development:"Luneura’s conversational guide is in development.",developmentDetail:"It is being designed to support multiple languages and help people find, understand, and use Luneura’s tools.",
-  languageNote:"You’ll also be able to write in the language that feels easiest. More languages will be named only when they are genuinely available."
-}};
-const GUIDE_ARCHITECTURE=Object.freeze({provider:null,translation:null,safetyRouting:null,persistence:"none",requiresExplicitKeep:true});
-const GUIDE_MODES=[
-  {id:"find",label:"Find where to start",prompt:"I’m not sure what I need.",detail:"Describe what is making today difficult. The future Guide can help narrow the choices, then you decide which Luneura tool to open.",routes:[["reset","Calm Reset"],["journal","Journal"],["coping","Support Kit"],["plan","Plan"],["assessment","Notice Your Patterns"]]},
-  {id:"understand",label:"Help me understand",prompt:"Explain something in a way that makes sense to me.",detail:"Ask about a concept or a Luneura topic. Future explanations will need to distinguish reviewed Luneura information, research sources, and general explanation.",routes:[["understand","Understand"],["research","Research"],["stories","Stories"],["resources","Resources"]]},
-  {id:"say",label:"Help me say it",prompt:"Help me prepare what I want to communicate.",detail:"Describe the situation in your own words or language. The future Guide can help you prepare language, then you choose whether to move it into Communicate.",routes:[["communicate","Open Communicate"]]}
+// ---- Luneura Guide: a small, rule-based helper -----------------------------------
+// Deterministic keyword matching only. No AI model, no API calls, no external service —
+// matches Luna's approach in the original Luneura: on-device, no key required, nothing sent out.
+const GUIDE_COPY={
+  eyebrow:"Luneura Guide",title:"Talk it through.",
+  intro:"A simple, rule-based helper that points you toward the right Luneura space. It is not AI, does not call any outside service, and nothing you type here is saved once you leave this page.",
+};
+const GUIDE_STARTERS=[
+  {label:"I'm not sure what I need",prompt:"I'm not sure what I need right now."},
+  {label:"Help me understand something",prompt:"Can you help me understand something?"},
+  {label:"Help me say it",prompt:"I need help finding the words to say something."},
 ];
-let guideMode="find";
+const GUIDE_CRISIS_WORDS=["suicide","kill myself","end my life","ending my life","self harm","self-harm","hurt myself","hurting myself","want to die","don't want to be here","not safe right now","harm someone else"];
+const GUIDE_CRISIS_RESPONSE={text:"That sounds urgent, and I want to take it seriously: Luneura is not built for emergencies or crisis support. Please use the crisis resources on the Resources page, or your local emergency number, right away.",routes:[["resources","Get urgent help now"]]};
+const GUIDE_RULES=[
+  {keywords:["overwhelm","too much","a lot right now","can't cope","cant cope","shutdown","meltdown"],text:"That sounds like a lot to carry right now. Calm Reset can help you lower input a step at a time, and Support Kit has things you can try immediately.",routes:[["reset","Calm Reset"],["coping","Support Kit"]]},
+  {keywords:["anxious","anxiety","nervous","worried","scared"],text:"Anxiety can be exhausting to sit with. Calm Reset walks through noticing, reducing, and anchoring one step at a time, and Understand has plain-language pages on why this happens.",routes:[["reset","Calm Reset"],["understand","Understand"]]},
+  {keywords:["say","tell someone","explain","words","communicate","talk to","how do i tell"],text:"Communicate has ready-made phrases you can edit and use, so you don't have to find the words from nothing.",routes:[["communicate","Communicate"]]},
+  {keywords:["write","journal","vent","get this out"],text:"Journal is a private space. Nothing you write there is shared anywhere automatically.",routes:[["journal","Journal"]]},
+  {keywords:["plan","organize","to-do","todo","schedule"],text:"Plan sorts things into Now, Later, and Not Today, instead of one long overwhelming list.",routes:[["plan","Plan"]]},
+  {keywords:["mask","masking","hide","pretend","pass as"],text:"Masking is a well-documented autistic experience. Understand has a plain-language page on it, and Evidence has the actual research behind it.",routes:[["understand","Understand"],["research","Evidence"]]},
+  {keywords:["burnout","exhausted","no energy","tired all the time"],text:"Autistic burnout is real and distinct from ordinary tiredness. Evidence has the research, and Support Kit has things people use to recover.",routes:[["research","Evidence"],["coping","Support Kit"]]},
+  {keywords:["sensory","loud","bright","texture","too noisy"],text:"Support Kit has sensory tools people actually keep and use, and Understand explains why sensory input can feel more intense.",routes:[["coping","Support Kit"],["understand","Understand"]]},
+  {keywords:["am i autistic","do i have autism","diagnos","is this autism","could i be autistic"],text:"I can't tell you that, and I wouldn't want to guess. Notice Your Patterns is a reflective set of questions, not a score or a diagnosis, that some people find useful before or alongside talking to a professional.",routes:[["assessment","Notice Your Patterns"],["trust","How Luneura works"]]},
+  {keywords:["pattern","notice something","reflect on myself"],text:"Notice Your Patterns walks through reflective questions about yourself. It never produces a score or a label.",routes:[["assessment","Notice Your Patterns"]]},
+  {keywords:["lonely","alone","no one understands","isolated"],text:"Stories has first-person perspectives from other autistic people. It's not a substitute for connection, but sometimes it helps to read something that resonates.",routes:[["stories","Stories"]]},
+  {keywords:["therapist","support group","find help","organization","resource"],text:"Resources has a curated list of outside organizations and support, including where to go if you need help urgently.",routes:[["resources","Resources"]]},
+  {keywords:["parent","my mom","my dad","my mother","my father","teacher","supporter"],text:"Parents & Supporters has guidance for the people around you, without assuming what you're thinking or feeling.",routes:[["parents","Parents & Supporters"]]},
+  {keywords:["private","is this safe","my data","delete my","who sees this"],text:"Everything on Luneura stays in your own browser unless you explicitly choose to export or share it. Trust has the full explanation.",routes:[["trust","Trust"]]},
+  {keywords:["kit","fidget","headphones","tool i can use"],text:"Support Kit is a place to try different supports and keep track of what actually helped.",routes:[["coping","Support Kit"]]},
+  {keywords:["not sure what i need","don't know what i need","dont know what i need"],text:"That's a completely fine place to start. A few doors in: Calm Reset if things feel like a lot, Journal if you want to write, or Notice Your Patterns if you want to reflect.",routes:[["reset","Calm Reset"],["journal","Journal"],["assessment","Notice Your Patterns"]]},
+];
+const GUIDE_FALLBACK={text:"I don't have a specific answer for that; I only match a small set of topics. Here are a few places that might help, or try describing it a different way.",routes:[["understand","Understand"],["resources","Resources"],["journal","Journal"]]};
+function matchGuideReply(input){
+  const q=input.toLowerCase();
+  if(GUIDE_CRISIS_WORDS.some(w=>q.includes(w))) return GUIDE_CRISIS_RESPONSE;
+  return GUIDE_RULES.find(r=>r.keywords.some(k=>q.includes(k)))||GUIDE_FALLBACK;
+}
+let guideThread=[];
+let guideDraft="";
+function sendGuideMessage(text){
+  const value=text.trim();
+  if(!value) return;
+  const reply=matchGuideReply(value);
+  guideThread=[...guideThread,{role:"user",text:value},{role:"guide",text:reply.text,routes:reply.routes}];
+  guideDraft="";
+  main.innerHTML=guide();
+  const thread=main.querySelector(".guide-thread");
+  if(thread) thread.scrollTop=thread.scrollHeight;
+  main.querySelector("#guide-message")?.focus({preventScroll:true});
+  live.textContent="Luneura Guide replied";
+}
 function guide(){
-  const copy=GUIDE_COPY.en,mode=GUIDE_MODES.find(x=>x.id===guideMode)||GUIDE_MODES[0];
+  const copy=GUIDE_COPY;
   return `<section class="scene guide-experience" aria-labelledby="guide-h">
-    <header class="guide-head"><div><p class="exp-kicker">${copy.eyebrow}</p><h1 id="guide-h">${copy.title}</h1><p class="guide-language-promise">${copy.lede}</p><p>${copy.intro}</p></div><aside class="guide-dev-note"><strong>${copy.development}</strong><p>${copy.developmentDetail}</p></aside></header>
+    <header class="guide-head"><div><p class="exp-kicker">${copy.eyebrow}</p><h1 id="guide-h">${copy.title}</h1><p>${copy.intro}</p></div></header>
     <div class="guide-workspace">
-      <nav class="guide-mode-rail" aria-label="Choose how the Guide may help">${GUIDE_MODES.map((item,i)=>`<button data-guide-mode="${item.id}" aria-pressed="${item.id===guideMode}"><span>0${i+1}</span><b>${item.label}</b><small>${item.prompt}</small></button>`).join("")}</nav>
-      <section class="guide-conversation" aria-label="Luneura Guide conversation preview">
-        <header><div><span>Current starting point</span><h2>${mode.label}</h2></div><label>Language<select aria-label="Guide language" disabled>${GUIDE_LANGUAGES.map(x=>`<option value="${x.id}">${x.label} · current interface</option>`).join("")}</select></label></header>
-        <div class="guide-thread" role="log" aria-live="polite" aria-label="Conversation preview"><p class="guide-preview-label">Interface preview · no conversation is running</p><article class="guide-message guide-message-user"><span>You</span><div><h3>${mode.prompt}</h3><p>Your future message would appear here. Nothing typed below is sent or saved.</p></div></article><article class="guide-message guide-message-response"><span>Luneura Guide</span><div><h3>Guide responses will appear here.</h3><p>${mode.detail}</p><div class="guide-route-strip">${mode.routes.map(([route,label])=>`<button data-route="${route}">${label} →</button>`).join("")}</div><footer>Based on — a future reviewed Luneura topic or source</footer></div></article></div>
-        <div class="guide-language-principle"><span>When communication matters</span><strong>Keep the original and translated versions visible together.</strong><p>This is a design principle for the future translation layer. Translation is not active yet.</p></div>
-        <form class="guide-composer" aria-label="Future Guide message composer" onsubmit="return false"><div class="guide-composer-top"><label for="guide-message">What would you like to talk through?</label><span>Preview only · not sent or saved</span></div><div class="guide-compose-row"><textarea id="guide-message" rows="3" placeholder="Type a draft here to preview the conversation…"></textarea><button type="submit" disabled aria-describedby="guide-send-status">Send</button></div><div><button type="button" data-guide-clear-draft>Clear draft</button><small id="guide-send-status">Sending will become available only after the service and privacy safeguards are reviewed.</small></div></form>
-        <p class="guide-session-note">No conversation is running or being saved. Anything you eventually keep in Journal, Plan, Communicate, Support Kit, or My Luneura will require a separate, explicit choice.</p>
+      <nav class="guide-mode-rail" aria-label="Conversation starters">${GUIDE_STARTERS.map(item=>`<button data-guide-starter="${escapeHTML(item.prompt)}"><b>${item.label}</b></button>`).join("")}</nav>
+      <section class="guide-conversation" aria-label="Luneura Guide conversation">
+        <div class="guide-thread" role="log" aria-live="polite" aria-label="Conversation">
+          ${guideThread.length?guideThread.map(m=>m.role==="user"
+            ?`<article class="guide-message guide-message-user"><span>You</span><div><p>${escapeHTML(m.text)}</p></div></article>`
+            :`<article class="guide-message guide-message-response"><span>Luneura Guide</span><div><p>${escapeHTML(m.text)}</p>${m.routes?`<div class="guide-route-strip">${m.routes.map(([route,label])=>`<button data-route="${route}">${label} →</button>`).join("")}</div>`:""}</div></article>`
+          ).join(""):`<p class="guide-preview-label">Try a starter above, or type your own message below.</p>`}
+        </div>
+        <form class="guide-composer" aria-label="Guide message composer" data-guide-form><div class="guide-composer-top"><label for="guide-message">What would you like to talk through?</label><span>Not saved once you leave this page</span></div><div class="guide-compose-row"><textarea id="guide-message" rows="3" placeholder="Type a message…">${escapeHTML(guideDraft)}</textarea><button type="submit">Send</button></div></form>
+        <p class="guide-session-note">Nothing here is saved automatically. Anything you want to keep in Journal, Plan, Communicate, Support Kit, or My Luneura requires a separate, explicit choice there.</p>
       </section>
-      <aside class="guide-action-drawer"><p>Future user-chosen actions</p>${[["journal","Write privately"],["communicate","Make a communication card"],["plan","Add something to Plan"],["profile","Keep something in My Luneura"],["resources","Find outside support"]].map(([route,label])=>`<button data-route="${route}">${label}<span>→</span></button>`).join("")}<div><strong>Need urgent help?</strong><p>The Guide will not provide emergency support. Use local emergency or crisis services when someone may be in immediate danger.</p><button data-route="resources">Open resources →</button></div></aside>
+      <aside class="guide-action-drawer"><p>Jump straight there</p>${[["journal","Write privately"],["communicate","Make a communication card"],["plan","Add something to Plan"],["profile","Keep something in My Luneura"],["resources","Find outside support"]].map(([route,label])=>`<button data-route="${route}">${label}<span>→</span></button>`).join("")}<div><strong>Need urgent help?</strong><p>The Guide will not provide emergency support. Use local emergency or crisis services when someone may be in immediate danger.</p><button data-route="resources">Open resources →</button></div></aside>
     </div>
-    <footer class="guide-boundary"><strong>The Guide will help you use Luneura. It will not replace it.</strong><span>Not therapy · not diagnosis · not crisis care · not automatic personal memory</span><button data-route="trust">Read privacy and boundaries →</button></footer>
+    <footer class="guide-boundary"><strong>The Guide will help you use Luneura. It will not replace it.</strong><span>Not AI · not therapy · not diagnosis · not crisis care · nothing sent externally</span><button data-route="trust">Read privacy and boundaries →</button></footer>
   </section>`;
 }
 
@@ -1412,6 +1509,7 @@ document.addEventListener("keydown",event=>{
 });
 
 function render(route, announce = true) {
+  if (currentRoute === "reset" && route !== "reset" && breathingTimer) clearTimeout(breathingTimer);
   currentRoute = routes[route] ? route : "home";
   document.body.dataset.currentRoute = currentRoute;
   if (currentRoute !== "journal") activeEntryId = null;
@@ -1446,9 +1544,8 @@ function render(route, announce = true) {
 }
 
 document.addEventListener("click", event => {
-  if(event.target.closest("[data-guide-clear-draft]")){const field=document.querySelector("#guide-message");if(field){field.value="";field.focus();}live.textContent="Guide draft cleared. Nothing was saved.";return;}
-  const guideChoice=event.target.closest("[data-guide-mode]");
-  if(guideChoice){guideMode=guideChoice.dataset.guideMode;main.innerHTML=guide();document.querySelector(`[data-guide-mode="${guideMode}"]`)?.focus({preventScroll:true});live.textContent=`${GUIDE_MODES.find(x=>x.id===guideMode)?.label||"Guide mode"} selected`;return;}
+  const guideStarter=event.target.closest("[data-guide-starter]");
+  if(guideStarter){sendGuideMessage(guideStarter.dataset.guideStarter);return;}
   if(event.target.closest("[data-home-all-spaces]")){placesPanel.hidden=false;placesButton.setAttribute("aria-expanded","true");placesPanel.querySelector("button")?.focus();return;}
   const homeNeed = event.target.closest("[data-home-need]");
   if(homeNeed){homeNeedOpen=homeNeed.dataset.homeNeed;main.innerHTML=home();main.querySelector("#home-need-panel-title")?.focus({preventScroll:true});live.textContent="A smaller set of choices is open";return;}
@@ -1749,6 +1846,8 @@ document.addEventListener("click", event => {
     live.textContent = `Reset step ${resetStep + 1}: ${resetSteps[resetStep][0]}`;
   }
   if (event.target.closest("[data-action='leave-reset']")) render("home");
+  if (event.target.closest("[data-action='breathing-start']")) { startBreathing(); return; }
+  if (event.target.closest("[data-action='breathing-stop']")) { stopBreathing(); return; }
   const resetChoice = event.target.closest("[data-reset-choice]");
   if (resetChoice) {
     document.querySelectorAll("[data-reset-choice]").forEach(b => b.setAttribute("aria-pressed", String(b === resetChoice)));
@@ -1894,6 +1993,7 @@ document.addEventListener("click", event => {
 });
 
 document.addEventListener("submit", event => {
+  if(event.target.matches("[data-guide-form]")){event.preventDefault();const field=document.querySelector("#guide-message");sendGuideMessage(field?.value||"");return;}
   if(event.target.matches("[data-sb-calendar-add]")){event.preventDefault();const field=document.querySelector("#sb-calendar-note"),value=field?.value.trim();if(value){const days=plannerNotes();days[profileCalendarDay]=[...(days[profileCalendarDay]||[]),{text:value,color:scrapbookSettings().accent==="seaglass"?"mint":"sunshine"}];writeJSON("luneura-v4-plan-days",days);main.innerHTML=profile();live.textContent="Calendar note added locally";}return;}
   if(event.target.matches("[data-sb-card-create]")){event.preventDefault();const title=document.querySelector("#sb-card-title")?.value.trim(),text=document.querySelector("#sb-card-text")?.value.trim();if(!text){live.textContent="Write the words for the card first";return;}const cards=readJSON("luneura-v4-custom-flashcards",[]),card={id:`card-${Date.now()}`,title:title||text.split(/[.!?]/)[0].slice(0,42)||"My card",text};writeJSON("luneura-v4-custom-flashcards",[...cards,card]);profileFlashcardOpen=card.id;main.innerHTML=profile();live.textContent="Flashcard created and kept in My Luneura";return;}
   if (!event.target.matches("[data-action='add-plan']")) return;
