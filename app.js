@@ -1526,7 +1526,26 @@ function resourceGuideSubpage(kind) {
 function schoolGuide(){ return resourceGuideSubpage("school"); }
 function booksGuide(){ return resourceGuideSubpage("books"); }
 
-const routes = { home, checkin, coping: kitScene, reset, journal: journalScene, soundscapes: soundscapesScene, communicate, plan, understand, stories, profile, parents, assessment, research: researchScene, resources, schoolguide: schoolGuide, books: booksGuide, guide, trust };
+// ---- Nav hub pages: a few clear options per category, not a floating menu -----
+function navHub(kicker, title, lede, options){
+  return `<section class="scene nav-hub-experience" aria-labelledby="nav-hub-h">
+    <header class="exp-head">
+      <p class="exp-kicker">${kicker}</p>
+      <h1 id="nav-hub-h">${title}</h1>
+      <p class="exp-lede">${lede}</p>
+    </header>
+    <div class="nav-hub-grid">
+      ${options.map(([route,name,note],i)=>`<button data-route="${route}"><span>${String(i+1).padStart(2,"0")}</span><strong>${name}</strong><small>${note}</small><b>→</b></button>`).join("")}
+    </div>
+    <button class="return-home" data-route="home">Return home</button>
+  </section>`;
+}
+function reflectHub(){ return navHub("Reflect","Notice what's going on, in your own words","Three ways to slow down and pay attention to yourself. Pick whichever fits right now.",[["journal","Journal","Write privately"],["assessment","Notice patterns","Reflect without a score"],["guide","Talk it through","A simple chat helper"]]); }
+function supportHub(){ return navHub("Get support","Something to help right now","Different kinds of support for different moments.",[["coping","Support kit","Things that actually help"],["reset","Calm reset","Step back, one small step"],["communicate","Communicate","Words ready when you need them"],["soundscapes","Soundscapes","Optional sound for studying or resting"]]); }
+function understandHub(){ return navHub("Understand","Learn how this actually works","Plain explanations, real research, and other people's words.",[["understand","Explore","Plain-language topics"],["research","Evidence","Cited research, not guesses"],["stories","Stories","First-person perspectives"]]); }
+function organizeHub(){ return navHub("Organize","Get your bearings","Sort what's on your plate, or find outside support.",[["plan","Plan","Now, Later, Not Today"],["resources","Resources","Outside organizations & support"],["parents","Parents & supporters","For the people around you"]]); }
+
+const routes = { home, checkin, coping: kitScene, reset, journal: journalScene, soundscapes: soundscapesScene, communicate, plan, understand, stories, profile, parents, assessment, research: researchScene, resources, schoolguide: schoolGuide, books: booksGuide, guide, trust, reflecthub: reflectHub, supporthub: supportHub, understandhub: understandHub, organizehub: organizeHub };
 let currentRoute = "home";
 let resetStep = 0;
 
@@ -1612,7 +1631,7 @@ function render(route, announce = true) {
   }
   if (typeof placesPanel !== "undefined" && placesPanel) {
     placesPanel.hidden = true;
-    placesButton.setAttribute("aria-expanded", "false");
+    placesButton?.setAttribute("aria-expanded", "false");
   }
   document.querySelectorAll("[data-route]").forEach(button => {
     if (button.closest("nav")) button.toggleAttribute("aria-current", button.dataset.route === currentRoute);
@@ -1637,14 +1656,14 @@ document.addEventListener("click", event => {
   }
   const guideStarter=event.target.closest("[data-guide-starter]");
   if(guideStarter){sendGuideMessage(guideStarter.dataset.guideStarter);return;}
-  if(event.target.closest("[data-home-all-spaces]")){placesPanel.hidden=false;placesButton.setAttribute("aria-expanded","true");placesPanel.querySelector("button")?.focus();return;}
+  if(event.target.closest("[data-home-all-spaces]")){placesPanel.hidden=false;placesButton?.setAttribute("aria-expanded","true");placesPanel.querySelector("button")?.focus();return;}
   const homeNeed = event.target.closest("[data-home-need]");
   if(homeNeed){homeNeedOpen=homeNeed.dataset.homeNeed;main.innerHTML=home();main.querySelector("#home-need-panel-title")?.focus({preventScroll:true});live.textContent="A smaller set of choices is open";return;}
   if(event.target.closest("[data-home-need-back]")){homeNeedOpen=null;main.innerHTML=home();main.querySelector("#home-need-title")?.focus({preventScroll:true});live.textContent="All starting points are shown";return;}
-  if(event.target.closest("[data-home-explore]")){placesPanel.hidden=false;placesButton.setAttribute("aria-expanded","true");placesPanel.querySelector("button")?.focus();live.textContent="All Luneura spaces are open";return;}
+  if(event.target.closest("[data-home-explore]")){placesPanel.hidden=false;placesButton?.setAttribute("aria-expanded","true");placesPanel.querySelector("button")?.focus();live.textContent="All Luneura spaces are open";return;}
   if (event.target.closest("#places-button")) {
     placesPanel.hidden = !placesPanel.hidden;
-    placesButton.setAttribute("aria-expanded", String(!placesPanel.hidden));
+    placesButton?.setAttribute("aria-expanded", String(!placesPanel.hidden));
     return;
   }
   const routeButton = event.target.closest("[data-route]");
