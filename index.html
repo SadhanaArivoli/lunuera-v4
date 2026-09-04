@@ -5,7 +5,59 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f5eadb" />
     <title>Luneura V4</title>
-    <link rel="stylesheet" href="styles.css?v=28" />
+    <link rel="stylesheet" href="styles.css?v=32" />
+    <script>
+      /*
+       * Cinematic-demo storage isolation. No-op unless the page is loaded
+       * with ?cinematic=1 (only ever done by demo/demo.html's iframe) — normal
+       * visits are completely unaffected. When active, this replaces
+       * window.localStorage/sessionStorage with an in-memory shim *before*
+       * app.js's very first line runs, so every one of app.js's ~38
+       * localStorage call sites (readJSON/writeJSON and several direct
+       * getItem/setItem calls) is redirected automatically, with no changes
+       * to app.js itself. Real user data on this device is never touched;
+       * closing or reloading the iframe discards all demo state.
+       */
+      (function () {
+        if (!/[?&]cinematic=1(&|$)/.test(window.location.search)) return;
+        function memoryStorage() {
+          var store = Object.create(null);
+          return {
+            getItem: function (k) { return Object.prototype.hasOwnProperty.call(store, k) ? store[k] : null; },
+            setItem: function (k, v) { store[k] = String(v); },
+            removeItem: function (k) { delete store[k]; },
+            clear: function () { store = Object.create(null); },
+            key: function (i) { return Object.keys(store)[i] ?? null; },
+            get length() { return Object.keys(store).length; },
+          };
+        }
+        try {
+          Object.defineProperty(window, "localStorage", { value: memoryStorage(), configurable: true });
+          Object.defineProperty(window, "sessionStorage", { value: memoryStorage(), configurable: true });
+          window.__LUNEURA_CINEMATIC__ = true;
+        } catch (err) {
+          console.warn("Cinematic storage isolation failed to install:", err);
+        }
+        // Also opt-in and also a no-op outside cinematic mode: when the demo
+        // wants a *fragment* (just one card/panel, no header/nav/floating
+        // Guide button) instead of the full page, it loads this same real
+        // app with &fragment=1 appended. This only ever hides chrome via
+        // CSS — every route, click handler, and render path underneath is
+        // completely unchanged.
+        if (/[?&]fragment=1(&|$)/.test(window.location.search)) {
+          document.documentElement.classList.add("cinematic-fragment");
+        }
+      })();
+    </script>
+    <style>
+      .cinematic-fragment .site-header,
+      .cinematic-fragment .guide-access,
+      .cinematic-fragment .places-panel,
+      .cinematic-fragment .preferences-panel,
+      .cinematic-fragment .skip-link,
+      .cinematic-fragment .return-home { display: none !important; }
+      .cinematic-fragment #scene-main { padding-top: 0 !important; }
+    </style>
   </head>
   <body>
     <a class="skip-link" href="#scene-main">Skip to the content</a>
@@ -66,11 +118,20 @@
       <button id="close-preferences" data-i18n="preferences-done">Done</button>
     </aside>
 
+    <div class="video-modal" id="intro-video-modal" role="dialog" aria-modal="true" aria-label="Luneura intro video" hidden>
+      <div class="video-modal-backdrop" id="intro-video-backdrop"></div>
+      <div class="video-modal-frame">
+        <button class="video-modal-close" id="intro-video-close" aria-label="Close video">✕</button>
+        <video id="intro-video-el" src="assets/video/intro.mp4" controls playsinline preload="none"></video>
+      </div>
+    </div>
+
     <button class="guide-access" data-route="guide" aria-label="Open Luneura Guide — Talk it through"><span class="guide-glyph" aria-hidden="true"><i></i><i></i></span><span class="guide-access-copy"><b>Luneura Guide</b><small>Talk it through</small></span></button>
     <main id="scene-main" tabindex="-1"></main>
     <div class="live-region" aria-live="polite" aria-atomic="true"></div>
     <script src="home-flows.js?v=1"></script>
     <script src="resource-guides.js?v=1"></script>
-    <script src="app.js?v=27"></script>
+    <script src="assessment-bank.js?v=1"></script>
+    <script src="app.js?v=30"></script>
   </body>
 </html>

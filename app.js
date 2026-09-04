@@ -1003,29 +1003,88 @@ function parents() {
 }
 
 // ---- Notice Your Patterns ------------------------------------------------------
-// A non-scored reflection. Choices are kept as words, never converted into a
-// number, rank, profile, classification, or inference about autism.
-const PATTERN_AREAS = [
-  {id:"sensory",name:"Sensory environments",note:"sound, light, texture, movement",experiences:["Busy or unpredictable places can take more energy than other people realize.","After a noisy or demanding day, I sometimes need quiet before I can talk, decide things, or do anything else.","The same sensory input can feel manageable one day and too much on another."],routes:["understand","research","coping","journal","communicate"]},
-  {id:"social",name:"Social energy",note:"preparation, connection, recovery",experiences:["I may enjoy people and still need significant recovery time afterward.","I sometimes prepare or rehearse before conversations that look spontaneous from the outside.","A social plan can be good and tiring at the same time."],routes:["understand","research","journal","communicate"]},
-  {id:"communication",name:"Communication",note:"finding words and shared meaning",experiences:["When I am stressed, spoken words may become slower, harder, or unavailable.","Direct language is often easier for me than hints or unstated expectations.","I may understand what I want to say only after a conversation has ended."],routes:["understand","research","communicate","journal"]},
-  {id:"change",name:"Change & predictability",note:"plans, transitions, unknowns",experiences:["Unexpected changes can take time to absorb even when the new plan is reasonable.","Knowing what will happen, in what order, can free up energy for the experience itself.","Moving between tasks or places can be harder than either task on its own."],routes:["understand","plan","communicate","journal"]},
-  {id:"starting",name:"Starting & switching",note:"tasks, steps, momentum",experiences:["I can care about a task and still have trouble beginning it.","A task with several hidden steps can feel much larger than it looks.","Stopping one activity and starting another may require a deliberate bridge."],routes:["understand","research","plan","journal"]},
-  {id:"recovery",name:"Recovery",note:"rest after demanding situations",experiences:["After holding things together, I may need more recovery than people expect.","When demands stay high for too long, familiar tasks can become much harder.","Reducing input and decisions can help me regain access to myself."],routes:["understand","research","coping","plan","communicate"]},
-  {id:"masking",name:"Masking",note:"hiding, copying, rehearsing",experiences:["I sometimes change my expression, movement, or words so other people will read me as expected.","Appearing fine can use a lot of energy even when nobody notices the effort.","I may not know what feels natural until I am somewhere I feel safe."],routes:["understand","research","journal","communicate"]},
-  {id:"body",name:"Body signals & overload",note:"hunger, tension, shutdown, overwhelm",experiences:["I may notice hunger, pain, tension, or exhaustion later than I wish I had.","Overload can look like needing to leave, going quiet, crying, becoming irritable, or losing words.","A smaller demand can become the final thing when many demands have already accumulated."],routes:["understand","coping","reset","journal","communicate"]},
+// A light, age-aware check-in adapted from Luneura's original guided assessment
+// (see OG_ASSESSMENT_BANKS in assessment-bank.js). Each of five categories gets a
+// plain-language percentage and a non-clinical interpretation — never a severity
+// level, a label applied to the person, or a stand-in for professional evaluation.
+const ASSESSMENT_CATEGORIES = [
+  {id:"sensory",label:"Sensory Experiences",shortLabel:"Sensory",scoringType:"challenge"},
+  {id:"socialCommunication",label:"Social Communication",shortLabel:"Social",scoringType:"challenge"},
+  {id:"executiveFunction",label:"Executive Function",shortLabel:"Executive",scoringType:"challenge"},
+  {id:"emotionalRegulation",label:"Emotional Regulation",shortLabel:"Emotions",scoringType:"challenge"},
+  {id:"strengths",label:"Strengths & Interests",shortLabel:"Strengths",scoringType:"strength"},
 ];
-let patternState = {step:"intro",mode:"self",area:null,index:0,choices:{}};
-const PATTERN_RESPONSES = [["familiar","Familiar"],["sometimes","Sometimes"],["unsure","Not sure"],["not-me","Not for me"]];
-function patternArea(){return PATTERN_AREAS.find(area=>area.id===patternState.area);}
-function patternActionLabel(route){return ({understand:"Understand this",research:"See what research says",coping:"Explore supports",journal:"Write about it",communicate:"Prepare words",plan:"Make space in my plan",reset:"Open a calm reset"})[route]||"Explore";}
+const RESPONSE_SCALE = [["Never",0],["Rarely",1],["Sometimes",2],["Often",3],["Almost always",4]];
+const AGE_GROUPS = {
+  teen_13_17:{id:"teen_13_17",mode:"self",label:"Ages 13–17",title:"Teen check-in",who:"For a teenager answering about their own experiences."},
+  adult_18_plus:{id:"adult_18_plus",mode:"self",label:"Ages 18+",title:"Adult check-in",who:"For an adult answering about their own experiences."},
+  child_3_7:{id:"child_3_7",mode:"together",label:"Ages 3–7",title:"Young child (3–7)",who:"For a parent or caregiver answering on behalf of a young child."},
+  child_8_12:{id:"child_8_12",mode:"together",label:"Ages 8–12",title:"Child (8–12)",who:"For a parent or caregiver answering on behalf of a child."},
+};
+const CHALLENGE_TIERS = [{max:33,label:"Few concerns reported"},{max:66,label:"Some support may be useful"},{max:100,label:"Support may be especially useful"}];
+const STRENGTH_TIERS = [{max:33,label:"Emerging strength"},{max:66,label:"Reported strength"},{max:100,label:"Strongly reported strength"}];
+const OVERALL_PATTERN_THRESHOLD = 34;
+const OVERALL_PATTERN_TIERS = [
+  {maxMatched:1,label:"A focused pattern",description:"Support may help in one specific area — the categories below show which."},
+  {maxMatched:3,label:"A broader pattern",description:"Support may help across a few different areas. The categories below can help you decide where to start."},
+  {maxMatched:4,label:"A wide-ranging pattern",description:"Support may help across most areas measured here. That's useful information, not a cause for alarm — it simply points to where extra strategies could help most."},
+];
+const ASSESSMENT_DISCLAIMER = "Luneura does not diagnose autism or any medical condition. This check-in offers a plain-language reflection based on the answers given, and should not replace evaluation or advice from a qualified professional.";
+const CATEGORY_ROUTES = {
+  sensory:["coping","understand"],
+  socialCommunication:["communicate","guide"],
+  executiveFunction:["plan","coping"],
+  emotionalRegulation:["reset","journal"],
+  strengths:["understand","research"],
+};
+let patternState = {step:"intro",mode:"self",ageGroup:null,index:0,answers:{},consented:false};
+function currentAgeGroup(){return AGE_GROUPS[patternState.ageGroup];}
+function assessmentQuestions(ageGroupId){return (window.OG_ASSESSMENT_BANKS&&window.OG_ASSESSMENT_BANKS[ageGroupId])||[];}
+function interpretCategory(categoryId,percentage){const cat=ASSESSMENT_CATEGORIES.find(c=>c.id===categoryId);const table=cat&&cat.scoringType==="strength"?STRENGTH_TIERS:CHALLENGE_TIERS;return (table.find(t=>percentage<=t.max)||table[table.length-1]).label;}
+function scoreAssessment(ageGroupId,answers){
+  const questions=assessmentQuestions(ageGroupId);
+  const totals={}; ASSESSMENT_CATEGORIES.forEach(c=>{totals[c.id]={earned:0,possible:0};});
+  questions.forEach((q,i)=>{const bucket=totals[q.category];if(!bucket)return;const value=answers[i];if(typeof value!=="number")return;bucket.earned+=value;bucket.possible+=4;});
+  return ASSESSMENT_CATEGORIES.map(c=>{const bucket=totals[c.id];const percentage=bucket.possible>0?Math.round((bucket.earned/bucket.possible)*100):0;return {id:c.id,label:c.label,shortLabel:c.shortLabel,scoringType:c.scoringType,percentage,interpretation:interpretCategory(c.id,percentage)};});
+}
+function overallPattern(categories){
+  const challenge=categories.filter(c=>c.scoringType==="challenge");
+  const matched=challenge.filter(c=>c.percentage>=OVERALL_PATTERN_THRESHOLD).length;
+  const tier=OVERALL_PATTERN_TIERS.find(t=>matched<=t.maxMatched)||OVERALL_PATTERN_TIERS[OVERALL_PATTERN_TIERS.length-1];
+  return {...tier,matched,total:challenge.length};
+}
+function routesForCategory(categoryId){const base=CATEGORY_ROUTES[categoryId]||[];return patternState.mode==="together"?["parents",...base]:base;}
+function patternActionLabel(route){return ({understand:"Understand this",research:"See what research says",coping:"Explore supports",journal:"Write about it",communicate:"Prepare words",plan:"Make space in my plan",reset:"Open a calm reset",guide:"Talk it through",parents:"Open the supporter workspace"})[route]||"Explore";}
+function assessmentRadarSVG(categories){
+  const size=260,center=size/2,maxR=92,n=categories.length;
+  const pt=(i,r)=>{const angle=(Math.PI*2*i)/n-Math.PI/2;return [center+r*Math.cos(angle),center+r*Math.sin(angle)];};
+  const rings=[0.25,0.5,0.75,1].map(f=>`<polygon points="${categories.map((_,i)=>pt(i,maxR*f).join(",")).join(" ")}" fill="none" stroke="rgba(48,75,82,.18)" />`).join("");
+  const spokes=categories.map((_,i)=>{const [x,y]=pt(i,maxR);return `<line x1="${center}" y1="${center}" x2="${x}" y2="${y}" stroke="rgba(48,75,82,.18)" />`;}).join("");
+  const poly=categories.map((c,i)=>pt(i,maxR*(c.percentage/100)).join(",")).join(" ");
+  const labels=categories.map((c,i)=>{const [x,y]=pt(i,maxR+24);return `<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="middle" font-size="10" font-weight="700" fill="var(--ink)">${c.shortLabel}</text>`;}).join("");
+  const vpad=38;
+  return `<svg viewBox="${-vpad} 0 ${size+vpad*2} ${size+24}" role="img" aria-label="Category scores shown as a shape"><g transform="translate(0,12)">${rings}${spokes}<polygon points="${poly}" fill="rgba(122,166,158,.4)" stroke="#7aa69e" stroke-width="2" />${labels}</g></svg>`;
+}
 function assessment(){
-  if(patternState.step==="intro") return `<section class="scene assessment-experience pattern-experience" aria-labelledby="patterns-h"><div class="assessment-desk"><div class="assessment-folder pattern-folder"><p class="exp-kicker">Notice your patterns</p><h1 id="patterns-h">Explore what feels familiar</h1><p>This is a place to notice experiences and decide what, if anything, you want to explore next. It does not measure autism and it cannot tell you why an experience happens.</p><p class="pattern-welcome">You are welcome if you are diagnosed, self-identify, are questioning, or are simply curious about your experiences. Stress, anxiety, ADHD, trauma, sensory differences, personality, and life circumstances can overlap with many of these experiences.</p><div class="pattern-paths"><button data-pattern-mode="self"><strong>Notice for myself</strong><span>Choose an area and reflect privately</span></button><button data-pattern-mode="together"><strong>Notice together</strong><span>For a supporter and the person they support</span></button></div><p class="assessment-privacy">No score · skip anything · choose your own next step</p></div></div><button class="return-home" data-route="home">Return home</button></section>`;
+  if(patternState.step==="intro") return `<section class="scene assessment-experience pattern-experience" aria-labelledby="patterns-h"><div class="assessment-desk"><div class="assessment-folder pattern-folder"><p class="exp-kicker">Notice your patterns</p><h1 id="patterns-h">A short, gentle check-in</h1><p>This is a light, age-aware check-in about everyday experiences. It gives plain-language results, not a diagnosis, a label, or a comparison to anyone else.</p><p class="pattern-welcome">You are welcome if you are diagnosed, self-identify, are questioning, or are simply curious about your experiences. Stress, anxiety, ADHD, trauma, sensory differences, personality, and life circumstances can overlap with many of these experiences.</p><div class="pattern-paths"><button data-pattern-mode="self"><strong>Check in for myself</strong><span>For teens and adults, about your own experiences</span></button><button data-pattern-mode="together"><strong>Check in together</strong><span>For a parent or supporter, about a younger child</span></button></div><p class="assessment-privacy">Plain-language results · skip anything · never a diagnosis</p></div></div><button class="return-home" data-route="home">Return home</button></section>`;
   if(patternState.step==="together") return `<section class="scene assessment-experience pattern-experience"><header class="exp-head"><p class="exp-kicker">Notice together</p><h1>Be curious before making a conclusion</h1><p class="exp-lede">A supporter can notice what happens outside. Only she can tell you what it feels like inside—and sometimes she may not have words yet.</p></header><div class="notice-together-board">${[["What have you noticed?","Describe the situation without assigning a motive."],["What has she told you?","Use her words when possible. Do not replace them with your interpretation."],["What could you ask?","Try: ‘What part was hardest?’ or ‘Would you like ideas or just company?’"],["What could you try together?","Choose one small, optional change. Make sure no is allowed."],["Did it actually help?","Ask later. Keep, change, or stop the idea based on her experience."]].map(([h,p],i)=>`<article><span>0${i+1}</span><h2>${h}</h2><p>${p}</p></article>`).join("")}</div><div class="pattern-footer-actions"><button class="primary-action" data-pattern-back="intro">Back</button><button class="text-action" data-route="parents">Open the supporter workspace →</button></div><button class="return-home" data-route="home">Return home</button></section>`;
-  if(patternState.step==="areas") return `<section class="scene assessment-experience pattern-experience"><header class="exp-head"><p class="exp-kicker">Choose one area</p><h1>What would you like to notice?</h1><p class="exp-lede">Start anywhere. Choosing an area does not say anything about a diagnosis.</p></header><div class="pattern-area-grid">${PATTERN_AREAS.map((area,i)=>`<button data-pattern-area="${area.id}"><span>${String(i+1).padStart(2,"0")}</span><strong>${area.name}</strong><small>${area.note}</small></button>`).join("")}</div><button class="text-action pattern-start-over" data-pattern-back="intro">← Back</button><button class="return-home" data-route="home">Return home</button></section>`;
-  if(patternState.step==="reflect") {const area=patternArea(),text=area.experiences[patternState.index];return `<section class="scene assessment-experience pattern-experience"><div class="pattern-reflect-wrap"><header><p>${area.name}</p><span>${patternState.index+1} of ${area.experiences.length}</span></header><article class="pattern-card"><span class="pattern-paperclip" aria-hidden="true"></span><h1>${text}</h1><div class="pattern-responses">${PATTERN_RESPONSES.map(([value,label])=>`<button data-pattern-response="${value}">${label}</button>`).join("")}<button class="text-action" data-pattern-skip>Skip this</button></div><p>There is no right answer, and nothing here is compared with anyone else.</p></article><button class="text-action" data-pattern-finish>Finish this area now</button></div><button class="return-home" data-route="home">Return home</button></section>`;}
-  const noticed=Object.entries(patternState.choices).filter(([,value])=>value==="familiar"||value==="sometimes"); const area=patternArea();
-  return `<section class="scene assessment-experience pattern-experience"><header class="exp-head"><p class="exp-kicker">Here’s what felt familiar</p><h1>You noticed ${area.name.toLowerCase()}</h1><p class="exp-lede">These are simply the experiences you marked as familiar or sometimes. They are not a diagnosis, score, or explanation of why they happen.</p></header><div class="pattern-summary"><div class="pattern-noticed-list">${noticed.length?noticed.map(([index,value])=>{const sourceId=`${area.id}-${index}`,kept=isKnowledgeKept("noticed",sourceId);return `<article><span>${value==="familiar"?"Familiar":"Sometimes"}</span><p>${area.experiences[Number(index)]}</p><button class="text-action" data-keep-pattern="${sourceId}" data-pattern-area-id="${area.id}" data-pattern-index="${index}">${kept?"Kept in My Luneura ✓":"Keep this in My Luneura"}</button></article>`;}).join(""):`<article><p>You did not mark anything as familiar. That is useful too—there is nothing you need to prove.</p></article>`}</div><aside><p>What might help next?</p><h2>You choose where this goes</h2>${area.routes.map(route=>`<button data-route="${route}" ${route==="research"?`data-seed-research="${area.name}"`:""} ${route==="communicate"?`data-seed-message="I want to explain what ${area.name.toLowerCase()} can be like for me: "`:""}>${patternActionLabel(route)} <span>→</span></button>`).join("")}<button class="text-action" data-pattern-another>Notice another area</button><button class="text-action" data-pattern-restart>Start fresh</button></aside></div><button class="return-home" data-route="home">Return home</button></section>`;
+  if(patternState.step==="ageSelect"){
+    const groups=Object.values(AGE_GROUPS).filter(g=>g.mode===patternState.mode);
+    return `<section class="scene assessment-experience pattern-experience"><div class="assessment-desk"><div class="assessment-folder"><p class="exp-kicker">${patternState.mode==="together"?"Check in together":"Check in for myself"}</p><h1>Choose an age group</h1><p>Questions are written for this age group specifically, not a generic list with the names swapped.</p><h2>Age</h2><div class="assessment-ages">${groups.map(g=>`<button data-pattern-age="${g.id}"><strong>${g.title}</strong><span>${g.who}</span></button>`).join("")}</div>${patternState.mode==="together"?`<p style="margin-top:22px"><button class="text-action" data-pattern-back="together">Prefer an open conversation instead? →</button></p>`:""}</div></div><button class="text-action pattern-start-over" data-pattern-back="intro">← Back</button><button class="return-home" data-route="home">Return home</button></section>`;
+  }
+  if(patternState.step==="consent"){
+    const group=currentAgeGroup();
+    return `<section class="scene assessment-experience pattern-experience"><div class="assessment-desk"><div class="assessment-folder"><p class="exp-kicker">${group.title}</p><h1>Before you begin</h1><div class="result-card"><p><strong>Not a diagnosis:</strong> ${ASSESSMENT_DISCLAIMER}</p></div><button class="choice consent-toggle" data-pattern-consent-toggle aria-pressed="${patternState.consented}"><span class="clipboard-box" aria-hidden="true"></span><span>I understand this is an educational check-in, not a medical diagnosis, and that I can skip or stop at any time.</span></button><div class="pattern-footer-actions" style="padding-left:0"><button class="primary-action" data-pattern-consent-begin ${patternState.consented?"":'aria-disabled="true"'}>Begin</button><button class="text-action" data-pattern-back="ageSelect">← Choose a different age group</button></div></div></div><button class="return-home" data-route="home">Return home</button></section>`;
+  }
+  if(patternState.step==="questions"){
+    const list=assessmentQuestions(patternState.ageGroup),q=list[patternState.index],category=ASSESSMENT_CATEGORIES.find(c=>c.id===q.category),percent=Math.round((patternState.index/list.length)*100);
+    return `<section class="scene assessment-experience pattern-experience"><div class="assessment-question-wrap"><div class="assessment-progress"><span style="width:${percent}%"></span></div><p class="assessment-count">Question ${patternState.index+1} of ${list.length} · ${category.label}</p><div class="assessment-card"><h1>${q.text}</h1><div class="assessment-scale scale-5">${RESPONSE_SCALE.map(([label,value])=>`<button data-pattern-scale="${value}">${label}</button>`).join("")}</div><button class="text-action" data-pattern-q-skip>Skip this question</button></div><div class="pattern-footer-actions" style="padding-left:0">${patternState.index>0?`<button class="text-action" data-pattern-q-back>← Previous</button>`:`<button class="text-action" data-pattern-back="consent">← Back</button>`}</div></div><button class="return-home" data-route="home">Return home</button></section>`;
+  }
+  const categories=scoreAssessment(patternState.ageGroup,patternState.answers),overall=overallPattern(categories),group=currentAgeGroup();
+  const notable=categories.filter(c=>c.percentage>=OVERALL_PATTERN_THRESHOLD);
+  const highlighted=(notable.length?notable:categories.filter(c=>c.scoringType==="strength"));
+  const overallSourceId=`overall-${patternState.ageGroup}`,keptOverall=isKnowledgeKept("noticed",overallSourceId);
+  return `<section class="scene assessment-experience pattern-experience"><header class="exp-head"><p class="exp-kicker">${group.title} results</p><h1>${overall.label}</h1><p class="exp-lede">${overall.description}</p></header><div class="assessment-results"><figure class="assessment-radar">${assessmentRadarSVG(categories)}<figcaption>Scores mean different things by category: for the four support categories, a higher score means support may be more useful; for Strengths, a higher score means that strength was reported more often.</figcaption></figure>${categories.map(c=>`<div><b>${c.shortLabel}</b><i style="--level:${c.percentage}%"></i><b>${c.interpretation}</b></div>`).join("")}<div class="result-card"><p><strong>Not a diagnosis:</strong> ${ASSESSMENT_DISCLAIMER}</p></div><article>${highlighted.flatMap(c=>routesForCategory(c.id)).filter((route,i,arr)=>arr.indexOf(route)===i).map(route=>`<button data-route="${route}">${patternActionLabel(route)} <span>→</span></button>`).join("")}</article><div class="pattern-footer-actions" style="padding-left:0"><button class="text-action" data-keep-overall="${overallSourceId}">${keptOverall?"Kept in My Luneura ✓":"Keep this summary in My Luneura"}</button><button class="primary-action" data-pattern-retake>Retake</button><button class="text-action" data-pattern-back="ageSelect">Change age group</button></div></div><button class="return-home" data-route="home">Return home</button></section>`;
 }
 
 // ---- Resources --------------------------------------------------------------------
@@ -1109,8 +1168,8 @@ const GUIDE_RULES=[
   {keywords:["mask","masking","hide","pretend","pass as"],text:"Masking is a well-documented autistic experience. Understand has a plain-language page on it, and Evidence has the actual research behind it.",routes:[["understand","Understand"],["research","Evidence"]]},
   {keywords:["burnout","burned out","burnt out","burning out","exhausted","no energy","tired all the time"],text:"Autistic burnout is real and distinct from ordinary tiredness. Evidence has the research, and Support Kit has things people use to recover.",routes:[["research","Evidence"],["coping","Support Kit"]]},
   {keywords:["sensory","loud","bright","texture","too noisy"],text:"Support Kit has sensory tools people actually keep and use, and Understand explains why sensory input can feel more intense.",routes:[["coping","Support Kit"],["understand","Understand"]]},
-  {keywords:["am i autistic","do i have autism","diagnos","is this autism","could i be autistic"],text:"I can't tell you that, and I wouldn't want to guess. Notice Your Patterns is a reflective set of questions, not a score or a diagnosis, that some people find useful before or alongside talking to a professional.",routes:[["assessment","Notice Your Patterns"],["trust","How Luneura works"]]},
-  {keywords:["pattern","notice something","reflect on myself"],text:"Notice Your Patterns walks through reflective questions about yourself. It never produces a score or a label.",routes:[["assessment","Notice Your Patterns"]]},
+  {keywords:["am i autistic","do i have autism","diagnos","is this autism","could i be autistic"],text:"I can't tell you that, and I wouldn't want to guess. Notice Your Patterns is a short, plain-language check-in, not a diagnosis, that some people find useful before or alongside talking to a professional.",routes:[["assessment","Notice Your Patterns"],["trust","How Luneura works"]]},
+  {keywords:["pattern","notice something","reflect on myself"],text:"Notice Your Patterns walks through a short, age-aware check-in with plain-language results. It's never a diagnosis or a label.",routes:[["assessment","Notice Your Patterns"]]},
   {keywords:["lonely","alone","no one understands","isolated"],text:"Stories has first-person perspectives from other autistic people. It's not a substitute for connection, but sometimes it helps to read something that resonates.",routes:[["stories","Stories"]]},
   {keywords:["therapist","support group","find help","organization","resource"],text:"Resources has a curated list of outside organizations and support, including where to go if you need help urgently.",routes:[["resources","Resources"]]},
   {keywords:["parent","my mom","my dad","my mother","my father","teacher","supporter"],text:"Parents & Supporters has guidance for the people around you, without assuming what you're thinking or feeling.",routes:[["parents","Parents & Supporters"]]},
@@ -1375,7 +1434,7 @@ const HOME_TOUR_STEPS = [
   { title: "Plan", route: "plan", body: "Sort what's actually happening into Now, Later, and Not Today — not an overwhelming to-do list." },
   { title: "Understand", route: "understand", body: "Plain-language explanations of common autistic experiences, without labels or checklists." },
   { title: "Evidence", route: "research", body: "Real, cited research on autism — what's known, what isn't, and where it came from." },
-  { title: "Notice patterns", route: "assessment", body: "A reflective set of questions about yourself — never a score, a diagnosis, or a percentage." },
+  { title: "Notice patterns", route: "assessment", body: "A short, age-aware check-in with plain-language results — never a diagnosis." },
   { title: "Stories", route: "stories", body: "First-person perspectives from other autistic people, clearly labeled as editorial, not case studies." },
   { title: "Resources", route: "resources", body: "A curated list of outside organizations and support — including where to go for urgent help." },
   { title: "Parents & supporters", route: "parents", body: "Guidance for the people around you — observing and asking, rather than assuming." },
@@ -1437,10 +1496,7 @@ function home() {
         <p class="exp-kicker">Private support for autistic girls and women</p>
         <h1 id="home-h" tabindex="-1"><span>Understand yourself.</span><br>Find what helps.</h1>
         <p class="home-lede"><strong>Luneura is a private self-support website.</strong> Use its interactive tools to notice your patterns, cope with overwhelm, prepare what to say, and organize everyday life in a way that works for you.</p>
-        <div class="home-definition" aria-label="What Luneura is and is not">
-          <div><span aria-hidden="true">✓</span><p><strong>It is</strong> a place to journal, plan, make communication cards, build a coping kit, read research, and find outside support.</p></div>
-          <div><span aria-hidden="true">—</span><p><strong>It is not</strong> a diagnosis, treatment, social network, or replacement for professional help.</p></div>
-        </div>
+        <button class="home-watch-intro" id="watch-intro-video" aria-haspopup="dialog"><span class="home-watch-intro-icon" aria-hidden="true">▶</span> Watch a 90-second intro</button>
         <div class="home-purpose"><span>No account needed</span><span>Saved on this device</span><span>Delete anytime</span></div>
       </div>
 
@@ -1462,20 +1518,19 @@ function home() {
             <div class="hm-peek-head"><h3>Planner</h3>${plannerPeek.example ? `<span class="hm-peek-tag">Example preview</span>` : `<span class="hm-peek-tag is-yours">Your saved data</span>`}</div>
             <div class="hm-mini-calendar" aria-hidden="true"><b>M</b><b>T</b><b>W</b><b>T</b><b>F</b><i></i><i></i><i class="has-note"></i><i></i><i></i></div>
             <p>${escapeHTML(plannerPeek.text.slice(0, 92))}${plannerPeek.text.length>92?"…":""}</p>
-            <small>${plannerPeek.meta}</small>
+            ${plannerPeek.example ? "" : `<small>${plannerPeek.meta}</small>`}
           </button>
           <button class="hm-peek-card hm-peek-kit" data-route="coping">
             <div class="hm-peek-head"><h3>Support kit</h3>${kitPeek.example ? `<span class="hm-peek-tag">Example preview</span>` : `<span class="hm-peek-tag is-yours">Your saved data</span>`}</div>
             <ul>${kitPeek.items.map(name => `<li>${escapeHTML(name)}</li>`).join("")}</ul>
-            <small>${kitPeek.meta}</small>
+            ${kitPeek.example ? "" : `<small>${kitPeek.meta}</small>`}
           </button>
           <button class="hm-peek-card hm-peek-journal" data-route="journal">
             <div class="hm-peek-head"><h3>Journal</h3>${journalPeek.example ? `<span class="hm-peek-tag">Example preview</span>` : `<span class="hm-peek-tag is-yours">Your saved data</span>`}</div>
             <p>${escapeHTML(journalPeek.text.slice(0, 100))}${journalPeek.text.length > 100 ? "…" : ""}</p>
-            <small>${journalPeek.meta}</small>
+            ${journalPeek.example ? "" : `<small>${journalPeek.meta}</small>`}
           </button>
         </div>
-        <nav class="home-book-more" aria-label="More pages inside My Luneura"><span>Also inside your book</span><button data-route="communicate">Flashcards</button><button data-route="profile">Saved</button><button data-route="assessment">Noticed</button><button data-route="profile">Share</button></nav>
       </section>
 
       <section class="home-need-first" aria-labelledby="home-need-title">
@@ -1540,7 +1595,7 @@ function navHub(kicker, title, lede, options){
     <button class="return-home" data-route="home">Return home</button>
   </section>`;
 }
-function reflectHub(){ return navHub("Reflect","Notice what's going on, in your own words","Three ways to slow down and pay attention to yourself. Pick whichever fits right now.",[["journal","Journal","Write privately"],["assessment","Notice patterns","Reflect without a score"],["guide","Talk it through","A simple chat helper"]]); }
+function reflectHub(){ return navHub("Reflect","Notice what's going on, in your own words","Three ways to slow down and pay attention to yourself. Pick whichever fits right now.",[["journal","Journal","Write privately"],["assessment","Notice patterns","A light check-in, not a diagnosis"],["guide","Talk it through","A simple chat helper"]]); }
 function supportHub(){ return navHub("Get support","Something to help right now","Different kinds of support for different moments.",[["coping","Support kit","Things that actually help"],["reset","Calm reset","Step back, one small step"],["communicate","Communicate","Words ready when you need them"],["soundscapes","Soundscapes","Optional sound for studying or resting"]]); }
 function understandHub(){ return navHub("Understand","Learn how this actually works","Plain explanations, real research, and other people's words.",[["understand","Explore","Plain-language topics"],["research","Evidence","Cited research, not guesses"],["stories","Stories","First-person perspectives"]]); }
 function organizeHub(){ return navHub("Organize","Get your bearings","Sort what's on your plate, or find outside support.",[["plan","Plan","Now, Later, Not Today"],["resources","Resources","Outside organizations & support"],["parents","Parents & supporters","For the people around you"]]); }
@@ -1605,6 +1660,14 @@ document.addEventListener("keydown",event=>{
     main.innerHTML=home();
     main.querySelector("#home-h")?.focus({preventScroll:true});
   }
+  if(event.key==="Escape"){
+    const introModal=document.querySelector("#intro-video-modal");
+    if(introModal&&!introModal.hidden){
+      introModal.hidden=true;
+      document.querySelector("#intro-video-el")?.pause();
+      document.querySelector("#watch-intro-video")?.focus({preventScroll:true});
+    }
+  }
 });
 
 function render(route, announce = true) {
@@ -1644,6 +1707,22 @@ function render(route, announce = true) {
 }
 
 document.addEventListener("click", event => {
+  if (event.target.closest("#watch-intro-video")) {
+    const modal = document.querySelector("#intro-video-modal");
+    const videoEl = document.querySelector("#intro-video-el");
+    modal.hidden = false;
+    if (videoEl) { videoEl.currentTime = 0; videoEl.play().catch(() => {}); }
+    document.querySelector("#intro-video-close")?.focus();
+    return;
+  }
+  if (event.target.closest("#intro-video-close") || event.target.closest("#intro-video-backdrop")) {
+    const modal = document.querySelector("#intro-video-modal");
+    const videoEl = document.querySelector("#intro-video-el");
+    modal.hidden = true;
+    videoEl?.pause();
+    document.querySelector("#watch-intro-video")?.focus({ preventScroll: true });
+    return;
+  }
   const languageButton = event.target.closest("[data-language]");
   if (languageButton) {
     currentLanguage = languageButton.dataset.language;
@@ -1946,21 +2025,22 @@ document.addEventListener("click", event => {
     return;
   }
 
-  // ---- Notice Your Patterns (words only; no scores or inferred meaning) ----
+  // ---- Notice Your Patterns (light, age-aware check-in; never a diagnosis) ----
   const patternMode=event.target.closest("[data-pattern-mode]");
-  if(patternMode){patternState={step:patternMode.dataset.patternMode==="together"?"together":"areas",mode:patternMode.dataset.patternMode,area:null,index:0,choices:{}};main.innerHTML=assessment();return;}
-  const patternAreaButton=event.target.closest("[data-pattern-area]");
-  if(patternAreaButton){patternState={step:"reflect",mode:"self",area:patternAreaButton.dataset.patternArea,index:0,choices:{}};main.innerHTML=assessment();return;}
-  const patternResponse=event.target.closest("[data-pattern-response]");
-  if(patternResponse){patternState.choices[patternState.index]=patternResponse.dataset.patternResponse;const area=patternArea();if(patternState.index>=area.experiences.length-1)patternState.step="summary";else patternState.index+=1;main.innerHTML=assessment();live.textContent="Reflection noted";return;}
-  if(event.target.closest("[data-pattern-skip]")){const area=patternArea();if(patternState.index>=area.experiences.length-1)patternState.step="summary";else patternState.index+=1;main.innerHTML=assessment();live.textContent="Skipped";return;}
-  if(event.target.closest("[data-pattern-finish]")){patternState.step="summary";main.innerHTML=assessment();return;}
-  const keepPattern=event.target.closest("[data-keep-pattern]");
-  if(keepPattern){const area=PATTERN_AREAS.find(item=>item.id===keepPattern.dataset.patternAreaId),index=Number(keepPattern.dataset.patternIndex),sourceId=keepPattern.dataset.keepPattern;if(isKnowledgeKept("noticed",sourceId)){const item=personalKnowledge().find(memory=>memory.type==="noticed"&&memory.sourceId===sourceId);if(item)removeKnowledge(item.id);live.textContent="Removed from My Luneura";}else{keepKnowledge({type:"noticed",sourceId,title:area.name,body:area.experiences[index],sourceRoute:"assessment",label:"Thing I noticed"});live.textContent="Kept in My Luneura";}main.innerHTML=assessment();return;}
-  if(event.target.closest("[data-pattern-another]")){patternState={step:"areas",mode:"self",area:null,index:0,choices:{}};main.innerHTML=assessment();return;}
-  if(event.target.closest("[data-pattern-restart]")){patternState={step:"intro",mode:"self",area:null,index:0,choices:{}};main.innerHTML=assessment();return;}
+  if(patternMode){patternState={step:"ageSelect",mode:patternMode.dataset.patternMode,ageGroup:null,index:0,answers:{},consented:false};main.innerHTML=assessment();return;}
+  const patternAge=event.target.closest("[data-pattern-age]");
+  if(patternAge){patternState.ageGroup=patternAge.dataset.patternAge;patternState.step="consent";patternState.consented=false;main.innerHTML=assessment();return;}
+  if(event.target.closest("[data-pattern-consent-toggle]")){patternState.consented=!patternState.consented;main.innerHTML=assessment();return;}
+  if(event.target.closest("[data-pattern-consent-begin]")){if(!patternState.consented){live.textContent="Please confirm you understand first.";return;}patternState.step="questions";patternState.index=0;patternState.answers={};main.innerHTML=assessment();return;}
+  const patternScale=event.target.closest("[data-pattern-scale]");
+  if(patternScale){const list=assessmentQuestions(patternState.ageGroup);patternState.answers[patternState.index]=Number(patternScale.dataset.patternScale);if(patternState.index>=list.length-1)patternState.step="results";else patternState.index+=1;main.innerHTML=assessment();live.textContent="Answer recorded";return;}
+  if(event.target.closest("[data-pattern-q-skip]")){const list=assessmentQuestions(patternState.ageGroup);if(patternState.index>=list.length-1)patternState.step="results";else patternState.index+=1;main.innerHTML=assessment();live.textContent="Skipped";return;}
+  if(event.target.closest("[data-pattern-q-back]")){if(patternState.index>0)patternState.index-=1;main.innerHTML=assessment();return;}
+  if(event.target.closest("[data-pattern-retake]")){patternState.step="questions";patternState.index=0;patternState.answers={};main.innerHTML=assessment();return;}
+  const keepOverall=event.target.closest("[data-keep-overall]");
+  if(keepOverall){const sourceId=keepOverall.dataset.keepOverall,group=currentAgeGroup(),overall=overallPattern(scoreAssessment(patternState.ageGroup,patternState.answers));if(isKnowledgeKept("noticed",sourceId)){const item=personalKnowledge().find(memory=>memory.type==="noticed"&&memory.sourceId===sourceId);if(item)removeKnowledge(item.id);live.textContent="Removed from My Luneura";}else{keepKnowledge({type:"noticed",sourceId,title:`${group.title} — ${overall.label}`,body:overall.description,sourceRoute:"assessment",label:"Check-in summary"});live.textContent="Kept in My Luneura";}main.innerHTML=assessment();return;}
   const patternBack=event.target.closest("[data-pattern-back]");
-  if(patternBack){patternState={step:patternBack.dataset.patternBack,mode:"self",area:null,index:0,choices:{}};main.innerHTML=assessment();return;}
+  if(patternBack){const dest=patternBack.dataset.patternBack;if(dest==="intro")patternState={step:"intro",mode:"self",ageGroup:null,index:0,answers:{},consented:false};else if(dest==="ageSelect")patternState={...patternState,step:"ageSelect",ageGroup:null,index:0,answers:{},consented:false};else patternState.step=dest;main.innerHTML=assessment();return;}
 
   // ---- profile ----
   const memoryRemove=event.target.closest("[data-memory-remove]");

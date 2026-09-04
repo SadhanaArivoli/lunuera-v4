@@ -1,0 +1,244 @@
+/*
+ * Cinematic intro-video chrome and scene-composition primitives.
+ * Palette sampled from V4's real :root tokens (styles.css) so the frame
+ * feels like it belongs to Luneura: --cream #f2ebdc, --ink #211e18,
+ * --coral/--accent #af4f2c, --gold #b8872f, --sea-glass #4f7d75,
+ * --font-display: Georgia, "Iowan Old Style", serif.
+ */
+
+* { box-sizing: border-box; }
+
+/* The real product changes scrapbook presets (cover/accent/paper/...)
+   instantly — fine for a settings panel, but a hard color snap reads as
+   choppy when it happens on camera. This is demo-presentation-only: it
+   doesn't touch styles.css, only smooths color changes for the composed
+   .personal-scrapbook shown in the My Luneura scene. */
+.personal-scrapbook, .personal-scrapbook * {
+  transition: background-color .65s ease, background .65s ease, border-color .65s ease, color .65s ease, box-shadow .65s ease;
+}
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.demo-stage {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: #ffffff;
+  font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  color: #211e18;
+}
+
+.demo-scenes { position: absolute; inset: 0; }
+
+/* One scene at a time is "active"; the previous one stays mounted just long
+   enough to cross-dissolve out (see demo-director.js's CROSSFADE_MS). Soft
+   blur+scale entrance, matching OG Luneura's own scene transition — this is
+   the single shared transition every scene gets for free; a scene may
+   layer a more specific paper/card moment on top for its own entrance. */
+.demo-scene {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: scale(1.018);
+  /* Blur was 7px — animating filter:blur() over a whole subtree (cards,
+     shadows, gradients) is one of the most expensive things a browser can
+     composite, and on playback/recording it was the actual source of the
+     residual "choppy" transitions even after the entrance-animation race
+     (see scenes/*.js and demo-director.js comments) was fixed: that race
+     was a timing/choreography bug, this is a frame-rate/performance one.
+     A lighter blur is dramatically cheaper (cost scales with radius) while
+     keeping the soft dissolve feel. will-change hints the compositor to
+     promote this to its own layer up front instead of mid-transition. */
+  filter: blur(3px);
+  will-change: opacity, transform, filter;
+  transition: opacity 1.05s cubic-bezier(0.22, 0.61, 0.25, 1), transform 1.05s cubic-bezier(0.22, 0.61, 0.25, 1), filter 1.05s ease;
+  pointer-events: none;
+}
+.demo-scene.is-active { opacity: 1; transform: scale(1); filter: blur(0); }
+.demo-scene-inner { width: min(1040px, 92vw); max-height: 84vh; }
+
+/* Staggered entrance utility — give children an inline animationDelay to
+   sequence them (mark, then headline, then subhead, ...). */
+.demo-rise { opacity: 0; animation: demoRise 0.9s cubic-bezier(0.22, 0.61, 0.25, 1) both; }
+@keyframes demoRise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+.demo-caret { display: inline-block; width: 2px; height: 1em; background: #af4f2c; margin-left: 2px; vertical-align: -2px; animation: demoBlink 1s step-end infinite; }
+@keyframes demoBlink { 50% { opacity: 0; } }
+
+/* ---- real-fragment staging: an isolated real component, not a window ----
+   The real app renders at a fixed real desktop size inside the iframe (so
+   its own responsive CSS behaves normally), and fragment-runner.js's
+   isolateShot() hides everything in that document except the one target
+   element, re-centering it via fixed positioning so it "floats" at its own
+   natural size — never a scaled crop of a whole page. .fragment-camera's
+   transform here is a single one-time fit (computed at creation, in JS),
+   not an animated per-shot zoom, which is what makes this robust: there is
+   no crop math to get wrong per shot, only a CSS visibility swap. */
+.fragment-stage {
+  position: relative;
+  overflow: hidden;
+}
+.fragment-camera iframe {
+  border: 0;
+  display: block;
+  background: transparent;
+  /* The iframe is not interactive to the viewer — every interaction is
+     scripted by the demo director — so clicks never leak through to a
+     stray real link/button underneath the composition. */
+  pointer-events: none;
+}
+
+/* A soft paper-flutter accent used sparingly at a couple of scene
+   boundaries (see fragment-runner.js's paperFlutter helper) — a plain
+   textured rectangle that fades/rotates through a crossfade rather than
+   a literal shape-morph, per the "don't overuse morphs" note. */
+.paper-flutter {
+  position: absolute;
+  z-index: 50;
+  width: 220px;
+  height: 160px;
+  border-radius: 3px;
+  background: #fffaf0;
+  box-shadow: 4px 6px 0 rgba(51, 42, 34, 0.08);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.9s ease, transform 1.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.paper-flutter.is-visible { opacity: 1; }
+
+/* ---- section label: a restrained chapter mark, not a slide title ---- */
+.demo-section-label {
+  position: absolute;
+  left: 7%;
+  top: 9%;
+  z-index: 720;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity 0.8s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.demo-section-label.is-visible { opacity: 1; transform: translateY(0); }
+.demo-section-eyebrow {
+  margin: 0 0 4px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #9c4527;
+}
+.demo-section-feature {
+  margin: 0;
+  font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
+  font-weight: 400;
+  font-size: clamp(20px, 2vw, 28px);
+  color: #211e18;
+}
+
+/* ---- descriptive caption (bottom-left) ---- */
+.demo-caption {
+  position: absolute;
+  left: 7%;
+  bottom: 11%;
+  max-width: min(620px, 56vw);
+  padding: 18px 24px;
+  border-left: 3px solid #af4f2c;
+  border-radius: 0 14px 14px 0;
+  background: linear-gradient(90deg, rgba(255, 250, 241, 0.9), rgba(255, 250, 241, 0.68) 78%, transparent);
+  backdrop-filter: blur(14px);
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  transition: opacity 0.7s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 700;
+}
+.demo-caption.is-visible { opacity: 1; transform: translate3d(0, 0, 0); }
+.demo-caption-eyebrow { margin: 0 0 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #9c4527; }
+.demo-caption-title { margin: 0; font-family: Georgia, "Iowan Old Style", "Times New Roman", serif; font-size: clamp(18px, 1.7vw, 26px); line-height: 1.2; color: #211e18; }
+.demo-caption-detail { display: block; margin-top: 6px; font-size: clamp(12px, 1vw, 14.5px); line-height: 1.5; color: #5b5546; }
+
+/* ---- cursor ---- */
+.demo-cursor {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  border-radius: 50%;
+  background: #af4f2c;
+  box-shadow: 0 6px 14px -4px rgba(41, 30, 18, 0.5);
+  transition: left 0.85s cubic-bezier(0.33, 0.72, 0.24, 1.02), top 0.85s cubic-bezier(0.33, 0.72, 0.24, 1.02), opacity 0.4s ease;
+  z-index: 900;
+  pointer-events: none;
+}
+.demo-cursor::after {
+  content: "";
+  position: absolute;
+  inset: -9px;
+  border-radius: 50%;
+  border: 2px solid rgba(175, 79, 44, 0.45);
+  opacity: 0;
+  transform: scale(0.6);
+}
+.demo-cursor.is-pressed { transform: scale(0.85); }
+.demo-cursor.is-pressed::after { animation: demoClickRipple 0.55s ease-out; }
+.demo-cursor.is-hidden { opacity: 0; }
+@keyframes demoClickRipple { from { opacity: 0.8; transform: scale(0.5); } to { opacity: 0; transform: scale(1.5); } }
+
+.demo-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 42%, transparent 66%, rgba(33, 30, 24, 0.05) 100%);
+}
+.demo-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E");
+}
+
+.demo-controls {
+  position: absolute;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%);
+  z-index: 800;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(640px, 80vw);
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(33, 30, 24, 0.78);
+  box-shadow: 0 16px 44px rgba(33, 30, 24, 0.35);
+  backdrop-filter: blur(18px);
+  opacity: 0.5;
+  transition: opacity 0.25s ease;
+}
+.demo-controls:hover, .demo-controls:focus-within { opacity: 1; }
+.demo-controls button { display: grid; place-items: center; width: 30px; height: 30px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.1); color: #fdf6e8; font-size: 14px; cursor: pointer; }
+.demo-controls button:hover { background: rgba(110, 231, 249, 0.16); }
+.demo-controls span, .demo-controls b { flex: none; font-size: 11px; color: #cdbfa8; font-variant-numeric: tabular-nums; }
+.demo-controls b { color: #f2ebdc; }
+.demo-controls input[type="range"] { flex: 1; min-width: 60px; accent-color: #af4f2c; height: 3px; }
+
+.demo-dev-label { position: fixed; top: 10px; right: 14px; z-index: 999; font-family: ui-monospace, Menlo, monospace; font-size: 10px; color: rgba(33, 30, 24, 0.35); pointer-events: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  /* .fragment-camera is deliberately excluded here: its transform is a
+     static one-time fit-to-stage scale, not an animation — zeroing it
+     would make the iframe render at full 1280px size inside a small
+     stage instead of nothing changing. */
+  .demo-scene, .demo-caption, .demo-cursor, .demo-section-label, .paper-flutter { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  .demo-cursor { display: none; }
+  .demo-rise { opacity: 1 !important; transform: none !important; animation: none !important; }
+}

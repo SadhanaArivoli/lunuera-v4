@@ -20,7 +20,7 @@ This is an **ASDRP** project conducted under the **Sahar Jahanikia Lab**.
 | **Plan** | Sort what's happening into Now / Later / Not Today — a gentler alternative to a to-do list. |
 | **Understand** | Plain-language explanations of common autistic experiences, without labels or checklists. |
 | **Evidence (Research)** | Real, cited research on autism, with full citations, links, and stated limitations. |
-| **Notice Patterns** | A reflective set of questions about yourself — never a score, a diagnosis, or a percentage. |
+| **Notice Patterns** | A short, age-aware check-in (adapted from Luneura's original guided assessment) with plain-language category results — light scoring, never a diagnosis. |
 | **Calm Reset** | A guided, autonomy-respecting way to step back when things feel like a lot. Nothing is forced. |
 | **Stories** | First-person perspectives from other autistic people, clearly labeled as editorial, not case studies. |
 | **Resources** | Curated outside organizations and support, including a clearly separated urgent/crisis pathway. |

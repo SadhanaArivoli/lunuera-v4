@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Luneura V4 — Intro</title>
+    <!-- Real V4 tokens/classes, loaded directly (not via an iframe) so
+         purpose-built compositions can reuse them exactly. demo.css loads
+         after it and wins the cascade for shared chrome (body background,
+         etc.) via source order — see demo.css's header comment. -->
+    <link rel="stylesheet" href="../styles.css?v=30" />
+    <link rel="stylesheet" href="demo.css?v=8" />
+  </head>
+  <body>
+    <div class="demo-stage" id="demo-stage">
+      <div class="demo-scenes" id="demo-scenes"></div>
+
+      <div class="demo-vignette" aria-hidden="true"></div>
+      <div class="demo-grain" aria-hidden="true"></div>
+
+      <div class="demo-section-label" id="demo-section-label" aria-live="polite">
+        <p class="demo-section-eyebrow"></p>
+        <h2 class="demo-section-feature"></h2>
+      </div>
+
+      <div class="demo-caption" id="demo-caption" aria-live="polite">
+        <p class="demo-caption-eyebrow"></p>
+        <h1 class="demo-caption-title"></h1>
+        <span class="demo-caption-detail"></span>
+      </div>
+
+      <div class="demo-cursor is-hidden" id="demo-cursor" aria-hidden="true"></div>
+
+      <div class="demo-controls">
+        <button id="demo-play-pause" aria-label="Pause">⏸</button>
+        <button id="demo-restart" aria-label="Restart">⟲</button>
+        <span id="demo-time">0:00 / 0:00</span>
+        <input id="demo-seek" type="range" min="0" max="1000" value="0" aria-label="Timeline" />
+        <b id="demo-scene-counter">1 / 1</b>
+      </div>
+
+      <div class="demo-dev-label" id="demo-dev-label"></div>
+    </div>
+
+    <script src="compose-helpers.js?v=2"></script>
+    <script src="scenes/opening.js?v=7"></script>
+    <script src="scenes/find-what-helps.js?v=9"></script>
+    <script src="scenes/reflect.js?v=6"></script>
+    <script src="scenes/my-luneura.js?v=6"></script>
+    <script src="storyboard.js?v=9"></script>
+    <script src="demo-director.js?v=9"></script>
+  </body>
+</html>
