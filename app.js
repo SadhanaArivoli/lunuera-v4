@@ -32,8 +32,8 @@ function isKnowledgeKept(type,sourceId){return personalKnowledge().some(item=>it
 function escapeHTML(value=""){return String(value).replace(/[&<>'"]/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;","'":"&#39;",'"':"&quot;"})[char]);}
 const LUNEURA_TRANSLATIONS = {
   en: {},
-  es: {"nav-explore":"Explorar","nav-reflect":"Reflexionar","nav-kit":"Kit de apoyo","nav-evidence":"Evidencia","nav-patterns":"Notar patrones","nav-all":"Todos los espacios","preferences-button":"Haz esta página más fácil","preferences-title":"Haz esta página más fácil","preferences-colors":"Colores más suaves","preferences-text":"Texto más grande","preferences-contrast":"Mayor contraste","preferences-motion":"Reducir movimiento","language-title":"Idioma","preferences-tour":"Repetir el recorrido de bienvenida","preferences-done":"Listo","space-guide":"Guía Luneura · Háblalo","space-evidence":"Evidencia · Biblioteca de investigación","space-reset":"Pausa de calma","space-communicate":"Espacio de comunicación","space-plan":"Hacer un plan","space-stories":"Historias","space-resources":"Encontrar recursos","space-parents":"Para madres, padres y personas de apoyo","space-profile":"Mi Luneura","space-soundscapes":"Paisajes sonoros","space-trust":"Confianza, privacidad y cómo funciona","sound-kicker":"Paisajes sonoros","sound-title":"Encuentra un sonido que deje espacio para ti","sound-lede":"Una pequeña colección de listas de Spotify para estudiar, descansar o cambiar cómo se siente un espacio. Tú eres la experta en lo que te ayuda, te resulta neutral o es demasiado.","sound-note-title":"No existe una banda sonora correcta.","sound-note":"Prueba unos segundos, ajusta el volumen, sáltala o elige silencio. Una lista es solo una opción, no un tratamiento ni una prueba.","sound-volume":"Consejo de volumen","sound-volume-copy":"¿Usas auriculares? Empieza con el volumen de tu dispositivo al 10 % y ajústalo poco a poco.","sound-player":"Espacio visual de escucha","sound-none":"Todavía no hay nada seleccionado","sound-player-empty":"Elige una lista y colócala aquí si un poco de ritmo visual te resulta agradable.","sound-search":"Buscar listas","sound-sort":"Ordenar","sound-all":"Todas las listas","sound-study":"Estudiar","sound-transitions":"Transiciones","sound-rest":"Descansar","sound-custom-kicker":"Tu propio sonido seguro","sound-custom-title":"Fija una lista de Spotify que ya te encanta","sound-custom-copy":"Se queda en esta página, en este navegador. Ponle el nombre que quieras.","sound-name":"Nombre","sound-url":"URL de la lista de Spotify","sound-add":"Añadir mi lista","sound-private":"Las selecciones guardadas se quedan solo en este navegador. Spotify se abre por separado y usa su propia configuración de servicio y privacidad."},
-  fr: {"nav-explore":"Explorer","nav-reflect":"Réfléchir","nav-kit":"Kit de soutien","nav-evidence":"Données","nav-patterns":"Repérer des tendances","nav-all":"Tous les espaces","preferences-button":"Faciliter cette page","preferences-title":"Faciliter cette page","preferences-colors":"Couleurs plus douces","preferences-text":"Texte plus grand","preferences-contrast":"Contraste renforcé","preferences-motion":"Réduire les animations","language-title":"Langue","preferences-tour":"Revoir la visite de bienvenue","preferences-done":"Terminé","space-guide":"Guide Luneura · En parler","space-evidence":"Données · Bibliothèque de recherche","space-reset":"Pause calme","space-communicate":"Espace de communication","space-plan":"Faire un plan","space-stories":"Récits","space-resources":"Trouver des ressources","space-parents":"Pour les parents et les proches","space-profile":"Mon Luneura","space-soundscapes":"Paysages sonores","space-trust":"Confiance, confidentialité et fonctionnement","sound-kicker":"Paysages sonores","sound-title":"Trouve un son qui te laisse de la place","sound-lede":"Une petite collection de playlists Spotify pour étudier, se reposer ou changer l'ambiance d'un espace. Tu es la mieux placée pour savoir ce qui t'aide, te laisse neutre ou devient trop intense.","sound-note-title":"Il n'existe pas de bonne bande-son.","sound-note":"Essaie quelques secondes, ajuste le volume, passe-la ou choisis le silence. Une playlist est seulement une option, pas un traitement ni un test.","sound-volume":"Conseil de volume","sound-volume-copy":"Avec un casque ? Commence avec le volume de ton appareil à 10 % et augmente doucement.","sound-player":"Espace d'écoute visuel","sound-none":"Rien n'est encore sélectionné","sound-player-empty":"Choisis une playlist, puis place-la ici si un peu de rythme visuel te fait du bien.","sound-search":"Rechercher des playlists","sound-sort":"Trier","sound-all":"Toutes les playlists","sound-study":"Étudier","sound-transitions":"Transitions","sound-rest":"Se reposer","sound-custom-kicker":"Ton propre son sûr","sound-custom-title":"Épingle une playlist Spotify que tu aimes déjà","sound-custom-copy":"Elle reste sur cette page, dans ce navigateur. Donne-lui le nom que tu veux.","sound-name":"Nom","sound-url":"URL de la playlist Spotify","sound-add":"Ajouter ma playlist","sound-private":"Les choix enregistrés restent uniquement dans ce navigateur. Spotify s'ouvre séparément et utilise ses propres paramètres de service et de confidentialité."}
+  es: {"nav-explore":"Explorar","nav-reflect":"Reflexionar","nav-kit":"Kit de apoyo","nav-evidence":"Evidencia","nav-patterns":"Lo que me resulta familiar","nav-all":"Todos los espacios","preferences-button":"Haz esta página más fácil","preferences-title":"Haz esta página más fácil","preferences-colors":"Colores más suaves","preferences-text":"Texto más grande","preferences-contrast":"Mayor contraste","preferences-motion":"Reducir movimiento","language-title":"Idioma","preferences-tour":"Repetir el recorrido de bienvenida","preferences-done":"Listo","space-guide":"Guía Luneura · Háblalo","space-evidence":"Evidencia · Biblioteca de investigación","space-reset":"Pausa de calma","space-communicate":"Espacio de comunicación","space-plan":"Hacer un plan","space-stories":"Historias","space-resources":"Encontrar recursos","space-parents":"Para madres, padres y personas de apoyo","space-profile":"Mi Luneura","space-soundscapes":"Paisajes sonoros","space-trust":"Confianza, privacidad y cómo funciona","sound-kicker":"Paisajes sonoros","sound-title":"Encuentra un sonido que deje espacio para ti","sound-lede":"Una pequeña colección de listas de Spotify para estudiar, descansar o cambiar cómo se siente un espacio. Tú eres la experta en lo que te ayuda, te resulta neutral o es demasiado.","sound-note-title":"No existe una banda sonora correcta.","sound-note":"Prueba unos segundos, ajusta el volumen, sáltala o elige silencio. Una lista es solo una opción, no un tratamiento ni una prueba.","sound-volume":"Consejo de volumen","sound-volume-copy":"¿Usas auriculares? Empieza con el volumen de tu dispositivo al 10 % y ajústalo poco a poco.","sound-player":"Espacio visual de escucha","sound-none":"Todavía no hay nada seleccionado","sound-player-empty":"Elige una lista y colócala aquí si un poco de ritmo visual te resulta agradable.","sound-search":"Buscar listas","sound-sort":"Ordenar","sound-all":"Todas las listas","sound-study":"Estudiar","sound-transitions":"Transiciones","sound-rest":"Descansar","sound-custom-kicker":"Tu propio sonido seguro","sound-custom-title":"Fija una lista de Spotify que ya te encanta","sound-custom-copy":"Se queda en esta página, en este navegador. Ponle el nombre que quieras.","sound-name":"Nombre","sound-url":"URL de la lista de Spotify","sound-add":"Añadir mi lista","sound-private":"Las selecciones guardadas se quedan solo en este navegador. Spotify se abre por separado y usa su propia configuración de servicio y privacidad."},
+  fr: {"nav-explore":"Explorer","nav-reflect":"Réfléchir","nav-kit":"Kit de soutien","nav-evidence":"Données","nav-patterns":"Ce qui me semble familier","nav-all":"Tous les espaces","preferences-button":"Faciliter cette page","preferences-title":"Faciliter cette page","preferences-colors":"Couleurs plus douces","preferences-text":"Texte plus grand","preferences-contrast":"Contraste renforcé","preferences-motion":"Réduire les animations","language-title":"Langue","preferences-tour":"Revoir la visite de bienvenue","preferences-done":"Terminé","space-guide":"Guide Luneura · En parler","space-evidence":"Données · Bibliothèque de recherche","space-reset":"Pause calme","space-communicate":"Espace de communication","space-plan":"Faire un plan","space-stories":"Récits","space-resources":"Trouver des ressources","space-parents":"Pour les parents et les proches","space-profile":"Mon Luneura","space-soundscapes":"Paysages sonores","space-trust":"Confiance, confidentialité et fonctionnement","sound-kicker":"Paysages sonores","sound-title":"Trouve un son qui te laisse de la place","sound-lede":"Une petite collection de playlists Spotify pour étudier, se reposer ou changer l'ambiance d'un espace. Tu es la mieux placée pour savoir ce qui t'aide, te laisse neutre ou devient trop intense.","sound-note-title":"Il n'existe pas de bonne bande-son.","sound-note":"Essaie quelques secondes, ajuste le volume, passe-la ou choisis le silence. Une playlist est seulement une option, pas un traitement ni un test.","sound-volume":"Conseil de volume","sound-volume-copy":"Avec un casque ? Commence avec le volume de ton appareil à 10 % et augmente doucement.","sound-player":"Espace d'écoute visuel","sound-none":"Rien n'est encore sélectionné","sound-player-empty":"Choisis une playlist, puis place-la ici si un peu de rythme visuel te fait du bien.","sound-search":"Rechercher des playlists","sound-sort":"Trier","sound-all":"Toutes les playlists","sound-study":"Étudier","sound-transitions":"Transitions","sound-rest":"Se reposer","sound-custom-kicker":"Ton propre son sûr","sound-custom-title":"Épingle une playlist Spotify que tu aimes déjà","sound-custom-copy":"Elle reste sur cette page, dans ce navigateur. Donne-lui le nom que tu veux.","sound-name":"Nom","sound-url":"URL de la playlist Spotify","sound-add":"Ajouter ma playlist","sound-private":"Les choix enregistrés restent uniquement dans ce navigateur. Spotify s'ouvre séparément et utilise ses propres paramètres de service et de confidentialité."}
 };
 let currentLanguage = localStorage.getItem("luneura-v4-language") || "en";
 if (!LUNEURA_TRANSLATIONS[currentLanguage]) currentLanguage = "en";
@@ -115,7 +115,7 @@ function journalPatternsPanel() {
   const entries = journalEntries();
   if (entries.length < 3) return "";
   const words = journalWordCounts(entries);
-  if (!words.length) return `<div class="journal-patterns"><span class="journal-patterns-tape" aria-hidden="true"></span><h2>Words that come up often</h2><p class="journal-patterns-note">Nothing has repeated across entries yet — that's normal this early on.</p></div>`;
+  if (!words.length) return `<div class="journal-patterns"><span class="journal-patterns-tape" aria-hidden="true"></span><h2>Words that come up often</h2><p class="journal-patterns-note">Nothing has repeated across entries yet, that's normal this early on.</p></div>`;
   const maxCount = words[0].count, minCount = words[words.length - 1].count;
   const cloud = words.map((w, i) => {
     const t = maxCount === minCount ? 1 : (w.count - minCount) / (maxCount - minCount);
@@ -126,7 +126,7 @@ function journalPatternsPanel() {
   return `<div class="journal-patterns">
     <span class="journal-patterns-tape" aria-hidden="true"></span>
     <h2>Words that come up often</h2>
-    <p class="journal-patterns-note">From your ${entries.length} saved entries — sized by how often each word repeats. Not an interpretation, just what recurs.</p>
+    <p class="journal-patterns-note">From your ${entries.length} saved entries, sized by how often each word repeats. Not an interpretation, just what recurs.</p>
     <div class="journal-word-cloud" role="list" aria-label="Recurring words in your journal">${cloud}</div>
   </div>`;
 }
@@ -156,13 +156,13 @@ function journalScene() {
   const settings = journalSettings();
   const fmt = iso => new Date(iso).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
 
-  if(!journalPrivacyMode()) return `<section class="scene journal-experience" aria-labelledby="journal-h"><header class="exp-head"><p class="exp-kicker">The journal</p><h1 id="journal-h">Your journal, actually yours</h1><p class="exp-lede">Write freely. Nothing is scored or interpreted. First, choose whether this browser should keep your writing.</p></header>${journalPrivacyChoice()}<button class="return-home" data-route="home">Return home</button></section>`;
+  if(!journalPrivacyMode()) return `<section class="scene journal-experience" aria-labelledby="journal-h"><header class="exp-head"><p class="exp-kicker">The journal</p><h1 id="journal-h">Your journal, actually yours</h1><p class="exp-lede">Write freely, nothing is scored or interpreted. First, choose whether this browser should keep your writing.</p></header>${journalPrivacyChoice()}<button class="return-home" data-route="home">Return home</button></section>`;
 
   return `<section class="scene journal-experience" aria-labelledby="journal-h" style="--journal-tint:${settings.tint}">
     <header class="exp-head">
       <p class="exp-kicker">The journal</p>
       <h1 id="journal-h">Your journal, actually yours</h1>
-      <p class="exp-lede">Write freely. Nothing is scored, interpreted, or sent anywhere — ${journalPrivacyMode()==="session"?"this session is not saved":"entries stay in this browser profile"}.</p>
+      <p class="exp-lede">Write freely, nothing is scored, interpreted, or sent anywhere; ${journalPrivacyMode()==="session"?"this session is not saved":"entries stay in this browser profile"}.</p>
     </header>
 
     <div class="journal-layout" id="journal-layout">
@@ -277,10 +277,10 @@ function soundscapesScene(){
     <header class="exp-head soundscapes-head">
       <p class="exp-kicker">${t("sound-kicker", "Soundscapes")}</p>
       <h1 id="soundscapes-h">${t("sound-title", "Find a sound that leaves room for you")}</h1>
-      <p class="exp-lede">${t("sound-lede", "A small collection of Spotify playlists for studying, resting, or changing the feel of a space. You are the expert on what feels supportive, neutral, or like too much.")}</p>
+      <p class="exp-lede">${t("sound-lede", "A small collection of Spotify playlists for studying, resting, or changing a room's mood. Pick whatever feels supportive, skip whatever feels like too much.")}</p>
     </header>
     <div class="soundscapes-layout">
-      <aside class="soundscapes-note" aria-label="A note about choosing sound"><span aria-hidden="true">⌇⌇⌇</span><h2>${t("sound-note-title", "There is no right soundtrack.")}</h2><p>${t("sound-note", "Try a few seconds, adjust the volume, skip it, or choose quiet. A playlist is just an option—not a treatment or a test.")}</p><div class="volume-tip"><b>${t("sound-volume", "Volume tip")}</b><p>${t("sound-volume-copy", "Using headphones? Start with your device volume at 10% and adjust slowly.")}</p></div></aside>
+      <aside class="soundscapes-note" aria-label="A note about choosing sound"><span aria-hidden="true">⌇⌇⌇</span><h2>${t("sound-note-title", "There is no right soundtrack.")}</h2><p>${t("sound-note", "Try a few seconds, adjust the volume, skip it, or choose quiet. A playlist is just an option, not a treatment or a test.")}</p><div class="volume-tip"><b>${t("sound-volume", "Volume tip")}</b><p>${t("sound-volume-copy", "Using headphones? Start with your device volume at 10% and adjust slowly.")}</p></div></aside>
       <div class="soundscapes-main">
         <div class="sound-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
         <section class="soundscape-player ${now?.playing?"is-spinning":""} record-${settings.recordTheme}" aria-label="${t("sound-player", "Visual listening space")}"><div class="record"><span></span><i></i></div><div><p>${t("sound-player", "Visual listening space")}</p><h2>${current?escapeHTML(current.title):t("sound-none", "Nothing selected yet")}</h2><small>${current?"This record moves while you want it to. Open the playlist in Spotify for the actual audio.":t("sound-player-empty", "Choose a playlist, then set it here if a little visual rhythm feels nice.")}</small>${current?`<button data-soundscape-now="${current.id}">${now.playing?"Pause the visual" : "Spin the record"}</button>`:""}</div></section>
@@ -305,19 +305,19 @@ function soundscapesScene(){
 
 // ---- Coping / support kit ---------------------------------------------------
 const KIT_ITEMS = [
-  { id: "headphones", name: "Noise-canceling headphones", what: "Over-ear headphones that reduce background sound.", when: "Loud, unpredictable, or crowded environments.", why: "Lowering incoming sound can reduce the effort spent filtering it out, without needing to explain why.", evidence: "Widely used sensory accommodation; strong anecdotal and clinical-practice support, though rigorous controlled studies are limited.", caution: "Can make it harder to hear speech or hazards — consider transparency-mode options where safety matters." },
+  { id: "headphones", name: "Noise-canceling headphones", what: "Over-ear headphones that reduce background sound.", when: "Loud, unpredictable, or crowded environments.", why: "Lowering incoming sound can reduce the effort spent filtering it out, without needing to explain why.", evidence: "Widely used sensory accommodation; strong anecdotal and clinical-practice support, though rigorous controlled studies are limited.", caution: "Can make it harder to hear speech or hazards. Consider transparency-mode options where safety matters." },
   { id: "earplugs", name: "Earplugs", what: "Small, discreet sound dampeners.", when: "Situations where headphones would stand out or aren't practical.", why: "A lower-profile way to reduce sound intensity while staying aware of your surroundings.", evidence: "Common low-cost accommodation; effectiveness varies by plug type and fit.", caution: "Over-use in very quiet settings can heighten sensitivity to normal sound over time." },
-  { id: "sunglasses", name: "Sunglasses", what: "Tinted lenses that reduce visual brightness and glare.", when: "Bright, fluorescent-lit, or visually busy spaces.", why: "Cuts glare and visual intensity that can otherwise be tiring to filter.", evidence: "Well established for light sensitivity broadly; autism-specific research is smaller but consistent.", caution: "Can reduce visibility indoors or at night — situational, not constant, use for most people." },
-  { id: "stim", name: "A stim or fidget item", what: "Something small to hold, click, spin, or squeeze.", when: "Moments of stress, boredom, focus, or excess energy.", why: "Repetitive movement can help regulate attention and nervous-system state.", evidence: "Growing evidence that stimming serves a real regulatory function rather than being purely disruptive.", caution: "Some environments restrict visible stimming — a quieter option may help there, not because stimming is wrong." },
-  { id: "water", name: "Water or a snack", what: "Something to eat or drink that's easy to have on hand.", when: "Long stretches away from home, or after something demanding.", why: "Hunger and dehydration amplify overwhelm and are easy to miss when focused on getting through something.", evidence: "Basic physiological regulation — well supported generally, not autism-specific.", caution: "None beyond ordinary dietary considerations." },
-  { id: "hoodie", name: "Comfort clothing", what: "A hoodie, soft layer, or familiar texture.", when: "Cold, overstimulating, or emotionally difficult moments.", why: "Deep pressure and familiar texture can be calming, and covering up can reduce a feeling of exposure.", evidence: "Related to broader evidence on deep-pressure and proprioceptive input; direct clothing studies are limited.", caution: "None significant — mainly a matter of setting appropriateness." },
+  { id: "sunglasses", name: "Sunglasses", what: "Tinted lenses that reduce visual brightness and glare.", when: "Bright, fluorescent-lit, or visually busy spaces.", why: "Cuts glare and visual intensity that can otherwise be tiring to filter.", evidence: "Well established for light sensitivity broadly; autism-specific research is smaller but consistent.", caution: "Can reduce visibility indoors or at night, situational, not constant, use for most people." },
+  { id: "stim", name: "A stim or fidget item", what: "Something small to hold, click, spin, or squeeze.", when: "Moments of stress, boredom, focus, or excess energy.", why: "Repetitive movement can help regulate attention and nervous-system state.", evidence: "Growing evidence that stimming serves a real regulatory function rather than being purely disruptive.", caution: "Some environments restrict visible stimming, a quieter option may help there, not because stimming is wrong." },
+  { id: "water", name: "Water or a snack", what: "Something to eat or drink that's easy to have on hand.", when: "Long stretches away from home, or after something demanding.", why: "Hunger and dehydration amplify overwhelm and are easy to miss when focused on getting through something.", evidence: "Basic physiological regulation, well supported generally, not autism-specific.", caution: "None beyond ordinary dietary considerations." },
+  { id: "hoodie", name: "Comfort clothing", what: "A hoodie, soft layer, or familiar texture.", when: "Cold, overstimulating, or emotionally difficult moments.", why: "Deep pressure and familiar texture can be calming, and covering up can reduce a feeling of exposure.", evidence: "Related to broader evidence on deep-pressure and proprioceptive input; direct clothing studies are limited.", caution: "None significant, mainly a matter of setting appropriateness." },
   { id: "weighted", name: "A weighted lap pad", what: "A small weighted item for your lap or shoulders.", when: "Anxious, restless, or hard-to-settle moments.", why: "Deep pressure input is calming for many people.", evidence: "Mixed but generally positive research on weighted items for anxiety and sleep; effect sizes are modest.", caution: "Not a substitute for addressing the source of distress when that's possible." },
   { id: "card", name: "A prepared communication card", what: "A card that states a need without requiring speech in the moment.", when: "When speaking becomes difficult under stress.", why: "Removes the added load of producing speech while still communicating something true.", evidence: "Widely used in AAC (augmentative and alternative communication) practice with strong practical support.", caution: "Works best when people around you already know it exists." },
-  { id: "breathing", name: "A breathing or grounding prompt", what: "A short written script for slowing down — count, name, breathe.", when: "Rising anxiety or a spiraling thought loop.", why: "Externalizing a simple structure can be easier to follow than trying to self-direct from inside overwhelm.", evidence: "Grounding techniques have reasonable general anxiety-reduction evidence; not autism-specific.", caution: "Not effective for shutdown or sensory overload — it targets anxious spiraling specifically." },
-  { id: "body-doubling", name: "Body doubling", what: "Working alongside someone else, in person or on a call, while you each do your own task.", when: "Starting something feels harder than actually doing it, once you're in it.", why: "Another person's presence can act as an external cue for starting, taking some of the load off self-generated motivation.", evidence: "A 2024 peer-reviewed study (ACM) found neurodivergent users overwhelmingly used it to initiate, stay motivated during, and complete tasks — an emerging but real evidence base.", caution: "Patches task initiation for a session; it isn't a substitute for addressing why starting is hard in the first place." },
-  { id: "task-chunking", name: "Breaking a task into visible steps", what: "Writing out a task as a list of small, concrete next actions instead of one big vague goal.", when: "A task feels too big or unclear to start.", why: "Naming the very next small step lowers the activation barrier — you're only committing to something small and achievable.", evidence: "A commonly cited executive-function strategy in both autism and ADHD literature for reducing task-initiation demands.", caution: "Breaking a task down takes some planning itself — sometimes worth doing with someone else, at least the first time." },
-  { id: "visual-timer", name: "A visual timer", what: "A timer that shows time passing as a shrinking shape or color, not just numbers.", when: "Transitions, or tasks with an unclear or hard-to-feel endpoint.", why: "It turns an abstract sense of time into something you can see, which several studies link to better on-task behavior and less transition resistance.", evidence: "Studied in both autism and ADHD contexts, including improved self-regulation in young children using visual timers.", caution: "Some people find a visible countdown adds pressure rather than easing it — worth trying before relying on it." },
-  { id: "if-then-plan", name: "An if-then plan", what: "Deciding in advance: 'If X happens, then I will do Y' — for a specific, likely moment.", when: "Before a transition or situation you know is usually hard to navigate in the moment.", why: "Pre-deciding removes the need to improvise a response while already under load.", evidence: "Gollwitzer and Gawrilow's research found if-then planning improved follow-through and response inhibition in children with ADHD; autism research separately shows planning itself is often the harder step.", caution: "Works best for one specific, anticipated moment — not as a general all-purpose rule." },
+  { id: "breathing", name: "A breathing or grounding prompt", what: "A short written script for slowing down, count, name, breathe.", when: "Rising anxiety or a spiraling thought loop.", why: "Externalizing a simple structure can be easier to follow than trying to self-direct from inside overwhelm.", evidence: "Grounding techniques have reasonable general anxiety-reduction evidence; not autism-specific.", caution: "Not effective for shutdown or sensory overload. It targets anxious spiraling specifically." },
+  { id: "body-doubling", name: "Body doubling", what: "Working alongside someone else, in person or on a call, while you each do your own task.", when: "Starting something feels harder than actually doing it, once you're in it.", why: "Another person's presence can act as an external cue for starting, taking some of the load off self-generated motivation.", evidence: "A 2024 peer-reviewed study (ACM) found neurodivergent users overwhelmingly used it to initiate, stay motivated during, and complete tasks, an emerging but real evidence base.", caution: "Patches task initiation for a session; it isn't a substitute for addressing why starting is hard in the first place." },
+  { id: "task-chunking", name: "Breaking a task into visible steps", what: "Writing out a task as a list of small, concrete next actions instead of one big vague goal.", when: "A task feels too big or unclear to start.", why: "Naming the very next small step lowers the activation barrier. You're only committing to something small and achievable.", evidence: "A commonly cited executive-function strategy in both autism and ADHD literature for reducing task-initiation demands.", caution: "Breaking a task down takes some planning itself, sometimes worth doing with someone else, at least the first time." },
+  { id: "visual-timer", name: "A visual timer", what: "A timer that shows time passing as a shrinking shape or color, not just numbers.", when: "Transitions, or tasks with an unclear or hard-to-feel endpoint.", why: "It turns an abstract sense of time into something you can see, which several studies link to better on-task behavior and less transition resistance.", evidence: "Studied in both autism and ADHD contexts, including improved self-regulation in young children using visual timers.", caution: "Some people find a visible countdown adds pressure rather than easing it, worth trying before relying on it." },
+  { id: "if-then-plan", name: "An if-then plan", what: "Deciding in advance: 'If X happens, then I will do Y', for a specific, likely moment.", when: "Before a transition or situation you know is usually hard to navigate in the moment.", why: "Pre-deciding removes the need to improvise a response while already under load.", evidence: "Gollwitzer and Gawrilow's research found if-then planning improved follow-through and response inhibition in children with ADHD; autism research separately shows planning itself is often the harder step.", caution: "Works best for one specific, anticipated moment, not as a general all-purpose rule." },
 ];
 
 function kitState() {
@@ -354,7 +354,7 @@ function kitScene() {
     <header class="exp-head">
       <p class="exp-kicker">The support kit</p>
       <h1 id="kit-h">Build the kit that works for you</h1>
-      <p class="exp-lede">Explore what each support actually does, then choose only what fits. Nothing here is automatically correct for everyone.</p>
+      <p class="exp-lede">Explore what each support actually does, then choose only what fits; nothing here is automatically right for everyone.</p>
     </header>
 
     <div class="kit-layout">
@@ -378,8 +378,8 @@ function kitScene() {
             <div><dt>When it may not help</dt><dd>${item.caution}</dd></div>
           </dl>
           <button class="primary-action" data-pack-item="${item.id}">${kit.includes(item.id) ? "Remove from my kit" : "Add to my kit"}</button>
-          ${kit.includes(item.id)?`<section class="kit-learning" aria-labelledby="kit-learning-h"><p class="exp-kicker">Personal field note</p><h3 id="kit-learning-h">Where might this help?</h3><div class="kit-contexts" role="group" aria-label="Contexts for ${item.name}">${KIT_CONTEXTS.map(context=>`<button data-kit-context="${context}" data-kit-id="${item.id}" aria-pressed="${record.contexts.includes(context)}">${context}</button>`).join("")}</div><h3>After trying it</h3><div class="kit-outcomes" role="group" aria-label="Did this support help?">${[["yes","Yes"],["little","A little"],["unsure","Not sure"],["no","No"]].map(([value,label])=>`<button data-kit-outcome="${value}" data-kit-id="${item.id}" aria-pressed="${record.outcome===value}">${label}</button>`).join("")}</div><label>Optional note<textarea data-kit-note="${item.id}" placeholder="Where did it help—or not help?">${record.note||""}</textarea></label><button class="primary-action" data-keep-kit-learning="${item.id}">${isKnowledgeKept("support",item.id)?"Update what I kept ✓":"Keep what I learned"}</button><p>This only enters My Luneura when you choose to keep it. No score, streak, or judgment.</p></section>`:""}
-        ` : `<p class="kit-detail-empty">Choose something on the shelf to learn what it is, when it might help, and what evidence actually says — before deciding whether it belongs in your kit.</p>`}
+          ${kit.includes(item.id)?`<section class="kit-learning" aria-labelledby="kit-learning-h"><p class="exp-kicker">Personal field note</p><h3 id="kit-learning-h">Where might this help?</h3><div class="kit-contexts" role="group" aria-label="Contexts for ${item.name}">${KIT_CONTEXTS.map(context=>`<button data-kit-context="${context}" data-kit-id="${item.id}" aria-pressed="${record.contexts.includes(context)}">${context}</button>`).join("")}</div><h3>After trying it</h3><div class="kit-outcomes" role="group" aria-label="Did this support help?">${[["yes","Yes"],["little","A little"],["unsure","Not sure"],["no","No"]].map(([value,label])=>`<button data-kit-outcome="${value}" data-kit-id="${item.id}" aria-pressed="${record.outcome===value}">${label}</button>`).join("")}</div><label>Optional note<textarea data-kit-note="${item.id}" placeholder="Where did it help, or not help?">${record.note||""}</textarea></label><button class="primary-action" data-keep-kit-learning="${item.id}">${isKnowledgeKept("support",item.id)?"Update what I kept ✓":"Keep what I learned"}</button><p>This only enters My Luneura when you choose to keep it. No score, streak, or judgment.</p></section>`:""}
+        ` : `<p class="kit-detail-empty">Choose something on the shelf to learn what it is, when it might help, and what evidence actually says, before deciding whether it belongs in your kit.</p>`}
       </div>
 
       <aside class="kit-case soft-kit ${kit.length ? "is-filled" : ""}" aria-label="Your personal support kit" data-kit-drop-zone>
@@ -407,12 +407,12 @@ function kitScene() {
 
 // ---- Research library --------------------------------------------------------
 const RESEARCH_LIBRARY = [
-  { id: "masking", title: "What we know about camouflaging and masking", topic: "Masking", evidence: "Mixed methods", depth: "8 min read", blurb: "Why many autistic people, especially women, learn to hide autistic traits — and what it costs.",
+  { id: "masking", title: "What we know about camouflaging and masking", topic: "Masking", evidence: "Mixed methods", depth: "8 min read", blurb: "Why many autistic people, especially women, learn to hide autistic traits, and what it costs.",
     studied: "Researchers interviewed and surveyed autistic adults about consciously or unconsciously adapting behavior to appear less autistic in social settings.",
     found: "Masking is common, often begins in childhood, and is more frequently reported by women and late-diagnosed adults. It correlates with exhaustion, anxiety, and delayed diagnosis.",
     limitations: "Most samples are self-selected and skew toward people already engaged with autism research or communities, so prevalence estimates may not generalize.",
     everyday: "If you find yourself rehearsing conversations or feeling drained after socializing that looked fine from outside, that's a documented and named experience, not a personal failing.",
-    citation: "Hull et al. (2017, 2021), 'Camouflaging in autism spectrum disorder' — synthesis of qualitative and survey studies.",
+    citation: "Hull et al. (2017, 2021), 'Camouflaging in autism spectrum disorder', synthesis of qualitative and survey studies.",
     who: "92 autistic adults took part in in-depth qualitative interviews about camouflaging strategies, motivations, and consequences.",
     fullCitation: "Hull, L., Petrides, K. V., Allison, C., Smith, P., Baron-Cohen, S., Lai, M. C., & Mandy, W. (2017). 'Putting on My Best Normal': Social Camouflaging in Adults with Autism Spectrum Conditions. Journal of Autism and Developmental Disorders, 47(8), 2519–2534.",
     link: "https://doi.org/10.1007/s10803-017-3166-5" },
@@ -420,17 +420,17 @@ const RESEARCH_LIBRARY = [
     studied: "Sensory sensitivity questionnaires and some neuroimaging comparing autistic and non-autistic responses to sound, light, texture, and touch.",
     found: "Autistic people report both hyper- and hypo-sensitivity, sometimes to the same input in different contexts. Sensory differences are now a formal diagnostic criterion.",
     limitations: "Self-report measures dominate; objective physiological correlates are less consistent across studies than the self-report pattern suggests.",
-    everyday: "Sensory overwhelm in a specific environment isn't 'overreacting' — it reflects a documented, measurable difference in how input is processed.",
-    citation: "Robertson & Baron-Cohen (2017), 'Sensory perception in autism' — review, Nature Reviews Neuroscience.",
+    everyday: "Sensory overwhelm in a specific environment isn't 'overreacting'. It reflects a documented, measurable difference in how input is processed.",
+    citation: "Robertson & Baron-Cohen (2017), 'Sensory perception in autism', review, Nature Reviews Neuroscience.",
     who: "A review synthesizing human and animal studies of sensory processing differences in autism, spanning behavioral, neuroimaging, and computational research.",
     fullCitation: "Robertson, C. E., & Baron-Cohen, S. (2017). Sensory perception in autism. Nature Reviews Neuroscience, 18, 671–684.",
     link: "https://doi.org/10.1038/nrn.2017.112" },
   { id: "burnout", title: "Autistic burnout as a distinct experience", topic: "Autistic burnout", evidence: "Qualitative", depth: "7 min read", blurb: "A state of exhaustion, skill loss, and reduced tolerance that researchers now treat as its own phenomenon.",
     studied: "In-depth interviews with autistic adults describing periods of severe, prolonged exhaustion.",
     found: "Burnout is described as distinct from clinical depression, often triggered by prolonged masking or unaccommodated demands, and can include temporary loss of previously reliable skills.",
-    limitations: "Still an emerging research area — no formal diagnostic criteria yet, and most evidence is qualitative rather than measured longitudinally.",
+    limitations: "Still an emerging research area. No formal diagnostic criteria yet, and most evidence is qualitative rather than measured longitudinally.",
     everyday: "If skills that used to feel automatic suddenly take real effort, that's a recognized pattern, worth reducing demands for rather than pushing through.",
-    citation: "Raymaker et al. (2020), 'Having All of Your Internal Resources Exhausted' — Autism in Adulthood.",
+    citation: "Raymaker et al. (2020), 'Having All of Your Internal Resources Exhausted', Autism in Adulthood.",
     who: "A community-based participatory study combining 19 interviews with autistic adults and 19 public internet sources describing burnout.",
     fullCitation: "Raymaker, D. M., Teo, A. R., Steckler, N. A., Lentz, B., Scharer, M., Delos Santos, A., Kapp, S. K., Hunter, M., Joyce, A., & Nicolaidis, C. (2020). 'Having All of Your Internal Resources Exhausted Beyond Measure and Being Left with No Clean-Up Crew': Defining Autistic Burnout. Autism in Adulthood, 2(2), 132–143.",
     link: "https://doi.org/10.1089/aut.2019.0079" },
@@ -438,7 +438,7 @@ const RESEARCH_LIBRARY = [
     studied: "Cognitive tasks measuring planning, working memory, and cognitive flexibility in autistic vs. non-autistic participants.",
     found: "Group-level differences appear in some but not all executive function domains; individual variation within autistic samples is large.",
     limitations: "Findings are inconsistent across studies, partly due to different tasks measuring 'executive function' in different ways.",
-    everyday: "Difficulty starting a task you're motivated to do isn't laziness — it can reflect a real difference in how initiation is wired, not how much you care.",
+    everyday: "Difficulty starting a task you're motivated to do isn't laziness. It can reflect a real difference in how initiation is wired, not how much you care.",
     citation: "Demetriou et al. (2018), meta-analysis, Molecular Psychiatry.",
     who: "A meta-analysis pooling 235 studies and 14,081 participants (6,816 autistic, 7,265 non-autistic) across executive function tasks.",
     fullCitation: "Demetriou, E. A., Lampit, A., Quintana, D. S., et al. (2018). Autism spectrum disorders: a meta-analysis of executive function. Molecular Psychiatry, 23, 1198–1204.",
@@ -447,17 +447,17 @@ const RESEARCH_LIBRARY = [
     studied: "Comparisons of how well autistic-to-autistic, non-autistic-to-non-autistic, and mixed pairs understand each other.",
     found: "Autistic people communicate effectively with other autistic people at rates comparable to non-autistic pairs; cross-neurotype misunderstanding runs both ways.",
     limitations: "Newer framework with a smaller evidence base than older deficit-focused models; more replication is ongoing.",
-    everyday: "Struggling to connect with a specific person doesn't mean you communicate poorly in general — mismatch can be mutual.",
+    everyday: "Struggling to connect with a specific person doesn't mean you communicate poorly in general, mismatch can be mutual.",
     citation: "Milton (2012), 'double empathy problem'; Crompton et al. (2020) empirical replication.",
     who: "Milton's 2012 paper is a theoretical framework, not a study; Crompton et al. (2020) tested it directly with 72 participants passed through 8-person 'diffusion chain' storytelling games, comparing autistic-only, non-autistic-only, and mixed chains.",
     fullCitation: "Milton, D. E. M. (2012). On the ontological status of autism: the 'double empathy problem'. Disability & Society, 27(6), 883–887. Crompton, C. J., Ropar, D., Evans-Williams, C. V. M., Flynn, E. G., & Fletcher-Watson, S. (2020). Autistic peer-to-peer information transfer is highly effective. Autism, 24(7), 1704–1712.",
     link: "https://doi.org/10.1177/1362361320919286" },
-  { id: "friendships", title: "Friendship and social connection", topic: "Friendships", evidence: "Qualitative, survey", depth: "5 min read", blurb: "What autistic adults say actually makes relationships work — and what commonly gets in the way.",
+  { id: "friendships", title: "Friendship and social connection", topic: "Friendships", evidence: "Qualitative, survey", depth: "5 min read", blurb: "What autistic adults say actually makes relationships work, and what commonly gets in the way.",
     studied: "Interviews and surveys asking autistic adults to describe successful and unsuccessful relationships.",
     found: "Shared interests, direct communication, and predictability are consistently described as supportive; ambiguity and unstated social rules are consistently described as draining.",
-    limitations: "Largely self-report from those willing to be interviewed — may underrepresent more isolated experiences.",
+    limitations: "Largely self-report from those willing to be interviewed, may underrepresent more isolated experiences.",
     everyday: "Preferring fewer, deeper, more direct friendships over broad social circles is a pattern, not a shortcoming.",
-    citation: "Sedgewick et al. (2019), 'Friends and Lovers' — Autism in Adulthood.",
+    citation: "Sedgewick et al. (2019), 'Friends and Lovers', Autism in Adulthood.",
     who: "A mixed-methods study comparing autistic and non-autistic women's own descriptions of friendships and romantic relationships.",
     fullCitation: "Sedgewick, F., Crane, L., Hill, V., & Pellicano, E. (2019). Friends and Lovers: The Relationships of Autistic and Neurotypical Women. Autism in Adulthood, 1(2), 112–123.",
     link: "https://doi.org/10.1089/aut.2018.0028" },
@@ -465,17 +465,17 @@ const RESEARCH_LIBRARY = [
     studied: "Surveys of educators and autistic students about recognition, accommodation, and outcomes in school settings.",
     found: "Autistic girls are diagnosed later on average and are more likely to be missed by teachers who expect more visibly 'typical' presentations of autism.",
     limitations: "Much of the data is from Western, English-speaking school systems and may not generalize globally.",
-    everyday: "Not being identified early isn't evidence you weren't really struggling — recognition gaps are a documented, systemic pattern.",
+    everyday: "Not being identified early isn't evidence you weren't really struggling. Recognition gaps are a documented, systemic pattern.",
     citation: "Hebron & Bond (2019); Tomlinson et al. (2022), school-based surveys.",
     who: "Tomlinson et al. surveyed and interviewed adolescent autistic girls about mainstream secondary school experiences; Hebron & Bond's edited volume gathers contributions from autistic women, girls, and education and medical professionals.",
-    fullCitation: "Tomlinson, C., Bond, C., & Hebron, J. (2022). The mainstream school experiences of adolescent autistic girls. European Journal of Special Needs Education, 37(2). Hebron, J., & Bond, C. (Eds.) (2019). Education and Girls on the Autism Spectrum: Developing an Integrated Approach. Jessica Kingsley Publishers (book, ISBN 978-1-78592-460-6 — no DOI).",
+    fullCitation: "Tomlinson, C., Bond, C., & Hebron, J. (2022). The mainstream school experiences of adolescent autistic girls. European Journal of Special Needs Education, 37(2). Hebron, J., & Bond, C. (Eds.) (2019). Education and Girls on the Autism Spectrum: Developing an Integrated Approach. Jessica Kingsley Publishers (book, ISBN 978-1-78592-460-6. No DOI).",
     link: "https://doi.org/10.1080/08856257.2021.1878657" },
   { id: "workplace", title: "Workplace disclosure and accommodation", topic: "Workplace", evidence: "Survey", depth: "5 min read", blurb: "What autistic adults report about disclosing at work, and what accommodations actually help.",
     studied: "Employment surveys asking about disclosure decisions, workplace accommodations requested, and outcomes.",
     found: "Disclosure outcomes are highly context-dependent; flexible communication norms and predictable structure are the most consistently requested and helpful accommodations.",
     limitations: "Employment research skews toward people already employed, likely underrepresenting those excluded from the workforce entirely.",
-    everyday: "There's no single 'right' disclosure choice — the evidence supports deciding based on your specific workplace, not a general rule.",
-    citation: "Romualdez et al. (2021), 'People Might Understand Me Better' — Autism in Adulthood.",
+    everyday: "There's no single 'right' disclosure choice. The evidence supports deciding based on your specific workplace, not a general rule.",
+    citation: "Romualdez et al. (2021), 'People Might Understand Me Better', Autism in Adulthood.",
     who: "An interview-based study of autistic adults' decisions and experiences around disclosing an autism diagnosis at work.",
     fullCitation: "Romualdez, A. M., Heasman, B., Walker, Z., Davies, J., & Remington, A. (2021). 'People Might Understand Me Better': Diagnostic Disclosure Experiences of Autistic Individuals in the Workplace. Autism in Adulthood, 3(2), 157–167.",
     link: "https://doi.org/10.1089/aut.2020.0063" },
@@ -483,7 +483,7 @@ const RESEARCH_LIBRARY = [
     studied: "Interviews with adults diagnosed after age 18, often after decades of unexplained difficulty.",
     found: "Common reactions include relief, grief for time lost to misunderstanding, and a shift in self-narrative from 'broken' to 'different.' Reactions vary widely and both relief and grief often coexist.",
     limitations: "Retrospective interviews are subject to memory and narrative reconstruction over time.",
-    everyday: "A complicated emotional reaction to diagnosis — relief and grief together — is a documented, common pattern, not a sign you're diagnosing yourself wrong.",
+    everyday: "A complicated emotional reaction to diagnosis, relief and grief together, is a documented, common pattern, not a sign you're diagnosing yourself wrong.",
     citation: "Lewis (2016); Stagg & Belcher (2019), qualitative interview studies.",
     who: "Lewis surveyed 77 adults via open-ended questions about realizing an autism diagnosis; Stagg & Belcher interviewed 9 adults aged 52–54 diagnosed later in life.",
     fullCitation: "Lewis, L. F. (2016). Realizing a diagnosis of autism spectrum disorder as an adult. International Journal of Mental Health Nursing, 25(4), 346–354. Stagg, S. D., & Belcher, H. (2019). Living with autism without knowing: Receiving a diagnosis in later life. Health Psychology and Behavioral Medicine, 7(1), 348–361.",
@@ -504,7 +504,7 @@ const RESEARCH_LIBRARY = [
   { id: "menstrual", title: "Menstruation, hormones, and sensory change", topic: "Hormones & periods", evidence: "Survey, qualitative", depth: "7 min read", blurb: "What autistic people report about periods, sensory changes, mood, and support needs.",
     studied: "Surveys and interviews about menstrual experiences, emotion regulation, daily living, and sensory changes.", found: "Some autistic people report stronger sensory distress, difficulty identifying cycle-related changes, and increased support needs around menstruation.", limitations: "The evidence base is small and mostly self-report; individual experiences vary substantially.", everyday: "Tracking energy and sensory needs across a cycle may reveal useful patterns without assuming every change is hormonal.", citation: "Steward et al. (2018), 'Life is Much More Difficult to Manage During Periods'.", who: "An online survey of 123 autistic and 114 non-autistic respondents about menstruation experiences.", fullCitation: "Steward, R., Crane, L., Roy, E. M., Remington, A., & Pellicano, E. (2018). 'Life is Much More Difficult to Manage During Periods': Autistic Experiences of Menstruation. Journal of Autism and Developmental Disorders, 48(12), 4287–4292.", link: "https://doi.org/10.1007/s10803-018-3664-0" },
   { id: "eating", title: "Food, eating, and sensory preferences", topic: "Food & eating", evidence: "Review", depth: "6 min read", blurb: "How texture, predictability, body signals, and anxiety can shape eating.", studied: "Reviews of food selectivity, sensory profiles, mealtime experiences, and eating-disorder overlap in autistic people.", found: "Sensory properties and a need for predictability frequently shape food choices; restrictive eating can have several different causes and needs individualized support.", limitations: "Research often groups ordinary preferences, nutrition concerns, and clinical eating disorders together even though they need different responses.", everyday: "A reliable safe food can be a support, not a failure; changes work best when sensory needs and nutrition are considered together.", citation: "Leader et al. (2020), study of feeding problems and autism.", who: "136 autistic children and adolescents were assessed for feeding problems alongside GI symptoms, challenging behavior, and sensory issues.", fullCitation: "Leader, G., Tuohy, E., Chen, J. L., Mannion, A., & Gilroy, S. P. (2020). Feeding Problems, Gastrointestinal Symptoms, Challenging Behavior and Sensory Issues in Children and Adolescents with Autism Spectrum Disorder. Journal of Autism and Developmental Disorders, 50(4), 1401–1410.", link: "https://doi.org/10.1007/s10803-019-04357-7" },
-  { id: "anxiety", title: "Anxiety and intolerance of uncertainty", topic: "Anxiety", evidence: "Meta-analysis, review", depth: "7 min read", blurb: "Why uncertainty and unpredictable demands can carry an extra cognitive and emotional load.", studied: "Studies comparing anxiety, intolerance of uncertainty, sensory sensitivity, and repetitive thinking in autistic and non-autistic groups.", found: "Anxiety is common in autistic people, and difficulty tolerating uncertainty appears to explain part—but not all—of that increased risk.", limitations: "Common anxiety measures may not fully capture autistic experiences, and correlation does not establish a single cause.", everyday: "Previewing what will happen, naming unknowns, and making backup plans can reduce load without pretending uncertainty can disappear.", citation: "Jenkinson et al. (2020), meta-analysis of intolerance of uncertainty and anxiety in autism.", who: "A systematic review and meta-analysis of 12 studies (10 pooled quantitatively) on intolerance of uncertainty and anxiety in autistic people.", fullCitation: "Jenkinson, R., Milne, E., & Thompson, A. (2020). The relationship between intolerance of uncertainty and anxiety in autism: A systematic literature review and meta-analysis. Autism, 24(8), 1933–1944.", link: "https://doi.org/10.1177/1362361320932437" },
+  { id: "anxiety", title: "Anxiety and intolerance of uncertainty", topic: "Anxiety", evidence: "Meta-analysis, review", depth: "7 min read", blurb: "Why uncertainty and unpredictable demands can carry an extra cognitive and emotional load.", studied: "Studies comparing anxiety, intolerance of uncertainty, sensory sensitivity, and repetitive thinking in autistic and non-autistic groups.", found: "Anxiety is common in autistic people, and difficulty tolerating uncertainty appears to explain part, but not all, of that increased risk.", limitations: "Common anxiety measures may not fully capture autistic experiences, and correlation does not establish a single cause.", everyday: "Previewing what will happen, naming unknowns, and making backup plans can reduce load without pretending uncertainty can disappear.", citation: "Jenkinson et al. (2020), meta-analysis of intolerance of uncertainty and anxiety in autism.", who: "A systematic review and meta-analysis of 12 studies (10 pooled quantitatively) on intolerance of uncertainty and anxiety in autistic people.", fullCitation: "Jenkinson, R., Milne, E., & Thompson, A. (2020). The relationship between intolerance of uncertainty and anxiety in autism: A systematic literature review and meta-analysis. Autism, 24(8), 1933–1944.", link: "https://doi.org/10.1177/1362361320932437" },
   { id: "strengths", title: "Autistic strengths without romanticizing struggle", topic: "Strengths", evidence: "Qualitative, survey", depth: "5 min read", blurb: "Research on focused interests, honesty, pattern recognition, and other self-identified strengths.", studied: "Autistic adults were asked to identify strengths they associate with being autistic and the contexts that help those strengths show up.", found: "Commonly named strengths include deep focus, memory, attention to detail, creativity, integrity, and distinctive problem-solving.", limitations: "No strength is universal, and strengths-based language should not be used to dismiss disability or support needs.", everyday: "The same trait can be a strength in one environment and exhausting in another; fit and support matter.", citation: "Russell et al. (2019), 'Mapping the Autistic Advantage'.", who: "28 semi-structured interviews with autistic adults about self-identified strengths and the contexts that support them.", fullCitation: "Russell, G., Kapp, S. K., Elliott, D., Elphick, C., Gwernan-Jones, R., & Owens, C. (2019). Mapping the Autistic Advantage from the Accounts of Adults Diagnosed with Autism: A Qualitative Study. Autism in Adulthood, 1(2), 124–133.", link: "https://doi.org/10.1089/aut.2018.0035" },
 ];
 let researchQuery = "";
@@ -527,7 +527,7 @@ function evidenceLabel(raw=""){
 }
 function researchCompleteness(detail){
   const sourceChecked = Boolean(detail.fullCitation && detail.link);
-  return {who:detail.who||"Participant details are not yet included in this seed summary.",notProve:detail.notProve||"This does not prove that every autistic person has this experience, that autism is its only possible explanation, or that one strategy will help everyone.",publication:detail.publication||detail.citation,fullCitation:detail.fullCitation||"Complete author, journal, volume, pages, and identifier still need editorial verification.",link:detail.link||null,sourceChecked,sourceStatus:sourceChecked?"Citation checked — author, journal, year, and link confirmed against the published source.":"Citation not yet checked — treat bibliographic details as unverified.",summaryReview:detail.summaryReview||"Independent review pending. This summary has not been checked by a clinician, academic, or autistic advisory reviewer.",lastContentUpdate:detail.lastContentUpdate||"August 2026"};
+  return {who:detail.who||"Participant details are not yet included in this seed summary.",notProve:detail.notProve||"This does not prove that every autistic person has this experience, that autism is its only possible explanation, or that one strategy will help everyone.",publication:detail.publication||detail.citation,fullCitation:detail.fullCitation||"Complete author, journal, volume, pages, and identifier still need editorial verification.",link:detail.link||null,sourceChecked,sourceStatus:sourceChecked?"Citation checked, author, journal, year, and link confirmed against the published source.":"Citation not yet checked. Treat bibliographic details as unverified.",summaryReview:detail.summaryReview||"Independent review pending. This summary has not been checked by a clinician, academic, or autistic advisory reviewer.",lastContentUpdate:detail.lastContentUpdate||"August 2026"};
 }
 
 function researchScene() {
@@ -545,7 +545,7 @@ function researchScene() {
     <header class="exp-head">
       <p class="exp-kicker">The research library</p>
       <h1 id="research-h">Search what's actually known</h1>
-      <p class="exp-lede">Dense studies, turned into plain language — including what's uncertain, not just what's reassuring.</p>
+      <p class="exp-lede">Dense studies, turned into plain language, including what's uncertain, not just what's reassuring.</p>
     </header>
 
     <div class="research-stage">
@@ -577,7 +577,7 @@ function researchScene() {
             <div><dt>Evidence type</dt><dd>${evidenceLabel(detail.evidence)} <small>(${detail.evidence})</small></dd></div>
             <div><dt>Publication information</dt><dd>${researchCompleteness(detail).publication}</dd></div>
             <div><dt>Full citation</dt><dd class="research-citation ${detail.fullCitation?"":"research-incomplete"}">${researchCompleteness(detail).fullCitation}</dd></div>
-            <div><dt>Link or DOI</dt><dd class="${researchCompleteness(detail).link?"":"research-incomplete"}">${researchCompleteness(detail).link?`<a href="${researchCompleteness(detail).link}" target="_blank" rel="noopener noreferrer">Open publication ↗</a>`:"Not yet added—editorial verification required."}</dd></div>
+            <div><dt>Link or DOI</dt><dd class="${researchCompleteness(detail).link?"":"research-incomplete"}">${researchCompleteness(detail).link?`<a href="${researchCompleteness(detail).link}" target="_blank" rel="noopener noreferrer">Open publication ↗</a>`:"Not yet added, editorial verification required."}</dd></div>
             <div><dt>Source details</dt><dd class="${researchCompleteness(detail).sourceChecked?"research-source-checked":"research-incomplete"}">${researchCompleteness(detail).sourceStatus}</dd></div>
             <div><dt>Summary review</dt><dd class="research-review-pending">${researchCompleteness(detail).summaryReview}</dd></div>
             <div><dt>Last content update</dt><dd>${researchCompleteness(detail).lastContentUpdate}</dd></div>
@@ -673,7 +673,7 @@ function checkinPatterns() {
   const trend = checkinTrend(history);
   return `<div class="checkin-patterns">
     <h2>Your recent check-ins</h2>
-    <p class="checkin-patterns-note">Based on your last ${history.length} check-ins on this device — a plain reflection of what you've picked, not a diagnosis or a score.</p>
+    <p class="checkin-patterns-note">Based on your last ${history.length} check-ins on this device, a plain reflection of what you've picked, not a diagnosis or a score.</p>
     <div class="checkin-freq" role="list">${checkinFrequency(history).map(e => `<div class="checkin-freq-chip" role="listitem" style="--tone-color:${e.tile}"><span>${e.label}</span><b>${e.count}</b></div>`).join("")}</div>
     ${trend ? `<p class="checkin-trend">${TREND_COPY[trend]}</p>` : ""}
   </div>`;
@@ -685,7 +685,7 @@ function checkin() {
     <h1 id="checkin-title">How are you showing up right now?</h1>
     <p class="checkin-sub">You do not have to find the perfect word. Pick what feels closest.</p>
     <div class="mood-grid" role="radiogroup" aria-labelledby="checkin-title">
-      ${EMOTIONS.map(e => `<button type="button" class="mood-tile ${selectedEmotion === e.id ? "selected" : ""} ${selectedEmotion && selectedEmotion !== e.id ? "dimmed" : ""}" role="radio" aria-checked="${selectedEmotion === e.id}" data-emotion="${e.id}" aria-label="${e.label} — ${e.description}">
+      ${EMOTIONS.map(e => `<button type="button" class="mood-tile ${selectedEmotion === e.id ? "selected" : ""} ${selectedEmotion && selectedEmotion !== e.id ? "dimmed" : ""}" role="radio" aria-checked="${selectedEmotion === e.id}" data-emotion="${e.id}" aria-label="${e.label}, ${e.description}">
         ${moodTileSvg(e)}
         <span class="mood-tile-label">${e.label}</span>
       </button>`).join("")}
@@ -714,7 +714,7 @@ function reset() {
     <header class="exp-head">
       <p class="exp-kicker">Calm reset</p>
       <h1 id="reset-h">Make things easier right now</h1>
-      <p class="exp-lede">Reduce input, find a safer-feeling place, choose whether you need words, or simply recover. You can stop at any point.</p>
+      <p class="exp-lede">Reduce input, find a safer-feeling place, decide if you need words, or just recover; stop at any point.</p>
     </header>
     <div class="reset-card">
       <div class="reset-stepper">${resetSteps.map((_, i) => `<span data-step-dot="${i}" class="${i === 0 ? "done" : ""}"></span>`).join("")}</div>
@@ -731,7 +731,7 @@ function reset() {
             <button class="primary-action" data-action="breathing-start">Start</button>
             <button class="primary-action quiet-button" data-action="breathing-stop" hidden>Stop</button>
           </div>
-          <p class="reset-tool-note">In, hold, out, hold — about 4 seconds each. Stop anytime; nothing is timed against you.</p>
+          <p class="reset-tool-note">In, hold, out, hold, about 4 seconds each. Stop anytime; nothing is timed against you.</p>
         </div>
       </details>
       <details class="reset-tool">
@@ -801,7 +801,7 @@ function communicate() {
   const savedDraft = localStorage.getItem("luneura-v4-communicate-draft") || "";
   const ownKnowledge=personalKnowledge().filter(x=>x.type==="noticed"||x.type==="support").slice(0,4);
   const cards=communicationCards(); if(selectedCommCard>=cards.length) selectedCommCard=0; const card=cards[selectedCommCard]; const cardName=card.title, cardText=card.text;
-  return experienceShell("communicate", "communicate-h", "The communication space", "Prepare what you want to say", "Choose a context and a starting sentence, edit it until it's right, then copy it when you're ready. Nothing sends automatically.", `
+  return experienceShell("communicate", "communicate-h", "The communication space", "Prepare what you want to say", "Choose a context and a starting sentence, edit it until it's right, then copy it when ready; nothing sends automatically.", `
     <div class="context-row" role="group" aria-label="Choose a context">
       ${COMMUNICATE_CONTEXTS.map((c, i) => `<button class="chip" data-context="${i}" aria-pressed="false">${c}</button>`).join("")}
     </div>
@@ -861,10 +861,10 @@ function plan() {
     <header class="exp-head quiet-head">
       <p class="exp-kicker">Planning</p>
       <h1 id="plan-h">One manageable next step</h1>
-      <p class="exp-lede">Not a productivity system. Sort what's in your head, then do the one thing in NOW.</p>
+      <p class="exp-lede">Not a productivity system, just sort what's in your head, then do the one thing in NOW.</p>
     </header>
     ${remembered?`<aside class="planner-memory"><span>Something you chose to keep</span><p>${escapeHTML(remembered.text)}</p><button data-use-memory-in-plan="${remembered.id}">Make room for this</button><button data-dismiss-memory>Not today</button></aside>`:""}
-    <div class="scrap-calendar planner-${plannerView} theme-${settings.theme}"><div class="calendar-tape" aria-hidden="true"></div><header><div><span>${plannerCursor.toLocaleDateString(undefined,{month:"long"})}</span><strong>${plannerCursor.getFullYear()}</strong></div><div class="planner-view-switch" role="group" aria-label="Planner view">${["month","week","day"].map(view=>`<button data-planner-view="${view}" aria-pressed="${plannerView===view}">${view}</button>`).join("")}</div></header><div class="planner-customize"><span>Planner cover</span>${[["sage","Sage"],["peach","Peach"],["sky","Sky"]].map(([v,l])=>`<button data-planner-theme="${v}" aria-pressed="${settings.theme===v}"><i class="swatch swatch-${v}"></i>${l}</button>`).join("")}<button class="planner-reset" data-planner-reset-month>Reset ${plannerCursor.toLocaleDateString(undefined,{month:"long"})}</button></div><div class="planner-nav"><button data-planner-move="prev" aria-label="Previous">←</button><button data-planner-today>Today</button><p>${plannerView==="month"?"See the whole month":plannerView==="week"?"A gentle week—not a streak.":plannerCursor.toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"})}</p><button data-planner-move="next" aria-label="Next">→</button></div>${plannerGrid(notes)}<p class="calendar-hint">Choose a date, then pin as many sticky notes as you need. Reset only clears the month you are viewing.</p></div>
+    <div class="scrap-calendar planner-${plannerView} theme-${settings.theme}"><div class="calendar-tape" aria-hidden="true"></div><header><div><span>${plannerCursor.toLocaleDateString(undefined,{month:"long"})}</span><strong>${plannerCursor.getFullYear()}</strong></div><div class="planner-view-switch" role="group" aria-label="Planner view">${["month","week","day"].map(view=>`<button data-planner-view="${view}" aria-pressed="${plannerView===view}">${view}</button>`).join("")}</div></header><div class="planner-customize"><span>Planner cover</span>${[["sage","Sage"],["peach","Peach"],["sky","Sky"]].map(([v,l])=>`<button data-planner-theme="${v}" aria-pressed="${settings.theme===v}"><i class="swatch swatch-${v}"></i>${l}</button>`).join("")}<button class="planner-reset" data-planner-reset-month>Reset ${plannerCursor.toLocaleDateString(undefined,{month:"long"})}</button></div><div class="planner-nav"><button data-planner-move="prev" aria-label="Previous">←</button><button data-planner-today>Today</button><p>${plannerView==="month"?"See the whole month":plannerView==="week"?"A gentle week, not a streak.":plannerCursor.toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"})}</p><button data-planner-move="next" aria-label="Next">→</button></div>${plannerGrid(notes)}<p class="calendar-hint">Choose a date, then pin as many sticky notes as you need; reset only clears the month you're viewing.</p></div>
     <form class="plan-add" data-action="add-plan"><input id="plan-new-task" maxlength="80" placeholder="${selectedPlanDay?"Add a small note to the selected day…":"Add what is on your mind…"}" aria-label="New task">${selectedPlanDay?`<div class="sticky-picker" role="group" aria-label="Sticky note color">${[["sunshine","Yellow"],["mint","Mint"],["blush","Pink"],["sky","Blue"]].map(([v,l])=>`<button type="button" data-sticky-color="${v}" aria-pressed="${settings.sticky===v}" title="${l}"><i class="sticky-dot sticky-${v}"></i><span>${l}</span></button>`).join("")}</div>`:""}<button class="primary-action">${selectedPlanDay?"Pin to day":"Add to Later"}</button></form>
     <div class="plan-triage">
       <div class="plan-zone plan-zone-now">
@@ -886,12 +886,12 @@ function plan() {
 
 // ---- Understand ------------------------------------------------------------------
 const UNDERSTAND_TOPICS = [
-  { name: "Masking", note: "Some autistic people adapt their behavior to expectations — it can be skilled, tiring, protective, or all three.", x: 20, y: 16 },
+  { name: "Masking", note: "Some autistic people adapt their behavior to expectations. It can be skilled, tiring, protective, or all three.", x: 20, y: 16 },
   { name: "Sensory patterns", note: "Sensory needs can shift with context, fatigue, health, and stress.", x: 70, y: 12 },
-  { name: "Burnout", note: "A state of exhaustion, skill loss, and reduced tolerance — distinct from ordinary tiredness.", x: 45, y: 42 },
+  { name: "Burnout", note: "A state of exhaustion, skill loss, and reduced tolerance, distinct from ordinary tiredness.", x: 45, y: 42 },
   { name: "Executive function", note: "Planning, starting, and switching between tasks can work differently, independent of intelligence or motivation.", x: 16, y: 62 },
   { name: "Communication", note: "Misunderstanding often runs in both directions, not just from the autistic person.", x: 78, y: 50 },
-  { name: "Identity", note: "Late recognition is common — many women reach adulthood before their experiences are understood as autistic.", x: 46, y: 80 },
+  { name: "Identity", note: "Late recognition is common; many women reach adulthood before their experiences are understood as autistic.", x: 46, y: 80 },
   { name: "Friendships", note: "Shared interests, direct communication, and predictability are consistently described as what makes connection work.", x: 82, y: 80 },
 ];
 const UNDERSTAND_LINKS = [[0, 2], [1, 2], [2, 3], [2, 5], [4, 6], [5, 4]];
@@ -905,7 +905,7 @@ function understand() {
       <nav class="explore-tabs" aria-label="Explore a topic">${UNDERSTAND_TOPICS.map((topic,i)=>`<button class="explore-tab ${understandOpen===i?"is-open":""}" data-understand="${i}" style="--tab:${i}"><span>${String(i+1).padStart(2,"0")}</span><strong>${topic.name}</strong><small>${["social energy","body + environment","capacity","getting started","shared meaning","self-understanding","connection"][i]}</small></button>`).join("")}</nav>
       <article class="explore-note ${t?"is-open":""}" id="understand-result" aria-live="polite">
         <div class="explore-tape" aria-hidden="true"></div>
-        ${t?`<span class="explore-note-number">FIELD NOTE ${String(understandOpen+1).padStart(2,"0")}</span><h2>${t.name}</h2><div class="understand-layers"><section><h3>What it can feel like</h3><p>${t.note}</p></section><section><h3>Why it might happen</h3><p>Context, sensory load, uncertainty, health, stress, and available energy can all matter. One explanation will not fit everyone.</p></section><section><h3>How it can vary</h3><p>It may be obvious, quiet, delayed, occasional, or different across home, school, work, and relationships.</p></section><section><h3>Something to notice</h3><p>What happens before, during, and after—and what changes when demands or sensory input are reduced?</p></section><section><h3>Words you could use</h3><p>“This can take more energy than it looks like. What helps me is…”</p></section></div><div class="explore-prompts"><span>What might help next?</span><button data-route="research" data-seed-research="${t.name}">See what research says</button>${understandOpen===1?`<button data-route="coping">Explore sensory supports</button>`:""}${understandOpen===2?`<button data-route="plan">Reduce today’s plan</button>`:""}<button data-route="journal">Reflect privately</button><button data-route="communicate" data-seed-message="I want to explain what ${t.name.toLowerCase()} can be like for me: ">Prepare words</button></div>`:`<span class="explore-note-number">START ANYWHERE</span><h2>No label required.</h2><p>Choose one of the tabs. Each is a lens—not a checklist or verdict.</p><div class="explore-doodle" aria-hidden="true">✦</div>`}
+        ${t?`<span class="explore-note-number">FIELD NOTE ${String(understandOpen+1).padStart(2,"0")}</span><h2>${t.name}</h2><div class="understand-layers"><section><h3>What it can feel like</h3><p>${t.note}</p></section><section><h3>Why it might happen</h3><p>Context, sensory load, uncertainty, health, stress, and available energy can all matter. One explanation will not fit everyone.</p></section><section><h3>How it can vary</h3><p>It may be obvious, quiet, delayed, occasional, or different across home, school, work, and relationships.</p></section><section><h3>Something to notice</h3><p>What happens before, during, and after, and what changes when demands or sensory input are reduced?</p></section><section><h3>Words you could use</h3><p>“This can take more energy than it looks like. What helps me is…”</p></section></div><div class="explore-prompts"><span>What might help next?</span><button data-route="research" data-seed-research="${t.name}">See what research says</button>${understandOpen===1?`<button data-route="coping">Explore sensory supports</button>`:""}${understandOpen===2?`<button data-route="plan">Reduce today’s plan</button>`:""}<button data-route="journal">Reflect privately</button><button data-route="communicate" data-seed-message="I want to explain what ${t.name.toLowerCase()} can be like for me: ">Prepare words</button></div>`:`<span class="explore-note-number">START ANYWHERE</span><h2>No label required.</h2><p>Choose one of the tabs. Each is a lens, not a checklist or verdict.</p><div class="explore-doodle" aria-hidden="true">✦</div>`}
       </article>
     </div>
     <button class="return-home" data-route="home">Return home</button>
@@ -916,16 +916,16 @@ function understand() {
 const STORIES = [
   { roman: "I", title: "I stopped rehearsing every expression", by: "Mara, 31 · 4 min read", accent: "#af4f2c", tag: "being seen", stamp: "UNMASKING",
     quote: "I used to plan my face for a whole conversation before I walked into the room.",
-    body: "I rehearsed reactions the way some people rehearse speeches — which eyebrow, how long to hold a smile, when to laugh half a second after everyone else. It worked, mostly. Nobody noticed. I noticed. By the time I got home most days I had nothing left for anyone who actually mattered. Learning the word for what I was doing didn't make it stop overnight, but it gave me permission to occasionally just not. To let my face be whatever it already was." },
+    body: "I rehearsed reactions the way some people rehearse speeches, which eyebrow, how long to hold a smile, when to laugh half a second after everyone else. It worked, mostly. Nobody noticed. I noticed. By the time I got home most days I had nothing left for anyone who actually mattered. Learning the word for what I was doing didn't make it stop overnight, but it gave me permission to occasionally just not. To let my face be whatever it already was." },
   { roman: "II", title: "The diagnosis did not change me", by: "Nadia, 46 · 6 min read", accent: "#33564f", tag: "permission", stamp: "LATE DISCOVERY",
     quote: "I was forty-four. Nothing about me was different the next morning.",
-    body: "People expect a diagnosis to be a before-and-after photo. Mine wasn't. I was exactly the same person I'd been the day before — same sensitivities, same way of loving people too specifically, same exhaustion after gatherings I'd smiled through for decades. What changed was the sentence I told myself afterward. Not what is wrong with me but oh, that's just how I'm built. The relief wasn't in becoming someone new. It was in finally being allowed to be who I already was." },
+    body: "People expect a diagnosis to be a before-and-after photo. Mine wasn't. I was exactly the same person I'd been the day before, same sensitivities, same way of loving people too specifically, same exhaustion after gatherings I'd smiled through for decades. What changed was the sentence I told myself afterward. Not what is wrong with me but oh, that's just how I'm built. The relief wasn't in becoming someone new. It was in finally being allowed to be who I already was." },
   { roman: "III", title: "Friendship became clearer when I asked directly", by: "Leah, 19 · 3 min read", accent: "#8c6a24", tag: "connection", stamp: "FRIENDSHIP",
     quote: "I used to guess what people meant. Now I just ask, and it turns out most people don't mind.",
-    body: "In school I spent so much energy decoding what a look meant, or whether a joke was about me, that there was nothing left to actually be a friend with. At nineteen I started just asking. Are you upset with me? Did you mean that as a joke? It felt rude the first dozen times. Nobody has ever actually been offended. If anything, people relaxed — they didn't have to manage my guessing anymore either." },
+    body: "In school I spent so much energy decoding what a look meant, or whether a joke was about me, that there was nothing left to actually be a friend with. At nineteen I started just asking. Are you upset with me? Did you mean that as a joke? It felt rude the first dozen times. Nobody has ever actually been offended. If anything, people relaxed. They didn't have to manage my guessing anymore either." },
   { roman: "IV", title: "Burnout looked like laziness from the outside", by: "Priya, 27 · 5 min read", accent: "#6a3a52", tag: "being seen", stamp: "BURNOUT",
     quote: "I stopped being able to do things I'd done easily for years, and everyone thought I'd just stopped trying.",
-    body: "The hardest year of my life looked, from the outside, like I'd gotten lazy. I couldn't answer emails I used to answer without thinking. Showers took planning. I hadn't stopped caring — I'd run out of the thing underneath caring that lets you act on it. Nobody had a name for that except burnout, and even that undersold it. What helped wasn't pushing through. It was people believing me before I could prove it." },
+    body: "The hardest year of my life looked, from the outside, like I'd gotten lazy. I couldn't answer emails I used to answer without thinking. Showers took planning. I hadn't stopped caring. I'd run out of the thing underneath caring that lets you act on it. Nobody had a name for that except burnout, and even that undersold it. What helped wasn't pushing through. It was people believing me before I could prove it." },
 ];
 let storyOpen = null;
 let storyFilter = "all";
@@ -975,7 +975,7 @@ function stories() {
 function parents() {
   const topics = [
     ["Listen before fixing", "What support sounds like when a teen is already overwhelmed.", ["Ask: Do you want listening, ideas, or practical help?", "Lower demands before asking for an explanation.", "Believe distress even when it looks quiet."]],
-    ["Learn about masking", "Why appearing fine does not always mean feeling fine.", ["Check in after—not only during—social events.", "Treat recovery time as a need, not a reward.", "Avoid praising someone only for seeming less autistic."]],
+    ["Learn about masking", "Why appearing fine does not always mean feeling fine.", ["Check in after, not only during, social events.", "Treat recovery time as a need, not a reward.", "Avoid praising someone only for seeming less autistic."]],
     ["Plan together", "How to offer structure without removing autonomy.", ["Offer two workable choices.", "Write the sequence down.", "Agree which details stay private."]],
     ["When speech gets difficult", "Support communication without demanding spoken explanations.", ["Offer writing, pointing, or silence.", "Ask one question at a time.", "Return to the conversation later by agreement."]],
     ["After school exhaustion", "A capable-looking day can still use every available resource.", ["Reduce questions on arrival.", "Protect decompression time.", "Review demands only after recovery."]],
@@ -994,7 +994,7 @@ function parents() {
       <div class="clipboard-clip" aria-hidden="true"><span></span></div>
       <div class="clipboard-paper">
         <div class="clipboard-heading"><span>Shared support sheet</span><em>Use together · skip anything</em></div>
-        <div class="choice-list">${topics.map(([name, note, steps], i) => `<button class="choice" data-parent="${i}" data-parent-steps="${steps.join("|")}" aria-label="${name} — ${note}"><span class="clipboard-box" aria-hidden="true"></span><strong>${name}</strong><small>${note}</small></button>`).join("")}</div>
+        <div class="choice-list">${topics.map(([name, note, steps], i) => `<button class="choice" data-parent="${i}" data-parent-steps="${steps.join("|")}" aria-label="${name}, ${note}"><span class="clipboard-box" aria-hidden="true"></span><strong>${name}</strong><small>${note}</small></button>`).join("")}</div>
         <div class="result-card" id="parent-result"><strong>Choose a topic to work through together.</strong><p>Each sheet turns advice into a few specific, optional actions.</p></div>
         <label class="clipboard-notes">Notes we both agree can be kept<textarea id="parent-notes" placeholder="What helped? What should we try differently?">${localStorage.getItem("luneura-v4-parent-notes") || ""}</textarea></label>
       </div>
@@ -1002,10 +1002,10 @@ function parents() {
   `, "parents");
 }
 
-// ---- Notice Your Patterns ------------------------------------------------------
+// ---- What Feels Familiar ------------------------------------------------------
 // A light, age-aware check-in adapted from Luneura's original guided assessment
 // (see OG_ASSESSMENT_BANKS in assessment-bank.js). Each of five categories gets a
-// plain-language percentage and a non-clinical interpretation — never a severity
+// plain-language percentage and a non-clinical interpretation, never a severity
 // level, a label applied to the person, or a stand-in for professional evaluation.
 const ASSESSMENT_CATEGORIES = [
   {id:"sensory",label:"Sensory Experiences",shortLabel:"Sensory",scoringType:"challenge"},
@@ -1025,11 +1025,11 @@ const CHALLENGE_TIERS = [{max:33,label:"Few concerns reported"},{max:66,label:"S
 const STRENGTH_TIERS = [{max:33,label:"Emerging strength"},{max:66,label:"Reported strength"},{max:100,label:"Strongly reported strength"}];
 const OVERALL_PATTERN_THRESHOLD = 34;
 const OVERALL_PATTERN_TIERS = [
-  {maxMatched:1,label:"A focused pattern",description:"Support may help in one specific area — the categories below show which."},
+  {maxMatched:1,label:"A focused pattern",description:"Support may help in one specific area. The categories below show which."},
   {maxMatched:3,label:"A broader pattern",description:"Support may help across a few different areas. The categories below can help you decide where to start."},
-  {maxMatched:4,label:"A wide-ranging pattern",description:"Support may help across most areas measured here. That's useful information, not a cause for alarm — it simply points to where extra strategies could help most."},
+  {maxMatched:4,label:"A wide-ranging pattern",description:"Support may help across most areas measured here. That's useful information, not a cause for alarm. It simply points to where extra strategies could help most."},
 ];
-const ASSESSMENT_DISCLAIMER = "Luneura does not diagnose autism or any medical condition. This check-in offers a plain-language reflection based on the answers given, and should not replace evaluation or advice from a qualified professional.";
+const ASSESSMENT_DISCLAIMER = "Luneura does not diagnose autism or any medical condition. This is not a validated clinical screening tool, it is a plain-language reflection based on the answers given, and should not replace evaluation or advice from a qualified professional.";
 const CATEGORY_ROUTES = {
   sensory:["coping","understand"],
   socialCommunication:["communicate","guide"],
@@ -1037,7 +1037,13 @@ const CATEGORY_ROUTES = {
   emotionalRegulation:["reset","journal"],
   strengths:["understand","research"],
 };
-let patternState = {step:"intro",mode:"self",ageGroup:null,index:0,answers:{},consented:false};
+const ASSESSMENT_STORAGE_KEY = "luneura-v4-assessment-result";
+function saveAssessmentResult(){ writeJSON(ASSESSMENT_STORAGE_KEY, {mode:patternState.mode, ageGroup:patternState.ageGroup, answers:patternState.answers}); }
+function loadAssessmentResult(){ return readJSON(ASSESSMENT_STORAGE_KEY, null); }
+const savedAssessmentResult = loadAssessmentResult();
+let patternState = savedAssessmentResult
+  ? {step:"results", mode:savedAssessmentResult.mode, ageGroup:savedAssessmentResult.ageGroup, index:0, answers:savedAssessmentResult.answers, consented:true}
+  : {step:"intro",mode:"self",ageGroup:null,index:0,answers:{},consented:false};
 function currentAgeGroup(){return AGE_GROUPS[patternState.ageGroup];}
 function assessmentQuestions(ageGroupId){return (window.OG_ASSESSMENT_BANKS&&window.OG_ASSESSMENT_BANKS[ageGroupId])||[];}
 function interpretCategory(categoryId,percentage){const cat=ASSESSMENT_CATEGORIES.find(c=>c.id===categoryId);const table=cat&&cat.scoringType==="strength"?STRENGTH_TIERS:CHALLENGE_TIERS;return (table.find(t=>percentage<=t.max)||table[table.length-1]).label;}
@@ -1054,7 +1060,7 @@ function overallPattern(categories){
   return {...tier,matched,total:challenge.length};
 }
 function routesForCategory(categoryId){const base=CATEGORY_ROUTES[categoryId]||[];return patternState.mode==="together"?["parents",...base]:base;}
-function patternActionLabel(route){return ({understand:"Understand this",research:"See what research says",coping:"Explore supports",journal:"Write about it",communicate:"Prepare words",plan:"Make space in my plan",reset:"Open a calm reset",guide:"Talk it through",parents:"Open the supporter workspace"})[route]||"Explore";}
+function patternActionLabel(route){return ({understand:"Understand this",research:"See what research says",coping:"Explore supports",journal:"Write about it",communicate:"Prepare words",plan:"Make space in my plan",reset:"Open a calm reset",guide:"Talk it through",parents:"Open Parents & Supporters"})[route]||"Explore";}
 function assessmentRadarSVG(categories){
   const size=260,center=size/2,maxR=92,n=categories.length;
   const pt=(i,r)=>{const angle=(Math.PI*2*i)/n-Math.PI/2;return [center+r*Math.cos(angle),center+r*Math.sin(angle)];};
@@ -1066,8 +1072,8 @@ function assessmentRadarSVG(categories){
   return `<svg viewBox="${-vpad} 0 ${size+vpad*2} ${size+24}" role="img" aria-label="Category scores shown as a shape"><g transform="translate(0,12)">${rings}${spokes}<polygon points="${poly}" fill="rgba(122,166,158,.4)" stroke="#7aa69e" stroke-width="2" />${labels}</g></svg>`;
 }
 function assessment(){
-  if(patternState.step==="intro") return `<section class="scene assessment-experience pattern-experience" aria-labelledby="patterns-h"><div class="assessment-desk"><div class="assessment-folder pattern-folder"><p class="exp-kicker">Notice your patterns</p><h1 id="patterns-h">A short, gentle check-in</h1><p>This is a light, age-aware check-in about everyday experiences. It gives plain-language results, not a diagnosis, a label, or a comparison to anyone else.</p><p class="pattern-welcome">You are welcome if you are diagnosed, self-identify, are questioning, or are simply curious about your experiences. Stress, anxiety, ADHD, trauma, sensory differences, personality, and life circumstances can overlap with many of these experiences.</p><div class="pattern-paths"><button data-pattern-mode="self"><strong>Check in for myself</strong><span>For teens and adults, about your own experiences</span></button><button data-pattern-mode="together"><strong>Check in together</strong><span>For a parent or supporter, about a younger child</span></button></div><p class="assessment-privacy">Plain-language results · skip anything · never a diagnosis</p></div></div><button class="return-home" data-route="home">Return home</button></section>`;
-  if(patternState.step==="together") return `<section class="scene assessment-experience pattern-experience"><header class="exp-head"><p class="exp-kicker">Notice together</p><h1>Be curious before making a conclusion</h1><p class="exp-lede">A supporter can notice what happens outside. Only she can tell you what it feels like inside—and sometimes she may not have words yet.</p></header><div class="notice-together-board">${[["What have you noticed?","Describe the situation without assigning a motive."],["What has she told you?","Use her words when possible. Do not replace them with your interpretation."],["What could you ask?","Try: ‘What part was hardest?’ or ‘Would you like ideas or just company?’"],["What could you try together?","Choose one small, optional change. Make sure no is allowed."],["Did it actually help?","Ask later. Keep, change, or stop the idea based on her experience."]].map(([h,p],i)=>`<article><span>0${i+1}</span><h2>${h}</h2><p>${p}</p></article>`).join("")}</div><div class="pattern-footer-actions"><button class="primary-action" data-pattern-back="intro">Back</button><button class="text-action" data-route="parents">Open the supporter workspace →</button></div><button class="return-home" data-route="home">Return home</button></section>`;
+  if(patternState.step==="intro") return `<section class="scene assessment-experience pattern-experience" aria-labelledby="patterns-h"><div class="assessment-desk"><div class="assessment-folder pattern-folder"><p class="exp-kicker">What feels familiar</p><h1 id="patterns-h">A short, gentle check-in</h1><p>This is a light, age-aware check-in about everyday experiences. It gives plain-language results, not a diagnosis, a label, or a comparison to anyone else.</p><p class="pattern-welcome">You are welcome if you are diagnosed, self-identify, are questioning, or are simply curious about your experiences. Stress, anxiety, ADHD, trauma, sensory differences, personality, and life circumstances can overlap with many of these experiences.</p><div class="pattern-paths"><button data-pattern-mode="self"><strong>Check in for myself</strong><span>For teens and adults, about your own experiences</span></button><button data-pattern-mode="together"><strong>Check in together</strong><span>For a parent or supporter, about a younger child</span></button></div><p class="assessment-privacy">Plain-language results · skip anything · never a diagnosis</p></div></div><button class="return-home" data-route="home">Return home</button></section>`;
+  if(patternState.step==="together") return `<section class="scene assessment-experience pattern-experience"><header class="exp-head"><p class="exp-kicker">Notice together</p><h1>Be curious before making a conclusion</h1><p class="exp-lede">A supporter can notice what happens outside. Only she can tell you what it feels like inside, and sometimes she may not have words yet.</p></header><div class="notice-together-board">${[["What have you noticed?","Describe the situation without assigning a motive."],["What has she told you?","Use her words when possible. Do not replace them with your interpretation."],["What could you ask?","Try: ‘What part was hardest?’ or ‘Would you like ideas or just company?’"],["What could you try together?","Choose one small, optional change. Make sure no is allowed."],["Did it actually help?","Ask later. Keep, change, or stop the idea based on her experience."]].map(([h,p],i)=>`<article><span>0${i+1}</span><h2>${h}</h2><p>${p}</p></article>`).join("")}</div><div class="pattern-footer-actions"><button class="primary-action" data-pattern-back="intro">Back</button><button class="text-action" data-route="parents">Open Parents & Supporters →</button></div><button class="return-home" data-route="home">Return home</button></section>`;
   if(patternState.step==="ageSelect"){
     const groups=Object.values(AGE_GROUPS).filter(g=>g.mode===patternState.mode);
     return `<section class="scene assessment-experience pattern-experience"><div class="assessment-desk"><div class="assessment-folder"><p class="exp-kicker">${patternState.mode==="together"?"Check in together":"Check in for myself"}</p><h1>Choose an age group</h1><p>Questions are written for this age group specifically, not a generic list with the names swapped.</p><h2>Age</h2><div class="assessment-ages">${groups.map(g=>`<button data-pattern-age="${g.id}"><strong>${g.title}</strong><span>${g.who}</span></button>`).join("")}</div>${patternState.mode==="together"?`<p style="margin-top:22px"><button class="text-action" data-pattern-back="together">Prefer an open conversation instead? →</button></p>`:""}</div></div><button class="text-action pattern-start-over" data-pattern-back="intro">← Back</button><button class="return-home" data-route="home">Return home</button></section>`;
@@ -1081,10 +1087,14 @@ function assessment(){
     return `<section class="scene assessment-experience pattern-experience"><div class="assessment-question-wrap"><div class="assessment-progress"><span style="width:${percent}%"></span></div><p class="assessment-count">Question ${patternState.index+1} of ${list.length} · ${category.label}</p><div class="assessment-card"><h1>${q.text}</h1><div class="assessment-scale scale-5">${RESPONSE_SCALE.map(([label,value])=>`<button data-pattern-scale="${value}">${label}</button>`).join("")}</div><button class="text-action" data-pattern-q-skip>Skip this question</button></div><div class="pattern-footer-actions" style="padding-left:0">${patternState.index>0?`<button class="text-action" data-pattern-q-back>← Previous</button>`:`<button class="text-action" data-pattern-back="consent">← Back</button>`}</div></div><button class="return-home" data-route="home">Return home</button></section>`;
   }
   const categories=scoreAssessment(patternState.ageGroup,patternState.answers),overall=overallPattern(categories),group=currentAgeGroup();
-  const notable=categories.filter(c=>c.percentage>=OVERALL_PATTERN_THRESHOLD);
-  const highlighted=(notable.length?notable:categories.filter(c=>c.scoringType==="strength"));
   const overallSourceId=`overall-${patternState.ageGroup}`,keptOverall=isKnowledgeKept("noticed",overallSourceId);
-  return `<section class="scene assessment-experience pattern-experience"><header class="exp-head"><p class="exp-kicker">${group.title} results</p><h1>${overall.label}</h1><p class="exp-lede">${overall.description}</p></header><div class="assessment-results"><figure class="assessment-radar">${assessmentRadarSVG(categories)}<figcaption>Scores mean different things by category: for the four support categories, a higher score means support may be more useful; for Strengths, a higher score means that strength was reported more often.</figcaption></figure>${categories.map(c=>`<div><b>${c.shortLabel}</b><i style="--level:${c.percentage}%"></i><b>${c.interpretation}</b></div>`).join("")}<div class="result-card"><p><strong>Not a diagnosis:</strong> ${ASSESSMENT_DISCLAIMER}</p></div><article>${highlighted.flatMap(c=>routesForCategory(c.id)).filter((route,i,arr)=>arr.indexOf(route)===i).map(route=>`<button data-route="${route}">${patternActionLabel(route)} <span>→</span></button>`).join("")}</article><div class="pattern-footer-actions" style="padding-left:0"><button class="text-action" data-keep-overall="${overallSourceId}">${keptOverall?"Kept in My Luneura ✓":"Keep this summary in My Luneura"}</button><button class="primary-action" data-pattern-retake>Retake</button><button class="text-action" data-pattern-back="ageSelect">Change age group</button></div></div><button class="return-home" data-route="home">Return home</button></section>`;
+  const isRowNotable=c=>c.scoringType==="strength"?c.percentage>=50:c.percentage>=OVERALL_PATTERN_THRESHOLD;
+  return `<section class="scene assessment-experience pattern-experience"><header class="exp-head"><p class="exp-kicker">${group.title} results</p><h1>${overall.label}</h1><p class="exp-lede">${overall.description}</p></header><div class="assessment-results">
+    <figure class="assessment-radar">${assessmentRadarSVG(categories)}<figcaption>A higher score means support may help more for the four categories above; for Strengths, it means that strength was reported more often.</figcaption></figure>
+    <div class="assessment-result-list">${categories.map(c=>{const notable=isRowNotable(c),route=notable?routesForCategory(c.id)[0]:null;return `<div class="assessment-result-row"><div class="arr-label"><b>${c.shortLabel}</b><small>${c.interpretation}</small></div><i style="--level:${c.percentage}%"></i>${route?`<button class="arr-action" data-route="${route}">${patternActionLabel(route)} →</button>`:""}</div>`;}).join("")}</div>
+    <div class="result-card"><p><strong>Not a diagnosis:</strong> ${ASSESSMENT_DISCLAIMER}</p></div>
+    <div class="pattern-footer-actions" style="padding-left:0"><button class="text-action" data-keep-overall="${overallSourceId}">${keptOverall?"Kept in My Luneura ✓":"Keep this summary in My Luneura"}</button><button class="primary-action" data-pattern-retake>Retake</button><button class="text-action" data-pattern-back="ageSelect">Change age group</button></div>
+  </div><button class="return-home" data-route="home">Return home</button></section>`;
 }
 
 // ---- Resources --------------------------------------------------------------------
@@ -1112,7 +1122,7 @@ function resources() {
     <header class="exp-head">
       <p class="exp-kicker">Resource finder</p>
       <h1 id="resources-h">Where would you like to go next?</h1>
-      <p class="exp-lede">A small, curated set of external autism and women-focused organizations. Luneura does not rank or endorse every service they may offer—check fit, location, cost, and privacy for yourself.</p>
+      <p class="exp-lede">A small, hand-picked set of external autism and women-focused organizations, not ranked or endorsed. Check fit, location, cost, and privacy for yourself.</p>
     </header>
     <button class="resource-feature-guide" data-route="books">
       <span>Reading guide</span>
@@ -1146,7 +1156,7 @@ function resources() {
 }
 
 // ---- Luneura Guide: a small, rule-based helper -----------------------------------
-// Deterministic keyword matching only. No AI model, no API calls, no external service —
+// Deterministic keyword matching only. No AI model, no API calls, no external service ,
 // matches Luna's approach in the original Luneura: on-device, no key required, nothing sent out.
 const GUIDE_COPY={
   eyebrow:"Luneura Guide",title:"Talk it through.",
@@ -1168,14 +1178,14 @@ const GUIDE_RULES=[
   {keywords:["mask","masking","hide","pretend","pass as"],text:"Masking is a well-documented autistic experience. Understand has a plain-language page on it, and Evidence has the actual research behind it.",routes:[["understand","Understand"],["research","Evidence"]]},
   {keywords:["burnout","burned out","burnt out","burning out","exhausted","no energy","tired all the time"],text:"Autistic burnout is real and distinct from ordinary tiredness. Evidence has the research, and Support Kit has things people use to recover.",routes:[["research","Evidence"],["coping","Support Kit"]]},
   {keywords:["sensory","loud","bright","texture","too noisy"],text:"Support Kit has sensory tools people actually keep and use, and Understand explains why sensory input can feel more intense.",routes:[["coping","Support Kit"],["understand","Understand"]]},
-  {keywords:["am i autistic","do i have autism","diagnos","is this autism","could i be autistic"],text:"I can't tell you that, and I wouldn't want to guess. Notice Your Patterns is a short, plain-language check-in, not a diagnosis, that some people find useful before or alongside talking to a professional.",routes:[["assessment","Notice Your Patterns"],["trust","How Luneura works"]]},
-  {keywords:["pattern","notice something","reflect on myself"],text:"Notice Your Patterns walks through a short, age-aware check-in with plain-language results. It's never a diagnosis or a label.",routes:[["assessment","Notice Your Patterns"]]},
+  {keywords:["am i autistic","do i have autism","diagnos","is this autism","could i be autistic"],text:"I can't tell you that, and I wouldn't want to guess. What Feels Familiar is a short, plain-language check-in, not a diagnosis, that some people find useful before or alongside talking to a professional.",routes:[["assessment","What Feels Familiar"],["trust","How Luneura works"]]},
+  {keywords:["pattern","notice something","reflect on myself"],text:"What Feels Familiar walks through a short, age-aware check-in with plain-language results. It's never a diagnosis or a label.",routes:[["assessment","What Feels Familiar"]]},
   {keywords:["lonely","alone","no one understands","isolated"],text:"Stories has first-person perspectives from other autistic people. It's not a substitute for connection, but sometimes it helps to read something that resonates.",routes:[["stories","Stories"]]},
-  {keywords:["therapist","support group","find help","organization","resource"],text:"Resources has a curated list of outside organizations and support, including where to go if you need help urgently.",routes:[["resources","Resources"]]},
+  {keywords:["therapist","support group","find help","organization","resource"],text:"Resources has a hand-picked list of outside organizations and support, including where to go if you need help urgently.",routes:[["resources","Resources"]]},
   {keywords:["parent","my mom","my dad","my mother","my father","teacher","supporter"],text:"Parents & Supporters has guidance for the people around you, without assuming what you're thinking or feeling.",routes:[["parents","Parents & Supporters"]]},
   {keywords:["private","is this safe","my data","delete my","who sees this"],text:"Everything on Luneura stays in your own browser unless you explicitly choose to export or share it. Trust has the full explanation.",routes:[["trust","Trust"]]},
   {keywords:["kit","fidget","headphones","tool i can use"],text:"Support Kit is a place to try different supports and keep track of what actually helped.",routes:[["coping","Support Kit"]]},
-  {keywords:["not sure what i need","don't know what i need","dont know what i need"],text:"That's a completely fine place to start. A few doors in: Calm Reset if things feel like a lot, Journal if you want to write, or Notice Your Patterns if you want to reflect.",routes:[["reset","Calm Reset"],["journal","Journal"],["assessment","Notice Your Patterns"]]},
+  {keywords:["not sure what i need","don't know what i need","dont know what i need"],text:"That's a completely fine place to start. A few doors in: Calm Reset if things feel like a lot, Journal if you want to write, or What Feels Familiar if you want to reflect.",routes:[["reset","Calm Reset"],["journal","Journal"],["assessment","What Feels Familiar"]]},
 ];
 const GUIDE_FALLBACK={text:"I don't have a specific answer for that; I only match a small set of topics. Here are a few places that might help, or try describing it a different way.",routes:[["understand","Understand"],["resources","Resources"],["journal","Journal"]]};
 function matchGuideReply(input){
@@ -1209,7 +1219,7 @@ function guide(){
         ${guideThread.length?guideThread.map(m=>m.role==="user"
           ?`<div class="guide-bubble guide-bubble-user"><p>${escapeHTML(m.text)}</p></div>`
           :`<div class="guide-bubble guide-bubble-guide"><span class="guide-avatar" aria-hidden="true">◐</span><div><p>${escapeHTML(m.text)}</p>${m.routes?`<div class="guide-bubble-routes">${m.routes.map(([route,label])=>`<button data-route="${route}">${label} →</button>`).join("")}</div>`:""}</div></div>`
-        ).join(""):`<div class="guide-chat-empty"><span class="guide-avatar" aria-hidden="true">◐</span><p>Hi — I'm the Luneura Guide. Ask me something, or try one of these:</p><div class="guide-chat-starters">${GUIDE_STARTERS.map(item=>`<button data-guide-starter="${escapeHTML(item.prompt)}">${item.label}</button>`).join("")}</div></div>`}
+        ).join(""):`<div class="guide-chat-empty"><span class="guide-avatar" aria-hidden="true">◐</span><p>Hi. I'm the Luneura Guide. Ask me something, or try one of these:</p><div class="guide-chat-starters">${GUIDE_STARTERS.map(item=>`<button data-guide-starter="${escapeHTML(item.prompt)}">${item.label}</button>`).join("")}</div></div>`}
       </div>
       <form class="guide-chat-composer" aria-label="Message the Guide" data-guide-form>
         <textarea id="guide-message" rows="1" placeholder="Type a message…" aria-label="Type a message">${escapeHTML(guideDraft)}</textarea>
@@ -1223,19 +1233,19 @@ function guide(){
 // ---- Trust, privacy & how Luneura works ---------------------------------------
 function trust(){
   return `<section class="scene trust-experience" aria-labelledby="trust-h">
-    <header class="exp-head"><p class="exp-kicker">Trust, privacy & how Luneura works</p><h1 id="trust-h">Clear boundaries, in plain language</h1><p class="exp-lede">Luneura should earn trust through transparency—not by implying credentials or certainty it does not have.</p></header>
+    <header class="exp-head"><p class="exp-kicker">Trust, privacy & how Luneura works</p><h1 id="trust-h">Clear boundaries, in plain language</h1><p class="exp-lede">Luneura should earn trust through transparency, not by implying credentials or certainty it does not have.</p></header>
     <div class="trust-ledger">
-      <article><span>01</span><h2>What Luneura is</h2><p>A private, interactive self-understanding and preparation space. You can journal, prepare words, plan, explore supports, read plain-language research, and keep what is useful.</p></article>
-      <article><span>02</span><h2>What it is not</h2><p>It is not diagnosis, a screener, therapy, medical treatment, crisis care, a clinical record, or a replacement for individual professional support.</p></article>
-      <article><span>03</span><h2>Who can use it</h2><p>Diagnosed, self-identifying, questioning, and curious users are welcome. Recognizing an experience here does not mean someone is autistic; many experiences have several possible explanations.</p></article>
-      <article><span>04</span><h2>How content is created right now</h2><p>This preview combines plain-language product writing, cited research seed material, practical tools, and illustrative lived-experience stories. It has <strong>not yet undergone independent clinical, academic, accessibility, or autistic-advisory review</strong>. No partnership or validation is implied.</p></article>
-      <article><span>05</span><h2>How research summaries work</h2><p>Summaries separate what was studied, what was found, what was not proved, and important limitations. A single study never applies to everyone. Some seed references are incomplete and are labeled as such rather than filled with invented details.</p><button class="text-action" data-route="research">Open the research library →</button></article>
-      <article><span>06</span><h2>How saving works</h2><p>Luneura currently uses this browser’s local storage. Information is not automatically sent to a Luneura account or server. Someone using the same browser profile may be able to open it. Browser clearing can erase it, and another browser or device will not automatically have it.</p><button class="text-action" data-route="profile">Manage local data →</button></article>
-      <article><span>07</span><h2>Shared or managed devices</h2><p>A family, school, work, library, or shared browser may not be a private place to write. Journal offers a session-only choice before the first sensitive save. Session-only writing disappears when this tab is closed or refreshed.</p></article>
-      <article><span>08</span><h2>Urgent or clinical help</h2><p>Luneura cannot monitor safety or respond in an emergency. If someone may be in immediate danger, contact local emergency or crisis support. Questions about diagnosis, medication, or medical symptoms belong with an appropriately qualified professional.</p></article>
-      <article><span>09</span><h2>Review and corrections</h2><p>This implementation records its limitations honestly, but a formal editorial owner, review schedule, correction channel, independent professional review, and compensated autistic advisory process still need to be established before broader recommendation claims are appropriate.</p><p class="trust-reviewed">Product information reviewed in this preview: August 2026</p></article>
-      <article><span>10</span><h2>Luneura Guide is a future feature</h2><p>The conversational Guide is in development. There is no AI provider, working chat service, translation service, or persistent Guide memory connected in this version. The current page demonstrates the intended interaction and boundaries only.</p><button class="text-action" data-route="guide">Open the Guide shell →</button></article>
-      <article><span>11</span><h2>Future Guide data handling is not decided</h2><p>Most current Luneura data stays in this browser profile. A future conversational service may need to send message text to a server or model provider. Provider, retention, training, deletion, security, and international data-handling details must be selected, reviewed, and documented before launch. The local-first statement above must not be assumed to cover future Guide conversations.</p></article>
+      <article><span>01</span><h2>What Luneura is</h2><p>A private, interactive space for self-understanding and preparation: journal, prepare words, plan, explore supports, read plain-language research, and keep what's useful.</p></article>
+      <article><span>02</span><h2>What it is not</h2><p>Not a diagnosis, screener, therapy, medical treatment, crisis care, clinical record, or a replacement for professional support.</p></article>
+      <article><span>03</span><h2>Who can use it</h2><p>Diagnosed, self-identifying, questioning, or just curious, everyone's welcome. Recognizing an experience here doesn't mean autism; most experiences have more than one possible explanation.</p></article>
+      <article><span>04</span><h2>How content is created right now</h2><p>This preview combines plain-language writing, cited research, practical tools, and illustrative stories. It <strong>hasn't yet had independent clinical, academic, accessibility, or autistic-advisory review</strong>, and no partnership or endorsement is implied.</p></article>
+      <article><span>05</span><h2>How research summaries work</h2><p>Summaries separate what was studied, what was found, and what wasn't proved. No single study applies to everyone, and incomplete references are labeled as such rather than filled in.</p><button class="text-action" data-route="research">Open the research library →</button></article>
+      <article><span>06</span><h2>How saving works</h2><p>Luneura saves to this browser's local storage only; nothing is sent to a server automatically. Anyone sharing this browser profile could open it, clearing your browser erases it, and it won't follow you to another device.</p><button class="text-action" data-route="profile">Manage local data →</button></article>
+      <article><span>07</span><h2>Shared or managed devices</h2><p>A shared family, school, work, or library computer may not be private. Journal offers a session-only option before your first save, writing that disappears when the tab closes.</p></article>
+      <article><span>08</span><h2>Urgent or clinical help</h2><p>Luneura can't monitor safety or respond in an emergency; contact local emergency or crisis support if someone may be in danger. Diagnosis, medication, and medical symptoms are questions for a qualified professional.</p></article>
+      <article><span>09</span><h2>Review and corrections</h2><p>This version is honest about its limits, but a formal editorial owner, review schedule, correction process, and compensated autistic advisory review still need to be set up before it can be broadly recommended.</p><p class="trust-reviewed">Product information reviewed in this preview: August 2026</p></article>
+      <article><span>10</span><h2>Luneura Guide is a future feature</h2><p>The conversational Guide is still in development; no AI provider, chat service, translation, or memory is connected yet. This page only demonstrates the intended interaction and boundaries.</p><button class="text-action" data-route="guide">Open the Guide shell →</button></article>
+      <article><span>11</span><h2>Future Guide data handling is not decided</h2><p>Most Luneura data stays in this browser, but a future Guide may need to send messages to a server. Provider, retention, deletion, and security details are still undecided; don't assume the local-first promise above covers future Guide conversations.</p></article>
     </div>
     <button class="return-home" data-route="home">Return home</button>
   </section>`;
@@ -1258,7 +1268,7 @@ function buildLuneuraSummaryText() {
   const kept = personalKnowledge();
   if (kept.length) {
     lines.push("THINGS I INTENTIONALLY KEPT");
-    kept.forEach(item => lines.push(`- ${item.title}: ${item.text}${item.note ? ` — ${item.note}` : ""}`));
+    kept.forEach(item => lines.push(`- ${item.title}: ${item.text}${item.note ? `, ${item.note}` : ""}`));
     lines.push("");
   }
 
@@ -1312,7 +1322,7 @@ function legacyProfile() {
     <header class="exp-head">
       <p class="exp-kicker">My Luneura</p>
       <h1 id="profile-h">Your scrapbook, all together</h1>
-      <p class="exp-lede">A personal collection of what you have written, planned, packed, and saved. Most saved items live in this browser profile${journalPrivacyMode()==="session"?"; this journal session is temporary":""}.</p>
+      <p class="exp-lede">A personal collection of what you've written, planned, packed, and saved, mostly living in this browser profile${journalPrivacyMode()==="session"?"; this journal session is temporary":""}.</p>
     </header>
     <aside class="book-customizer" aria-label="Customize scrapbook"><div><strong>Make the book yours</strong><small>Changes apply to the whole scrapbook and PDF.</small></div><fieldset><legend>Cover</legend>${["honey","peach","sage","sky"].map(value=>`<button data-scrapbook-set="cover" data-value="${value}" class="swatch-${value}" aria-label="${value} cover" aria-pressed="${scrapbook.cover===value}"></button>`).join("")}</fieldset><fieldset><legend>Rings</legend>${["lilac","coral","teal","gold"].map(value=>`<button data-scrapbook-set="rings" data-value="${value}" class="ring-${value}" aria-label="${value} rings" aria-pressed="${scrapbook.rings===value}"></button>`).join("")}</fieldset><fieldset class="book-option-set"><legend>Paper</legend>${[["cream","Warm"],["white","White"],["linen","Linen"]].map(([value,label])=>`<button data-scrapbook-set="paper" data-value="${value}" aria-pressed="${scrapbook.paper===value}">${label}</button>`).join("")}</fieldset><fieldset class="book-option-set"><legend>Decorations</legend>${[["botanical","Leaves"],["stars","Stars"],["hearts","Hearts"],["minimal","None"]].map(([value,label])=>`<button data-scrapbook-set="decor" data-value="${value}" aria-pressed="${scrapbook.decor===value}">${label}</button>`).join("")}</fieldset></aside>
     <div class="my-flipbook cover-${scrapbook.cover} rings-${scrapbook.rings} paper-${scrapbook.paper} decor-${scrapbook.decor}" aria-label="My Luneura scrapbook">
@@ -1335,8 +1345,8 @@ function legacyProfile() {
     <details class="local-data-manager"><summary>Manage everything saved on this device</summary><div class="local-data-body">${customCards.map(c=>`<div><span>Flashcard · ${c.title}</span><button data-local-delete="flashcard" data-id="${c.id}">Delete</button></div>`).join("")}${resourcesSaved.map(id=>`<div><span>Resource · ${RESOURCE_CATEGORIES.find(c=>c.id===id)?.name||id}</span><button data-local-delete="resource" data-id="${id}">Delete</button></div>`).join("")}${savedStories.map(id=>`<div><span>Story · ${STORIES[id]?.title||id}</span><button data-local-delete="story" data-id="${id}">Delete</button></div>`).join("")}${Object.keys(kitRecordsSaved).map(id=>`<div><span>Support note · ${KIT_ITEMS.find(item=>item.id===id)?.name||id}</span><button data-local-delete="kit-record" data-id="${id}">Delete</button></div>`).join("")}${Object.entries(planDays).map(([id,notes])=>`<div><span>Calendar · ${id}: ${notes.map(noteText).join(", ")}</span><button data-local-delete="plan-day" data-id="${id}">Delete</button></div>`).join("")||`<p>Nothing extra saved yet.</p>`}</div></details>
     <div class="profile-danger">
       <h2>Local data</h2>
-      <p>Saved Luneura items use this browser's local storage — nothing is automatically uploaded to a Luneura account or server. Other people using this browser profile may be able to open them. Browsers can erase them when site data is cleared.${journalPrivacyMode()==="session"?" Your current journal session is held only in this open page and disappears on refresh or close.":""}</p>
-      <p>A readable summary is also available if you want something to bring to a therapist, doctor, or school — it's a plain reformatting of what you've already saved, never sent anywhere automatically.</p>
+      <p>Saved Luneura items use this browser's local storage. Nothing is automatically uploaded to a Luneura account or server. Other people using this browser profile may be able to open them. Browsers can erase them when site data is cleared.${journalPrivacyMode()==="session"?" Your current journal session is held only in this open page and disappears on refresh or close.":""}</p>
+      <p>A readable summary is also available if you want something to bring to a therapist, doctor, or school. It's a plain reformatting of what you've already saved, never sent anywhere automatically.</p>
       <div class="profile-danger-actions">
         <button class="text-action" data-action="export-summary">Download a readable summary</button>
         <button class="text-action" data-action="export-data">Download my data</button>
@@ -1368,7 +1378,7 @@ function fieldProfileV1(){
     `<section class="field-section"><header><span>02</span><div><p>WHAT HELPS</p><h2>Support that has earned a place</h2></div></header><div class="field-pieces">${helps.length?helps.map(fieldPiece).join(""):fieldEmpty("coping","Try a support","Keep what you learn after trying something.")}</div></section>`,
     `<section class="field-section"><header><span>03</span><div><p>WORDS I SAVED</p><h2>Language I can reach for</h2></div></header><div class="field-pieces">${words.length?words.map(fieldPiece).join(""):fieldEmpty("communicate","Make a flashcard","Save language for asking, explaining, pausing, or setting a boundary.")}</div></section>`,
     `<section class="field-section"><header><span>04</span><div><p>THINGS I LEARNED</p><h2>Research, resources & perspectives</h2></div></header><div class="field-pieces">${learned.length?learned.map(fieldPiece).join(""):fieldEmpty("research","Keep something useful","Saved evidence, outside resources, and editorial stories gather here.")}</div></section>`,
-    `<section class="field-section"><header><span>05</span><div><p>WHAT I’M TRYING</p><h2>One next step, with room to change</h2></div></header>${nextStep?`<article class="next-step-slip"><span>MY CURRENT FOCUS</span><p>${escapeHTML(nextStep)}</p><button data-route="plan">Open planner →</button></article>`:fieldEmpty("plan","Choose one gentle next step","A plan can be changed, moved, or removed.")}<div class="journal-keeps"><h3>Journal keepsakes</h3><p>These are separate notes you explicitly chose to keep—not your Journal entries.</p><div class="field-pieces">${journalKeeps.length?journalKeeps.map(fieldPiece).join(""):fieldEmpty("journal","Write a separate keepsake","Your full private Journal is never added automatically.")}</div></div></section>`
+    `<section class="field-section"><header><span>05</span><div><p>WHAT I’M TRYING</p><h2>One next step, with room to change</h2></div></header>${nextStep?`<article class="next-step-slip"><span>MY CURRENT FOCUS</span><p>${escapeHTML(nextStep)}</p><button data-route="plan">Open planner →</button></article>`:fieldEmpty("plan","Choose one gentle next step","A plan can be changed, moved, or removed.")}<div class="journal-keeps"><h3>Journal keepsakes</h3><p>These are separate notes you explicitly chose to keep, not your Journal entries.</p><div class="field-pieces">${journalKeeps.length?journalKeeps.map(fieldPiece).join(""):fieldEmpty("journal","Write a separate keepsake","Your full private Journal is never added automatically.")}</div></div></section>`
   ];
   profileBookPage=Math.max(0,Math.min(profileBookPage,pages.length-1));
   const selected=shareSelection(), selectedItems=all.filter(x=>selected.includes(x.id));
@@ -1400,8 +1410,8 @@ function profile(){
     `<section class="sb-page sb-support-page"><header><span>MY SUPPORTS</span><h2>Things I keep nearby</h2><button data-route="coping">Open Support Kit →</button></header><div class="sb-support-layout"><div class="sb-kit-pocket"><span>IN MY KIT</span>${kit.length?kit.map(id=>{const item=KIT_ITEMS.find(x=>x.id===id);return `<article>${itemIcon(id)}<b>${escapeHTML(item?.name||id)}</b></article>`;}).join(""):`<button data-route="coping">Things you decide are worth keeping can live here.</button>`}</div><div class="sb-support-notes"><h3>What I’ve learned</h3>${helps.length?helps.slice(0,12).map((x,i)=>fieldPiece(x,i)).join(""):`<p class="sb-empty-copy">Try a support, record what happened, and explicitly keep what you learned.</p>`}${Object.entries(records).filter(([,r])=>r.outcome||r.note).slice(0,6).map(([id,r])=>{const item=KIT_ITEMS.find(x=>x.id===id);return `<article class="sb-trial-slip"><b>${escapeHTML(item?.name||id)}</b><span>${escapeHTML(r.contexts?.join(" · ")||"Context not noted")}</span><p>${escapeHTML(r.note||"Trial recorded in Support Kit")}</p></article>`;}).join("")}</div></div></section>`,
     `<section class="sb-page sb-flashcards-page"><header><span>FLASHCARDS</span><h2>Words I can reach for</h2><button data-route="communicate">Open Communication →</button></header><form class="sb-card-maker" data-sb-card-create><input id="sb-card-title" maxlength="48" placeholder="Card title" aria-label="Flashcard title"><textarea id="sb-card-text" maxlength="280" placeholder="Words I want nearby…" aria-label="Flashcard text"></textarea><button>Create card</button></form><div class="sb-card-deck">${deck.length?(profileFlashcardShowAll?deck:deck.slice(0,20)).map((c,i)=>`<article class="sb-phrase-card ${profileFlashcardOpen===c.id?"is-open":""}" style="--card-r:${i%2?1:-1}deg"><button class="sb-card-face" data-sb-card-flip="${c.id}"><span>${c.custom===false?"USED CARD":"MY CARD"}</span><strong>${escapeHTML(c.title)}</strong><p>${profileFlashcardOpen===c.id?escapeHTML(c.text):"Turn over to read →"}</p></button><div><button data-copy-card="${c.id}">Copy</button><button data-duplicate-flashcard="${c.id}">Duplicate</button>${c.custom===false?"":`<button data-sb-card-move="up" data-id="${c.id}" aria-label="Move card earlier">↑</button><button data-sb-card-move="down" data-id="${c.id}" aria-label="Move card later">↓</button><button data-delete-flashcard="${c.id}">Remove</button>`}</div></article>`).join(""):`<button class="sb-empty-card" data-route="communicate"><b>Keep words you want nearby.</b><span>Create a communication card →</span></button>`}</div>${deck.length>20?`<button class="text-action sb-show-all" data-toggle-flashcard-show-all>${profileFlashcardShowAll?"Show fewer cards":`Show all ${deck.length} cards`}</button>`:""}</section>`,
     `<section class="sb-page sb-saved-page"><header><span>CLIPPINGS</span><h2>Things I saved to return to</h2></header><div class="sb-clipping-board">${saved.length?saved.slice(0,24).map((x,i)=>`<article class="sb-clipping clipping-${x.source.toLowerCase().replace(/\W/g,"-")}" style="--clip-r:${i%3-1}deg"><span>${escapeHTML(x.source)}</span><h3>${escapeHTML(x.title)}</h3><p>${escapeHTML(x.text)}</p><button data-scrap-remove="${x.id}">Remove</button></article>`).join(""):`<div class="sb-empty-clippings"><p>Research, outside resources, and editorial stories you save will be clipped here.</p><button data-route="research">Explore evidence</button><button data-route="resources">Find resources</button><button data-route="stories">Open stories</button></div>`}</div></section>`,
-    `<section class="sb-page sb-noticed-page"><header><span>THINGS I’VE NOTICED</span><h2>About me, in my own words</h2><button data-route="assessment">Notice another pattern →</button></header><p class="sb-page-intro">Only observations you explicitly keep appear here. They are not scores, diagnoses, or Luneura’s interpretation.</p><div class="field-pieces">${noticed.length?noticed.slice(0,20).map(fieldPiece).join(""):fieldEmpty("assessment","Nothing to prove or complete","Keep an observation only when it feels useful to you.")}</div></section>`,
-    `<section class="sb-page sb-share-page"><header><span>SHARE / PREPARE</span><h2>What I want someone to know</h2></header><p class="sb-page-intro">Create this from your book. Nothing is selected by default, and this is your description—not a clinical document.</p><div class="share-builder"><div>${all.length?all.map(x=>`<label><input type="checkbox" data-share-item="${x.id}" ${selected.includes(x.id)?"checked":""}><span><b>${escapeHTML(x.title)}</b><small>${escapeHTML(x.source||x.type)}</small></span></label>`).join(""):`<p>Keep something first, then return here.</p>`}</div><article class="share-preview"><span>SELECTED BY ME</span>${selectedItems.length?selectedItems.map(x=>`<section><h3>${escapeHTML(x.title)}</h3><p>${escapeHTML(x.text)}</p>${x.note?`<small>${escapeHTML(x.note)}</small>`:""}</section>`).join(""):`<p>Your chosen items will appear here.</p>`}<footer>Shared intentionally · ${new Date().toLocaleDateString()}</footer></article></div><div class="share-actions"><button data-action="copy-share" ${selectedItems.length?"":"disabled"}>Copy selected view</button><button data-action="download-share" ${selectedItems.length?"":"disabled"}>Download selected view</button></div></section>`
+    `<section class="sb-page sb-noticed-page"><header><span>THINGS I’VE NOTICED</span><h2>About me, in my own words</h2><button data-route="assessment">See what else feels familiar →</button></header><p class="sb-page-intro">Only observations you explicitly keep appear here. They are not scores, diagnoses, or Luneura’s interpretation.</p><div class="field-pieces">${noticed.length?noticed.slice(0,20).map(fieldPiece).join(""):fieldEmpty("assessment","Nothing to prove or complete","Keep an observation only when it feels useful to you.")}</div></section>`,
+    `<section class="sb-page sb-share-page"><header><span>SHARE / PREPARE</span><h2>What I want someone to know</h2></header><p class="sb-page-intro">Create this from your book. Nothing is selected by default, and this is your description, not a clinical document.</p><div class="share-builder"><div>${all.length?all.map(x=>`<label><input type="checkbox" data-share-item="${x.id}" ${selected.includes(x.id)?"checked":""}><span><b>${escapeHTML(x.title)}</b><small>${escapeHTML(x.source||x.type)}</small></span></label>`).join(""):`<p>Keep something first, then return here.</p>`}</div><article class="share-preview"><span>SELECTED BY ME</span>${selectedItems.length?selectedItems.map(x=>`<section><h3>${escapeHTML(x.title)}</h3><p>${escapeHTML(x.text)}</p>${x.note?`<small>${escapeHTML(x.note)}</small>`:""}</section>`).join(""):`<p>Your chosen items will appear here.</p>`}<footer>Shared intentionally · ${new Date().toLocaleDateString()}</footer></article></div><div class="share-actions"><button data-action="copy-share" ${selectedItems.length?"":"disabled"}>Copy selected view</button><button data-action="download-share" ${selectedItems.length?"":"disabled"}>Download selected view</button></div></section>`
   ];
   if(profileBookPage===null||profileBookPage===undefined)profileBookPage=Number(settings.lastPage)||0;
   profileBookPage=Math.max(0,Math.min(profileBookPage,pages.length-1));
@@ -1426,21 +1436,21 @@ function experienceShell(place, id, kicker, title, description, panel, extraClas
 // ---- Home: a completely new editorial composition, not a room ---------------------
 const HOME_TOUR_STEPS = [
   { title: "Welcome to Luneura", body: "A private, interactive space to understand yourself, find what helps, and keep useful things close. It is not a diagnosis, and it does not replace professional care." },
-  { title: "Journal", route: "journal", body: "Write privately, whenever you want. Entries stay on this device — nothing is shared automatically." },
+  { title: "Journal", route: "journal", body: "Write privately, whenever you want. Entries stay on this device. Nothing is shared automatically." },
   { title: "Support kit", route: "coping", body: "Try different supports, record what actually helped, and build a kit that's genuinely yours." },
   { title: "Communicate", route: "communicate", body: "Prepare words in advance for moments that are hard to explain in the moment." },
   { title: "Calm reset", route: "reset", body: "A guided way to step back when things feel like a lot. Nothing is forced, and you can stop anytime." },
   { title: "Soundscapes", route: "soundscapes", body: "Optional Spotify playlists for studying, resting, or changing the feel of a room. Keep only what works for you." },
-  { title: "Plan", route: "plan", body: "Sort what's actually happening into Now, Later, and Not Today — not an overwhelming to-do list." },
+  { title: "Plan", route: "plan", body: "Sort what's actually happening into Now, Later, and Not Today, not an overwhelming to-do list." },
   { title: "Understand", route: "understand", body: "Plain-language explanations of common autistic experiences, without labels or checklists." },
-  { title: "Evidence", route: "research", body: "Real, cited research on autism — what's known, what isn't, and where it came from." },
-  { title: "Notice patterns", route: "assessment", body: "A short, age-aware check-in with plain-language results — never a diagnosis." },
+  { title: "Evidence", route: "research", body: "Real, cited research on autism, what's known, what isn't, and where it came from." },
+  { title: "What feels familiar", route: "assessment", body: "A short, age-aware check-in with plain-language results, never a diagnosis." },
   { title: "Stories", route: "stories", body: "First-person perspectives from other autistic people, clearly labeled as editorial, not case studies." },
-  { title: "Resources", route: "resources", body: "A curated list of outside organizations and support — including where to go for urgent help." },
-  { title: "Parents & supporters", route: "parents", body: "Guidance for the people around you — observing and asking, rather than assuming." },
-  { title: "My Luneura", route: "profile", body: "Everything you choose to keep — journal pages, kit items, plans — lives together in your own private scrapbook." },
+  { title: "Resources", route: "resources", body: "A hand-picked list of outside organizations and support, including where to go for urgent help." },
+  { title: "Parents & supporters", route: "parents", body: "Guidance for the people around you, observing and asking, rather than assuming." },
+  { title: "My Luneura", route: "profile", body: "Everything you choose to keep, journal pages, kit items, plans, lives together in your own private scrapbook." },
   { title: "Trust", route: "trust", body: "How Luneura works: what's local, what's cited, what's not medical advice, and what to do in a crisis." },
-  { title: "That's everything", body: "Explore in any order — nothing here needs to be finished, and nothing is required." },
+  { title: "That's everything", body: "Explore in any order. Nothing here needs to be finished, and nothing is required." },
 ];
 let homeTourOpen = false;
 let homeTourStep = 0;
@@ -1476,18 +1486,18 @@ function home() {
 
   const journalPeek = entries.length
     ? { example: false, text: entries[0].text || "A blank page, waiting.", meta: `Entry ${entries.length} · saved in this browser` }
-    : { example: true, text: "Loud hallway before first period. Put my headphones on and it actually helped.", meta: "Example entry — yours will look like this" };
+    : { example: true, text: "Loud hallway before first period. Put my headphones on and it actually helped.", meta: "Example entry, yours will look like this" };
   const kitNames = kit.map(id => KIT_ITEMS.find(i => i.id === id)?.name).filter(Boolean);
   const kitPeek = kitNames.length
     ? { example: false, items: kitNames.slice(0, 3), meta: `${kitNames.length} kept in your kit` }
-    : { example: true, items: ["Noise-reducing headphones", "A scripted exit line", "Something to fidget with"], meta: "Example kit — build your own" };
+    : { example: true, items: ["Noise-reducing headphones", "A scripted exit line", "Something to fidget with"], meta: "Example kit, build your own" };
   const plannerPeek = planText
     ? { example: false, text: planText, meta: "Your current plan · saved in this browser" }
-    : { example: true, text: "Tuesday: quiet morning, appointment at 2, recovery time afterward.", meta: "Example planner — yours will appear here" };
+    : { example: true, text: "Tuesday: quiet morning, appointment at 2, recovery time afterward.", meta: "Example planner, yours will appear here" };
   const activeNeed = homeFlows?.panel(homeNeedOpen);
   let lastRoute = "";
   try { lastRoute = localStorage.getItem("luneura-v4-last-space") || ""; } catch {}
-  const routeLabels = { journal:"Journal", coping:"Support kit", communicate:"Communication", plan:"Plan", assessment:"Notice patterns", understand:"Explore", research:"Evidence", reset:"Calm reset", soundscapes:"Soundscapes", stories:"Stories", resources:"Resources", parents:"Parents & supporters" };
+  const routeLabels = { journal:"Journal", coping:"Support kit", communicate:"Communication", plan:"Plan", assessment:"What feels familiar", understand:"Explore", research:"Evidence", reset:"Calm reset", soundscapes:"Soundscapes", stories:"Stories", resources:"Resources", parents:"Parents & supporters" };
   const hasPersonalData = entries.length > 0 || kit.length > 0 || Boolean(planText);
 
   return `<section class="scene home-experience" aria-labelledby="home-h">
@@ -1495,8 +1505,11 @@ function home() {
       <div class="home-intro">
         <p class="exp-kicker">Private support for autistic girls and women</p>
         <h1 id="home-h" tabindex="-1"><span>Understand yourself.</span><br>Find what helps.</h1>
-        <p class="home-lede"><strong>Luneura is a private self-support website.</strong> Use its interactive tools to notice your patterns, cope with overwhelm, prepare what to say, and organize everyday life in a way that works for you.</p>
-        <button class="home-watch-intro" id="watch-intro-video" aria-haspopup="dialog"><span class="home-watch-intro-icon" aria-hidden="true">▶</span> Watch a 90-second intro</button>
+        <p class="home-lede"><strong>Luneura is a private self-support website.</strong> Use its interactive tools to notice your patterns, cope with overwhelm, prepare what to say, and organize everyday life.</p>
+        <div class="home-hero-actions">
+          <button class="home-watch-intro" id="watch-intro-video" aria-haspopup="dialog"><span class="home-watch-intro-icon" aria-hidden="true">▶</span> Watch a 90-second intro</button>
+          <button class="home-manage-cta" data-route="assessment">Manage autism <span aria-hidden="true">→</span></button>
+        </div>
         <div class="home-purpose"><span>No account needed</span><span>Saved on this device</span><span>Delete anytime</span></div>
       </div>
 
@@ -1565,21 +1578,103 @@ function worldMemory() {
   } catch { return { journal: false, bag: 0, plan: "" }; }
 }
 
-function resourceGuideSubpage(kind) {
-  const isBooks = kind === "books";
-  const storedSource = globalThis.LuneuraResourceGuides?.[kind] || "";
-  const source = isBooks
-    ? storedSource.replace(/<div class="topbar">[\s\S]*?<\/div>\s*<section class="exp-head">/, '<section class="exp-head">')
-    : storedSource;
-  const returnRoute = isBooks ? "resources" : "parents";
-  const title = isBooks ? "Books on Autism" : "IEPs and 504 Plans";
-  return `<section class="scene resource-guide-subpage" aria-labelledby="resource-guide-title">
-    <header><button class="text-action" data-route="${returnRoute}">← Return to ${isBooks ? "Resources" : "Parents & supporters"}</button><span>Luneura guide</span><h1 id="resource-guide-title">${title}</h1></header>
-    <iframe title="${title}" srcdoc="${escapeHTML(source)}" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"></iframe>
+// ---- School support guide (IEPs & 504 Plans) --------------------------------
+function schoolGuide(){
+  const g = window.IEP_GUIDE_DATA;
+  if(!g) return `<section class="scene guide-page"><p>This guide isn't available right now.</p><button class="return-home" data-route="parents">Return to Parents & supporters</button></section>`;
+  return `<section class="scene guide-page" aria-labelledby="guide-h">
+    <button class="text-action guide-back-link" data-route="parents">← Return to Parents & supporters</button>
+    <header class="exp-head guide-banner" data-tab="School support guide">
+      <p class="exp-kicker">IEPs &amp; 504 Plans</p>
+      <h1 id="guide-h">${g.title}</h1>
+      <p class="exp-lede">${g.lede}</p>
+      <div class="result-card"><p>${g.disclaimer}</p></div>
+    </header>
+
+    <section class="guide-section">
+      <h2>IEP vs. 504 Plan, at a glance</h2>
+      <div class="guide-compare">
+        <div class="guide-compare-row guide-compare-head"><span></span><span>IEP</span><span>504 Plan</span></div>
+        ${g.comparison.rows.map(([label,iep,plan504])=>`<div class="guide-compare-row"><span>${label}</span><span>${iep}</span><span>${plan504}</span></div>`).join("")}
+      </div>
+      <p class="guide-note">${g.comparison.note}</p>
+    </section>
+
+    <section class="guide-section">
+      <h2>How to request one, step by step</h2>
+      <div class="guide-steps">
+        ${g.steps.map((step,i)=>`<article><span>${String(i+1).padStart(2,"0")}</span><div><b>${step.meta}</b><h3>${step.title}</h3><p>${step.text}</p></div></article>`).join("")}
+      </div>
+    </section>
+
+    <section class="guide-section">
+      <h2>Sample evaluation request letter</h2>
+      <p class="guide-note">Edit the bracketed parts, then send it by email (so you have a timestamp) or certified mail.</p>
+      <pre class="guide-letter" id="iep-letter-text">${g.letter}</pre>
+      <div class="guide-letter-actions"><button class="primary-action" data-action="copy-iep-letter">Copy letter</button></div>
+    </section>
+
+    <section class="guide-section">
+      <h2>Your rights along the way</h2>
+      <ul class="guide-check-list">${g.rights.map(r=>`<li>${r}</li>`).join("")}</ul>
+    </section>
+
+    <section class="guide-section">
+      <h2>Accommodations and supports often used for autism</h2>
+      <p class="guide-note">${g.accommodationsNote}</p>
+      <div class="guide-accom-grid">${g.accommodations.map(a=>`<div class="guide-accom-card"><span>${a.cat}</span>${a.items}</div>`).join("")}</div>
+    </section>
+
+    <section class="guide-section">
+      <h2>Common questions</h2>
+      <div class="guide-faq">${g.faq.map(item=>`<div class="guide-faq-item"><h3>${item.q}</h3><p>${item.a}</p></div>`).join("")}</div>
+    </section>
+
+    <section class="guide-section">
+      <h2>Where to go for more help</h2>
+      <div class="guide-resource-list">${g.resources.map(r=>`<div class="guide-resource-item"><strong>${r.title}</strong><span>${r.note}</span></div>`).join("")}</div>
+    </section>
+
+    <footer class="guide-footer">${g.footer}</footer>
+    <button class="return-home" data-route="parents">Return to Parents & supporters</button>
   </section>`;
 }
-function schoolGuide(){ return resourceGuideSubpage("school"); }
-function booksGuide(){ return resourceGuideSubpage("books"); }
+
+// ---- Books on autism guide ---------------------------------------------------
+let bookFilter = "all";
+function booksGuide(){
+  const g = window.BOOKS_GUIDE_DATA;
+  if(!g) return `<section class="scene guide-page"><p>This guide isn't available right now.</p><button class="return-home" data-route="resources">Return to Resources</button></section>`;
+  const visible = g.books.filter(b => bookFilter === "all" || b.cat === bookFilter);
+  return `<section class="scene guide-page" aria-labelledby="books-h">
+    <button class="text-action guide-back-link" data-route="resources">← Return to Resources</button>
+    <header class="exp-head guide-banner" data-tab="Book resources">
+      <p class="exp-kicker">Reading guide</p>
+      <h1 id="books-h">${g.title}</h1>
+      <p class="exp-lede">${g.lede}</p>
+      <div class="result-card"><p>${g.disclaimer}</p></div>
+    </header>
+
+    <section class="guide-section">
+      <h2>Find your starting point</h2>
+      <div class="guide-compare guide-compare-2col">
+        <div class="guide-compare-row guide-compare-head"><span>If you are</span><span>Start with</span></div>
+        ${g.startingPoints.map(([situation,rec])=>`<div class="guide-compare-row"><span>${situation}</span><span>${rec}</span></div>`).join("")}
+      </div>
+      <p class="guide-note">${g.startingNote}</p>
+    </section>
+
+    <section class="guide-section">
+      <h2>The shelf</h2>
+      <p class="guide-note">Browse by category, or scroll; every title links out to Amazon to buy, borrow via Kindle, or check reviews.</p>
+      <div class="guide-chip-row" role="group" aria-label="Filter by category">${g.categories.map(c=>`<button class="guide-chip ${bookFilter===c.id?"is-active":""}" data-book-filter="${c.id}" aria-pressed="${bookFilter===c.id}">${c.label}</button>`).join("")}</div>
+      <div class="guide-book-grid">${visible.map(b=>`<a class="guide-book-card" href="${b.url}" target="_blank" rel="noopener noreferrer"><span class="guide-book-cover cover-${b.cat}"><small>${b.tag}</small><strong>${b.title}</strong><em>${b.author}</em></span><span class="guide-book-info"><p>${b.blurb}</p><small>Find on Amazon ↗</small></span></a>`).join("")}</div>
+    </section>
+
+    <footer class="guide-footer">${g.footer}</footer>
+    <button class="return-home" data-route="home">Return home</button>
+  </section>`;
+}
 
 // ---- Nav hub pages: a few clear options per category, not a floating menu -----
 function navHub(kicker, title, lede, options){
@@ -1595,10 +1690,10 @@ function navHub(kicker, title, lede, options){
     <button class="return-home" data-route="home">Return home</button>
   </section>`;
 }
-function reflectHub(){ return navHub("Reflect","Notice what's going on, in your own words","Three ways to slow down and pay attention to yourself. Pick whichever fits right now.",[["journal","Journal","Write privately"],["assessment","Notice patterns","A light check-in, not a diagnosis"],["guide","Talk it through","A simple chat helper"]]); }
+function reflectHub(){ return navHub("Check In","Notice what's going on, in your own words","Three ways to slow down and pay attention to yourself. Pick whichever fits right now.",[["journal","Journal","Write privately"],["assessment","What feels familiar","A light check-in, not a diagnosis"],["guide","Talk it through","A simple chat helper"]]); }
 function supportHub(){ return navHub("Get support","Something to help right now","Different kinds of support for different moments.",[["coping","Support kit","Things that actually help"],["reset","Calm reset","Step back, one small step"],["communicate","Communicate","Words ready when you need them"],["soundscapes","Soundscapes","Optional sound for studying or resting"]]); }
-function understandHub(){ return navHub("Understand","Learn how this actually works","Plain explanations, real research, and other people's words.",[["understand","Explore","Plain-language topics"],["research","Evidence","Cited research, not guesses"],["stories","Stories","First-person perspectives"]]); }
-function organizeHub(){ return navHub("Organize","Get your bearings","Sort what's on your plate, or find outside support.",[["plan","Plan","Now, Later, Not Today"],["resources","Resources","Outside organizations & support"],["parents","Parents & supporters","For the people around you"]]); }
+function understandHub(){ return navHub("Learn","Learn how this actually works","Plain explanations, real research, and other people's words.",[["understand","Explore","Plain-language topics"],["research","Evidence","Cited research, not guesses"],["stories","Stories","First-person perspectives"]]); }
+function organizeHub(){ return navHub("Plan","Get your bearings","Sort what's on your plate, or find outside support.",[["plan","Plan","Now, Later, Not Today"],["resources","Resources","Outside organizations & support"],["parents","Parents & supporters","For the people around you"]]); }
 
 const routes = { home, checkin, coping: kitScene, reset, journal: journalScene, soundscapes: soundscapesScene, communicate, plan, understand, stories, profile, parents, assessment, research: researchScene, resources, schoolguide: schoolGuide, books: booksGuide, guide, trust, reflecthub: reflectHub, supporthub: supportHub, understandhub: understandHub, organizehub: organizeHub };
 let currentRoute = "home";
@@ -1684,6 +1779,8 @@ function render(route, announce = true) {
   } else {
     try { localStorage.setItem("luneura-v4-last-space", currentRoute); } catch {}
   }
+  if (window.speechSynthesis) window.speechSynthesis.cancel();
+  setReadAloudState("idle");
   main.innerHTML = routes[currentRoute]();
   applyLanguage();
   if(currentRoute==="schoolguide"||currentRoute==="books") window.scrollTo({top:0,behavior:"auto"});
@@ -1942,7 +2039,7 @@ document.addEventListener("click", event => {
     writeJSON("luneura-v4-journal-settings", settings);
     document.documentElement.style.setProperty("--journal-cover", journalSettings().cover);
     main.innerHTML = journalScene();
-    live.textContent = "Journal personalized";
+    live.textContent = "Journal updated";
     return;
   }
   const entryDesign=event.target.closest("[data-journal-entry-design]");
@@ -2015,6 +2112,21 @@ document.addEventListener("click", event => {
     main.innerHTML = resources();
     return;
   }
+
+  // ---- guide pages (school support / books) ----
+  if (event.target.closest("[data-action='copy-iep-letter']")) {
+    const text = document.getElementById("iep-letter-text")?.innerText || "";
+    navigator.clipboard?.writeText(text).catch(() => {});
+    live.textContent = "Letter copied";
+    return;
+  }
+  const bookFilterButton = event.target.closest("[data-book-filter]");
+  if (bookFilterButton) {
+    bookFilter = bookFilterButton.dataset.bookFilter;
+    main.innerHTML = booksGuide();
+    return;
+  }
+
   const resourceSave = event.target.closest("[data-resource-save]");
   if (resourceSave) {
     const id = resourceSave.dataset.resourceSave;
@@ -2025,7 +2137,7 @@ document.addEventListener("click", event => {
     return;
   }
 
-  // ---- Notice Your Patterns (light, age-aware check-in; never a diagnosis) ----
+  // ---- What Feels Familiar (light, age-aware check-in; never a diagnosis) ----
   const patternMode=event.target.closest("[data-pattern-mode]");
   if(patternMode){patternState={step:"ageSelect",mode:patternMode.dataset.patternMode,ageGroup:null,index:0,answers:{},consented:false};main.innerHTML=assessment();return;}
   const patternAge=event.target.closest("[data-pattern-age]");
@@ -2033,12 +2145,12 @@ document.addEventListener("click", event => {
   if(event.target.closest("[data-pattern-consent-toggle]")){patternState.consented=!patternState.consented;main.innerHTML=assessment();return;}
   if(event.target.closest("[data-pattern-consent-begin]")){if(!patternState.consented){live.textContent="Please confirm you understand first.";return;}patternState.step="questions";patternState.index=0;patternState.answers={};main.innerHTML=assessment();return;}
   const patternScale=event.target.closest("[data-pattern-scale]");
-  if(patternScale){const list=assessmentQuestions(patternState.ageGroup);patternState.answers[patternState.index]=Number(patternScale.dataset.patternScale);if(patternState.index>=list.length-1)patternState.step="results";else patternState.index+=1;main.innerHTML=assessment();live.textContent="Answer recorded";return;}
-  if(event.target.closest("[data-pattern-q-skip]")){const list=assessmentQuestions(patternState.ageGroup);if(patternState.index>=list.length-1)patternState.step="results";else patternState.index+=1;main.innerHTML=assessment();live.textContent="Skipped";return;}
+  if(patternScale){const list=assessmentQuestions(patternState.ageGroup);patternState.answers[patternState.index]=Number(patternScale.dataset.patternScale);if(patternState.index>=list.length-1){patternState.step="results";saveAssessmentResult();}else patternState.index+=1;main.innerHTML=assessment();live.textContent="Answer recorded";return;}
+  if(event.target.closest("[data-pattern-q-skip]")){const list=assessmentQuestions(patternState.ageGroup);if(patternState.index>=list.length-1){patternState.step="results";saveAssessmentResult();}else patternState.index+=1;main.innerHTML=assessment();live.textContent="Skipped";return;}
   if(event.target.closest("[data-pattern-q-back]")){if(patternState.index>0)patternState.index-=1;main.innerHTML=assessment();return;}
   if(event.target.closest("[data-pattern-retake]")){patternState.step="questions";patternState.index=0;patternState.answers={};main.innerHTML=assessment();return;}
   const keepOverall=event.target.closest("[data-keep-overall]");
-  if(keepOverall){const sourceId=keepOverall.dataset.keepOverall,group=currentAgeGroup(),overall=overallPattern(scoreAssessment(patternState.ageGroup,patternState.answers));if(isKnowledgeKept("noticed",sourceId)){const item=personalKnowledge().find(memory=>memory.type==="noticed"&&memory.sourceId===sourceId);if(item)removeKnowledge(item.id);live.textContent="Removed from My Luneura";}else{keepKnowledge({type:"noticed",sourceId,title:`${group.title} — ${overall.label}`,body:overall.description,sourceRoute:"assessment",label:"Check-in summary"});live.textContent="Kept in My Luneura";}main.innerHTML=assessment();return;}
+  if(keepOverall){const sourceId=keepOverall.dataset.keepOverall,group=currentAgeGroup(),overall=overallPattern(scoreAssessment(patternState.ageGroup,patternState.answers));if(isKnowledgeKept("noticed",sourceId)){const item=personalKnowledge().find(memory=>memory.type==="noticed"&&memory.sourceId===sourceId);if(item)removeKnowledge(item.id);live.textContent="Removed from My Luneura";}else{keepKnowledge({type:"noticed",sourceId,title:`${group.title}, ${overall.label}`,body:overall.description,sourceRoute:"assessment",label:"Check-in summary"});live.textContent="Kept in My Luneura";}main.innerHTML=assessment();return;}
   const patternBack=event.target.closest("[data-pattern-back]");
   if(patternBack){const dest=patternBack.dataset.patternBack;if(dest==="intro")patternState={step:"intro",mode:"self",ageGroup:null,index:0,answers:{},consented:false};else if(dest==="ageSelect")patternState={...patternState,step:"ageSelect",ageGroup:null,index:0,answers:{},consented:false};else patternState.step=dest;main.innerHTML=assessment();return;}
 
@@ -2139,14 +2251,14 @@ document.addEventListener("click", event => {
     writeJSON("luneura-v4-custom-flashcards",[...cards,card]); selectedCommCard=communicationCards().length-1; commCardFlipped=false; main.innerHTML=communicate(); live.textContent="Saved as a flashcard"; return;
   }
   const duplicateFlashcard=event.target.closest("[data-duplicate-flashcard]");
-  if(duplicateFlashcard){const source=communicationCards().find(c=>c.id===duplicateFlashcard.dataset.duplicateFlashcard);if(source){const cards=readJSON("luneura-v4-custom-flashcards",[]),copy={id:`card-${Date.now()}`,title:`${source.title} — copy`,text:source.text};writeJSON("luneura-v4-custom-flashcards",[...cards,copy]);selectedCommCard=communicationCards().length-1;commCardFlipped=false;profileFlashcardOpen=copy.id;main.innerHTML=currentRoute==="profile"?profile():communicate();live.textContent="Card duplicated";(document.querySelector(`[data-sb-card-flip="${copy.id}"]`)||document.querySelector("[data-flip-card]"))?.focus({preventScroll:true});}return;}
+  if(duplicateFlashcard){const source=communicationCards().find(c=>c.id===duplicateFlashcard.dataset.duplicateFlashcard);if(source){const cards=readJSON("luneura-v4-custom-flashcards",[]),copy={id:`card-${Date.now()}`,title:`${source.title}, copy`,text:source.text};writeJSON("luneura-v4-custom-flashcards",[...cards,copy]);selectedCommCard=communicationCards().length-1;commCardFlipped=false;profileFlashcardOpen=copy.id;main.innerHTML=currentRoute==="profile"?profile():communicate();live.textContent="Card duplicated";(document.querySelector(`[data-sb-card-flip="${copy.id}"]`)||document.querySelector("[data-flip-card]"))?.focus({preventScroll:true});}return;}
   const deleteFlashcard=event.target.closest("[data-delete-flashcard]");
   if(deleteFlashcard){writeJSON("luneura-v4-custom-flashcards",readJSON("luneura-v4-custom-flashcards",[]).filter(c=>c.id!==deleteFlashcard.dataset.deleteFlashcard));selectedCommCard=0;commCardFlipped=false;profileFlashcardOpen=null;main.innerHTML=currentRoute==="profile"?profile():communicate();live.textContent="Flashcard deleted";(currentRoute==="profile"?document.querySelector(`[data-profile-page="${profileBookPage}"]`):document.querySelector("[data-flip-card]"))?.focus({preventScroll:true});return;}
   const tone = event.target.closest("[data-message-tone]");
   if (tone) {
     const field = document.querySelector("#phone-message");
     if (!field.value.trim()) field.value = MESSAGE_TEMPLATES[0][1];
-    if (tone.dataset.messageTone === "warm") field.value = `Hi — ${field.value} Thank you for understanding.`;
+    if (tone.dataset.messageTone === "warm") field.value = `Hi, ${field.value} Thank you for understanding.`;
     if (tone.dataset.messageTone === "direct") field.value = field.value.replace(/I would be able to participate more fully if we could adjust this\. What I need is…/i, "I need this adjustment: ");
     if (tone.dataset.messageTone === "short") field.value = field.value.split(/[.!?]/).filter(Boolean).slice(0, 1).join("").trim() + ".";
     if (tone.dataset.messageTone === "formal") field.value = `Hello,\n\n${field.value}\n\nThank you for considering this request.`;
@@ -2368,7 +2480,7 @@ document.addEventListener("input", event => {
     const results = researchResultsFor(q).slice(0, 3);
     box.innerHTML = results.length
       ? results.map(r => `<button class="hm-live-result" data-home-research-open="${r.id}"><span>${r.topic}</span>${r.title}</button>`).join("")
-      : `<p class="hm-quiet">No matches yet — try “burnout” or “masking.”</p>`;
+      : `<p class="hm-quiet">No matches yet. Try “burnout” or “masking.”</p>`;
   }
   if (event.target.id === "resource-search") {
     resourceQuery = event.target.value; resourceCategory = null;
@@ -2409,6 +2521,49 @@ document.querySelector("#replay-tour").addEventListener("click", () => {
   homeTourOpen = true;
   homeTourStep = 0;
   render("home");
+});
+
+// ---- Read this page aloud (native browser speech synthesis, nothing sent anywhere) ----
+const readAloudButton = document.querySelector("#read-aloud-button");
+const readAloudStop = document.querySelector("#read-aloud-stop");
+let readAloudRate = Number(localStorage.getItem("luneura-v4-read-aloud-rate")) || 1;
+document.querySelectorAll("[data-read-rate]").forEach(button => {
+  button.setAttribute("aria-pressed", String(Number(button.dataset.readRate) === readAloudRate));
+  button.addEventListener("click", () => {
+    readAloudRate = Number(button.dataset.readRate);
+    localStorage.setItem("luneura-v4-read-aloud-rate", String(readAloudRate));
+    document.querySelectorAll("[data-read-rate]").forEach(b => b.setAttribute("aria-pressed", String(b === button)));
+  });
+});
+function extractReadableText(root) {
+  const clone = root.cloneNode(true);
+  clone.querySelectorAll('[aria-hidden="true"], script, style, textarea').forEach(el => el.remove());
+  return clone.innerText.replace(/[→←↗✓✕✦♡]/g, " ").replace(/[ \t]+/g, " ").trim();
+}
+let readAloudState = "idle"; // idle | reading | paused ; source of truth, not speechSynthesis's own flags
+function setReadAloudState(state) {
+  readAloudState = state;
+  readAloudButton.setAttribute("aria-pressed", String(state !== "idle"));
+  readAloudButton.textContent = state === "reading" ? "Pause reading" : state === "paused" ? "Resume reading" : "Read this page aloud";
+  readAloudStop.hidden = state === "idle";
+}
+readAloudButton.addEventListener("click", () => {
+  if (!window.speechSynthesis) { live.textContent = "Reading aloud isn't supported in this browser."; return; }
+  if (readAloudState === "reading") { window.speechSynthesis.pause(); setReadAloudState("paused"); return; }
+  if (readAloudState === "paused") { window.speechSynthesis.resume(); setReadAloudState("reading"); return; }
+  const text = extractReadableText(main);
+  if (!text) { live.textContent = "There's nothing on this page to read."; return; }
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.rate = readAloudRate;
+  utterance.lang = currentLanguage;
+  utterance.onend = () => setReadAloudState("idle");
+  utterance.onerror = () => setReadAloudState("idle");
+  window.speechSynthesis.speak(utterance);
+  setReadAloudState("reading");
+});
+readAloudStop.addEventListener("click", () => {
+  window.speechSynthesis.cancel();
+  setReadAloudState("idle");
 });
 const placesButton = document.querySelector("#places-button");
 const placesPanel = document.querySelector("#places-panel");

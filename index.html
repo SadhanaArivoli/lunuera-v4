@@ -9,7 +9,7 @@
     <script>
       /*
        * Cinematic-demo storage isolation. No-op unless the page is loaded
-       * with ?cinematic=1 (only ever done by demo/demo.html's iframe) — normal
+       * with ?cinematic=1 (only ever done by demo/demo.html's iframe), normal
        * visits are completely unaffected. When active, this replaces
        * window.localStorage/sessionStorage with an in-memory shim *before*
        * app.js's very first line runs, so every one of app.js's ~38
@@ -42,7 +42,7 @@
         // wants a *fragment* (just one card/panel, no header/nav/floating
         // Guide button) instead of the full page, it loads this same real
         // app with &fragment=1 appended. This only ever hides chrome via
-        // CSS — every route, click handler, and render path underneath is
+        // CSS, every route, click handler, and render path underneath is
         // completely unchanged.
         if (/[?&]fragment=1(&|$)/.test(window.location.search)) {
           document.documentElement.classList.add("cinematic-fragment");
@@ -67,11 +67,12 @@
         <strong>Luneura</strong>
       </button>
       <nav aria-label="Main navigation">
-        <button data-route="reflecthub" data-i18n="navgroup-reflect">Reflect</button>
+        <button data-route="reflecthub" data-i18n="navgroup-reflect">Check In</button>
         <button data-route="supporthub" data-i18n="navgroup-support">Get support</button>
-        <button data-route="understandhub" data-i18n="nav-explore">Understand</button>
-        <button data-route="organizehub" data-i18n="navgroup-organize">Organize</button>
+        <button data-route="understandhub" data-i18n="nav-explore">Learn</button>
+        <button data-route="organizehub" data-i18n="navgroup-organize">Plan</button>
         <button data-route="profile" data-i18n="space-profile">My Luneura</button>
+        <button class="nav-crisis-link" data-route="resources">Get help now</button>
       </nav>
       <button class="text-action nav-trust-link" data-route="trust" data-i18n="space-trust-short">Trust</button>
       <button class="preferences" id="preferences-button" aria-expanded="false"><span aria-hidden="true">◐</span> <span data-i18n="preferences-button">Make this easier</span></button>
@@ -81,9 +82,9 @@
       <p>All Luneura spaces</p>
       <button data-route="guide"><span>00</span><b data-i18n="space-guide">Luneura Guide · Talk it through</b></button>
       <button data-route="research" class="places-mobile-only"><span>01</span><b data-i18n="space-evidence">Evidence · Research library</b></button>
-      <button data-route="assessment" class="places-mobile-only"><span>02</span><b data-i18n="nav-patterns">Notice patterns</b></button>
+      <button data-route="assessment" class="places-mobile-only"><span>02</span><b data-i18n="nav-patterns">What feels familiar</b></button>
       <button data-route="reset"><span>03</span><b data-i18n="space-reset">Calm reset</b></button>
-      <button data-route="communicate"><span>04</span><b data-i18n="space-communicate">Communication workbench</b></button>
+      <button data-route="communicate"><span>04</span><b data-i18n="space-communicate">Communicate</b></button>
       <button data-route="plan"><span>05</span><b data-i18n="space-plan">Make a plan</b></button>
       <button data-route="stories"><span>06</span><b data-i18n="space-stories">Stories</b></button>
       <button data-route="resources"><span>07</span><b data-i18n="space-resources">Find resources</b></button>
@@ -99,6 +100,18 @@
       <label><input type="checkbox" id="larger-text" /> <span data-i18n="preferences-text">Larger text</span></label>
       <label><input type="checkbox" id="higher-contrast" /> <span data-i18n="preferences-contrast">Higher contrast</span></label>
       <label><input type="checkbox" id="reduce-motion" /> <span data-i18n="preferences-motion">Reduce motion</span></label>
+      <div class="read-aloud-block">
+        <button id="read-aloud-button" class="text-action" type="button" aria-pressed="false">Read this page aloud</button>
+        <div class="read-aloud-extra">
+          <span>Speed</span>
+          <div class="read-aloud-rate" role="group" aria-label="Reading speed">
+            <button data-read-rate="0.75">0.75x</button>
+            <button data-read-rate="1" aria-pressed="true">1x</button>
+            <button data-read-rate="1.5">1.5x</button>
+          </div>
+          <button id="read-aloud-stop" class="text-action" type="button" hidden>Stop</button>
+        </div>
+      </div>
       <section class="language-controls" aria-labelledby="language-title"><h3 id="language-title" data-i18n="language-title">Language</h3><div role="group" aria-label="Language"><button data-language="en">English</button><button data-language="es">Español</button><button data-language="fr">Français</button></div></section>
       <section class="appearance-controls" aria-labelledby="appearance-title">
         <h3 id="appearance-title">Personalize</h3>
@@ -112,7 +125,7 @@
             <button data-customize="accent" data-value="#3f6966" style="--swatch:#3f6966" aria-label="Coastal teal accent"></button>
           </div>
         </fieldset>
-        <p class="appearance-note">Your journal's cover, paper, and tint are personalized from within the journal itself.</p>
+        <p class="appearance-note">Your journal's cover, paper, and tint are set from within the journal itself.</p>
       </section>
       <button id="replay-tour" class="text-action" data-i18n="preferences-tour">Replay the welcome tour</button>
       <button id="close-preferences" data-i18n="preferences-done">Done</button>
@@ -126,12 +139,13 @@
       </div>
     </div>
 
-    <button class="guide-access" data-route="guide" aria-label="Open Luneura Guide — Talk it through"><span class="guide-glyph" aria-hidden="true"><i></i><i></i></span><span class="guide-access-copy"><b>Luneura Guide</b><small>Talk it through</small></span></button>
+    <button class="guide-access" data-route="guide" aria-label="Open Luneura Guide, Talk it through"><span class="guide-glyph" aria-hidden="true"><i></i><i></i></span><span class="guide-access-copy"><b>Luneura Guide</b><small>Talk it through</small></span></button>
     <main id="scene-main" tabindex="-1"></main>
     <div class="live-region" aria-live="polite" aria-atomic="true"></div>
     <script src="home-flows.js?v=1"></script>
-    <script src="resource-guides.js?v=1"></script>
+    <script src="iep-guide.js?v=1"></script>
+    <script src="books-guide.js?v=1"></script>
     <script src="assessment-bank.js?v=1"></script>
-    <script src="app.js?v=30"></script>
+    <script src="app.js?v=31"></script>
   </body>
 </html>

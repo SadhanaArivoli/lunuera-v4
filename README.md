@@ -1,6 +1,6 @@
 # Luneura
 
-Luneura is a private, self-support website for autistic girls and women. It offers a set of interactive, local-first tools — journaling, a support kit, communication cards, planning, reflective self-check-ins, plain-language explanations, cited research, first-person stories, and a curated resource directory — gathered into a personal, private "scrapbook" (My Luneura) that never leaves the user's own browser.
+Luneura is a private, self-support website for autistic girls and women. It offers a set of interactive, local-first tools, journaling, a support kit, communication cards, planning, reflective self-check-ins, plain-language explanations, cited research, first-person stories, and a hand-picked resource directory, gathered into a personal, private "scrapbook" (My Luneura) that never leaves the user's own browser.
 
 Luneura does not diagnose, treat, or replace professional care. It is a support tool, not a clinical one.
 
@@ -17,26 +17,26 @@ This is an **ASDRP** project conducted under the **Sahar Jahanikia Lab**.
 | **Journal** | Private, multi-entry writing with customizable cover, paper, and font. Entries are never surfaced elsewhere without an explicit, separate "keep" action. |
 | **Support kit** | Try different coping supports, record what actually helped, and build a kit that's genuinely personal. |
 | **Communicate** | Prepare communication cards in advance for moments that are hard to explain in the moment. |
-| **Plan** | Sort what's happening into Now / Later / Not Today — a gentler alternative to a to-do list. |
+| **Plan** | Sort what's happening into Now / Later / Not Today, a gentler alternative to a to-do list. |
 | **Understand** | Plain-language explanations of common autistic experiences, without labels or checklists. |
 | **Evidence (Research)** | Real, cited research on autism, with full citations, links, and stated limitations. |
-| **Notice Patterns** | A short, age-aware check-in (adapted from Luneura's original guided assessment) with plain-language category results — light scoring, never a diagnosis. |
+| **Notice Patterns** | A short, age-aware check-in (adapted from Luneura's original guided assessment) with plain-language category results, light scoring, never a diagnosis. |
 | **Calm Reset** | A guided, autonomy-respecting way to step back when things feel like a lot. Nothing is forced. |
 | **Stories** | First-person perspectives from other autistic people, clearly labeled as editorial, not case studies. |
-| **Resources** | Curated outside organizations and support, including a clearly separated urgent/crisis pathway. |
+| **Resources** | Hand-picked outside organizations and support, including a clearly separated urgent/crisis pathway. |
 | **Parents & Supporters** | Guidance for the people around an autistic person, without assuming internal states. |
-| **My Luneura** | A private scrapbook pulling together everything the user has chosen to keep — journal pages, kit items, plans, saved research, and more. |
+| **My Luneura** | A private scrapbook pulling together everything the user has chosen to keep, journal pages, kit items, plans, saved research, and more. |
 | **Trust** | Privacy, sourcing, and boundaries, explained plainly. |
 
 A short guided tour introduces every space on first visit, and can be replayed anytime from **Make this easier → Replay the welcome tour**.
 
 ## Privacy
 
-Luneura runs entirely client-side. There is no account, no server, and no analytics — everything is stored in the browser's `localStorage` on the user's own device, and can be exported or deleted at any time from **My Luneura**. Nothing is sent anywhere automatically.
+Luneura runs entirely client-side. There is no account, no server, and no analytics, everything is stored in the browser's `localStorage` on the user's own device, and can be exported or deleted at any time from **My Luneura**. Nothing is sent anywhere automatically.
 
 ## Tech stack
 
-Plain HTML, CSS, and vanilla JavaScript — no framework, no build step, no dependencies.
+Plain HTML, CSS, and vanilla JavaScript. No framework, no build step, no dependencies.
 
 ## Running locally
 

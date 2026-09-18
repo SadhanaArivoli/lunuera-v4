@@ -53,7 +53,7 @@
       note: "Try one gentle starting point, or browse when you feel ready.",
       actions: [
         { label: "Notice what feels familiar", detail: "A reflection with no score", route: "assessment", primary: true },
-        { label: "Preview talking it through", detail: "Luneura Guide is in development—not a working chatbot yet", route: "guide", development: true },
+        { label: "Preview talking it through", detail: "Luneura Guide is in development, not a working chatbot yet", route: "guide", development: true },
         { label: "Browse Luneura", detail: "See every space without choosing a need", explore: true }
       ]
     }
