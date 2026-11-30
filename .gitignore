@@ -3,3 +3,6 @@
 .env.*
 node_modules/
 *.log
+
+backups/
+package-lock.json
