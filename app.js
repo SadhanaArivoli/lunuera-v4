@@ -1155,6 +1155,7 @@ function resources() {
       <div class="urgent-help-list">
         <a class="urgent-help-item" href="tel:988"><strong>988 Suicide &amp; Crisis Lifeline</strong><span>Call or text 988 · US · 24/7</span></a>
         <a class="urgent-help-item" href="https://www.crisistextline.org" target="_blank" rel="noopener noreferrer"><strong>Crisis Text Line</strong><span>Text HOME to 741741 (US/Canada) · Text SHOUT to 85258 (UK) · 24/7</span></a>
+        <a class="urgent-help-item" href="tel:116123"><strong>Samaritans</strong><span>Call 116 123 · UK and Ireland · free, 24/7</span></a>
         <a class="urgent-help-item" href="https://www.iasp.info/resources/Crisis_Centres/" target="_blank" rel="noopener noreferrer"><strong>Outside the US or UK</strong><span>International Association for Suicide Prevention's directory of local crisis centers</span></a>
       </div>
       <p class="urgent-help-note">These are independent, external services. Luneura does not operate, monitor, or receive anything from them.</p>
@@ -1684,6 +1685,16 @@ function home() {
         </div>` : `<div class="home-need-choices">${(homeFlows?.choices || []).map((choice, index) => `<button data-home-need="${choice.id}"><span>${String(index + 1).padStart(2,"0")}</span><strong>${choice.label}</strong><small>${choice.note}</small><b aria-hidden="true">→</b></button>`).join("")}</div><button class="home-quiz-link" data-home-quiz="start"><strong>Not sure where to start?</strong><span>Answer 3 short questions · optional · nothing is saved</span><b aria-hidden="true">→</b></button>`}
       </section>
 
+      <section class="home-audiences" aria-labelledby="home-aud-h">
+        <h2 id="home-aud-h">Supporting someone else?</h2>
+        <p>Luneura is built for autistic girls and women. These pages are for the people around them.</p>
+        <div>
+          <button data-route="parents"><strong>Parents &amp; supporters</strong><small>Listening, planning together, and school supports.</small></button>
+          <button data-route="teachers"><strong>Teachers &amp; schools</strong><small>Practical classroom starting points.</small></button>
+          <button data-route="clinicians"><strong>Clinicians &amp; professionals</strong><small>What it is, what it is not, and how it is reviewed.</small></button>
+        </div>
+      </section>
+
       ${homeStoryMarkup()}
 
       ${hasPersonalData || routeLabels[lastRoute] ? `<aside class="home-returning" aria-label="Continue in Luneura"><div><span>Welcome back</span><strong>Your things are still here.</strong></div>${hasPersonalData ? `<button data-route="profile">Open My Luneura →</button>` : ""}${routeLabels[lastRoute] ? `<button data-route="${lastRoute}">Continue ${routeLabels[lastRoute]} →</button>` : ""}</aside>` : ""}
@@ -1704,6 +1715,36 @@ function worldMemory() {
 }
 
 // ---- School support guide (IEPs & 504 Plans) --------------------------------
+function teachers() {
+  const sections = [
+    ["She may be coping better than she looks", "Many autistic girls hide how hard the day is (masking), then fall apart at home.", ["Do not read a quiet, compliant student as fine.", "Check in privately, not in front of the class.", "Expect tiredness at the end of the day, and go easy on late work and homework."]],
+    ["Make the day predictable", "Uncertainty uses up energy.", ["Post the schedule and say when it changes, ideally the day before.", "Give instructions in writing as well as out loud.", "Say what finishing looks like: how much, and how long."]],
+    ["Cut down the sensory load", "Noise, light, smells and crowds can make it hard to think.", ["Let her choose where to sit, away from the buzzing light or the door.", "Allow headphones or a cap.", "Offer a quiet place to reset that she can use without explaining why."]],
+    ["Make it easier to answer", "Speaking can get hard when she is stressed.", ["Allow typing or writing instead of speaking.", "Ask one question at a time and wait.", "Do not require eye contact."]],
+    ["Group work and social time", "Unstructured time is often the hardest part of school.", ["Give group work clear roles.", "Let her opt out of unstructured time, such as having lunch somewhere quiet.", "Never take away breaks as a punishment."]],
+    ["Work with her and her family", "What helps differs from one student to the next.", ["Ask her what helps, and let her decide what is shared.", "Ask the family what works at home.", "Written supports (IEP or 504 plan) are covered in the school support guide."]]
+  ];
+  return experienceShell("teachers", "teachers-h", "For teachers & schools", "Supporting an autistic girl in your classroom", "Practical starting points. Ask the student first.", `
+    <p class="audience-draft"><strong>Draft.</strong> This page has not yet been reviewed by autistic educators or clinicians. Treat it as a starting point and check it with the student.</p>
+    <div class="audience-sections">${sections.map(([h, note, items]) => `<section><h2>${h}</h2><p>${note}</p><ul>${items.map(i => `<li>${i}</li>`).join("")}</ul></section>`).join("")}</div>
+    <div class="audience-actions"><button data-route="schoolguide">School support guide (IEPs and 504 plans)</button><button data-route="parents">For parents &amp; supporters</button><button data-route="trust">How Luneura works</button></div>
+  `, "teachers");
+}
+
+function clinicians() {
+  const sections = [
+    ["What Luneura is", "A private self-support website for autistic girls and women.", ["Tools for noticing patterns, planning, journaling and preparing what to say.", "No account. Everything is saved in the person's own browser.", "Nothing is sent anywhere unless she chooses to talk to the optional voice and text guide, Luna, which runs on an outside service."]],
+    ["What it is not", "It does not assess, diagnose or treat.", ["The check-in is a reflection tool with plain-language results. It has no scores for clinical use and has not been validated.", "It cannot monitor safety or respond to a crisis.", "It does not replace an assessment or ongoing care."]],
+    ["How a client might use it with you", "She decides what to bring.", ["My Luneura lets her pick exactly what to share. Nothing is selected by default.", "Her private journal is never included automatically.", "You will not see anything unless she shows you."]],
+    ["Evidence", "The research library summarises published studies.", ["Each summary says what was studied, what was found, and what was not shown.", "References that could not be confirmed are labeled as incomplete.", "It is a plain-language summary, not a systematic review."]],
+    ["Review status", "Be aware of what has not been done yet.", ["Content has not had independent clinical, academic or accessibility review, and has not had review by compensated autistic advisors.", "A contact for professional feedback has not been set up yet."]]
+  ];
+  return experienceShell("clinicians", "clinicians-h", "For clinicians & professionals", "What Luneura is and is not", "A short summary for anyone deciding whether to mention it to a client.", `
+    <div class="audience-sections">${sections.map(([h, note, items]) => `<section><h2>${h}</h2><p>${note}</p><ul>${items.map(i => `<li>${i}</li>`).join("")}</ul></section>`).join("")}</div>
+    <div class="audience-actions"><button data-route="research">Research library</button><button data-route="trust">Trust &amp; privacy</button><button data-route="assessment">Try the check-in</button></div>
+  `, "clinicians");
+}
+
 function schoolGuide(){
   const g = window.IEP_GUIDE_DATA;
   if(!g) return `<section class="scene guide-page"><p>This guide isn't available right now.</p><button class="return-home" data-route="parents">Return to Parents & supporters</button></section>`;
@@ -1843,7 +1884,7 @@ function supportHub(){ return navHub("Get support","Something to help right now"
 function understandHub(){ return navHub("Learn","Learn how this actually works","Plain explanations, real research, and other people's words.",[["understand","Explore","Plain-language topics"],["research","Evidence","Cited research, not guesses"],["stories","Stories","First-person perspectives"]],"understand"); }
 function organizeHub(){ return navHub("Plan","Get your bearings","Sort what's on your plate, or find outside support.",[["plan","Plan","Now, Later, Not Today"],["resources","Resources","Outside organizations & support"],["parents","Parents & supporters","For the people around you"]],"organize"); }
 
-const routes = { home, checkin, coping: kitScene, reset, journal: journalScene, soundscapes: soundscapesScene, communicate, plan, understand, stories, profile, parents, assessment, research: researchScene, resources, schoolguide: schoolGuide, books: booksGuide, guide, trust, reflecthub: reflectHub, supporthub: supportHub, understandhub: understandHub, organizehub: organizeHub, scrapbook3d: scrapbook3dScene, lab: labScene };
+const routes = { home, checkin, coping: kitScene, reset, journal: journalScene, soundscapes: soundscapesScene, communicate, plan, understand, stories, profile, parents, teachers, clinicians, assessment, research: researchScene, resources, schoolguide: schoolGuide, books: booksGuide, guide, trust, reflecthub: reflectHub, supporthub: supportHub, understandhub: understandHub, organizehub: organizeHub, scrapbook3d: scrapbook3dScene, lab: labScene };
 let currentRoute = "home";
 
 // ---- My Luneura 3D scrapbook (prototype) -----------------------------------------
