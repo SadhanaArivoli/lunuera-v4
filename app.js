@@ -1629,7 +1629,7 @@ function home() {
         <p class="home-lede"><strong>Luneura is a private self-support website.</strong> Use its interactive tools to notice your patterns, cope with overwhelm, prepare what to say, and organize everyday life.</p>
         <div class="home-hero-actions">
           <button class="home-watch-intro" id="watch-intro-video" aria-haspopup="dialog"><span class="home-watch-intro-icon" aria-hidden="true">▶</span> Watch a 90-second intro</button>
-          <button class="home-manage-cta" data-route="assessment">Manage autism <span aria-hidden="true">→</span></button>
+          <button class="home-manage-cta" data-route="assessment">Start a check-in <span aria-hidden="true">→</span></button>
         </div>
         <div class="home-purpose"><span>No account needed</span><span>Saved on this device</span><span>Delete anytime</span></div>
       </div>

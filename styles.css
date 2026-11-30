@@ -1772,3 +1772,17 @@ html.reduce-motion .hm-breath-disc,html.reduce-motion .hm-flip-inner{transition:
 .sb3d-nogl .sb3d-stage{aspect-ratio:auto;min-height:0;padding:1.2rem}
 @media (prefers-reduced-motion:reduce){.sb3d *{transition:none!important;scroll-behavior:auto!important}}
 .reduce-motion .sb3d *{transition:none!important;scroll-behavior:auto!important}
+
+
+/* Mobile: keep the accessibility control findable and named, add a footer with Trust and help links */
+@media (max-width: 900px) {
+  .preferences { min-width: 44px; min-height: 44px; padding: 0 12px; }
+  .preferences span[aria-hidden="true"] { display: inline !important; margin: 0; }
+  .preferences span:not([aria-hidden]) { display: block !important; position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .site-footer { padding-bottom: 104px !important; }
+}
+.site-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 28px; margin: 40px auto 0; padding: 28px clamp(18px, 3.5vw, 54px); border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+.site-footer p { margin: 0; max-width: 46ch; }
+.site-footer nav { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.site-footer button { min-height: 44px; border: 0; padding: 0 2px; background: transparent; color: var(--ink); font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.cinematic-fragment .site-footer { display: none; }
