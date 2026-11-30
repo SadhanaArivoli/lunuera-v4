@@ -1,0 +1,87 @@
+/* Luna launcher + consent dialog. Uses the site's existing design tokens. */
+.luna-face { display: block; flex: none; border-radius: 50%; object-fit: cover; background: #efe8f7; }
+.luna-launcher .luna-face { width: 32px; height: 32px; min-width: 32px; }
+.luna-face-lg { width: 56px; height: 56px; margin-bottom: 10px; }
+
+.luna-consent {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: rgba(38, 48, 47, 0.45);
+}
+.luna-consent-card {
+  width: min(460px, 100%);
+  max-height: calc(100vh - 36px);
+  overflow: auto;
+  padding: 26px 26px 20px;
+  border-radius: 20px;
+  background: #fffaf1;
+  color: var(--ink, #26302f);
+  box-shadow: 0 30px 70px -30px rgba(33, 62, 67, 0.7);
+}
+.luna-consent-card h2 { margin: 0 0 10px; font-size: 26px; }
+.luna-consent-card p { margin: 0 0 10px; line-height: 1.55; font-size: 15px; }
+.luna-consent-crisis { color: var(--muted, #5d6b69); font-size: 14px !important; }
+.luna-status { min-height: 1.2em; color: var(--accent, #a6452f); font-size: 14px !important; }
+.luna-consent-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0 12px; }
+.luna-start,
+.luna-later {
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.luna-start { border: 0; background: var(--accent, #a6452f); color: #fff; }
+.luna-later { border: 1px solid rgba(48, 75, 82, 0.35); background: transparent; color: inherit; }
+.luna-link {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--sea-glass-deep, #3f6966);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.luna-start:focus-visible,
+.luna-later:focus-visible,
+.luna-link:focus-visible { outline: 3px solid var(--sea-glass-deep, #3f6966); outline-offset: 2px; }
+.luna-launcher[hidden] { display: none; }
+
+@media (max-width: 700px) {
+  .luna-consent { align-items: end; padding: 0; }
+  .luna-consent-card { width: 100%; border-radius: 20px 20px 0 0; }
+}
+
+/* Customizer */
+.luna-customize { margin: 4px 0 12px; padding: 12px; border: 1px solid rgba(48, 75, 82, 0.2); border-radius: 14px; background: rgba(255, 255, 255, 0.6); }
+.luna-customize[hidden] { display: none; }
+.luna-customize-toggle { display: block; margin: 0 0 10px; }
+.luna-group { margin-bottom: 10px; }
+.luna-group-label { display: block; margin-bottom: 5px; font-size: 13px; font-weight: 700; color: var(--muted, #5d6b69); }
+.luna-options { display: flex; flex-wrap: wrap; gap: 8px; }
+.luna-swatch { width: 30px; height: 30px; padding: 0; border-radius: 50%; border: 2px solid rgba(48, 75, 82, 0.25); background: var(--swatch); cursor: pointer; }
+.luna-swatch[aria-pressed="true"] { border-color: var(--ink, #26302f); box-shadow: 0 0 0 2px #fffaf1, 0 0 0 4px var(--ink, #26302f); }
+.luna-chip { min-height: 32px; padding: 4px 12px; border-radius: 999px; border: 1px solid rgba(48, 75, 82, 0.3); background: #fff; color: inherit; font: inherit; font-size: 13px; cursor: pointer; }
+.luna-chip[aria-pressed="true"] { background: var(--ink, #26302f); color: #fff; border-color: var(--ink, #26302f); }
+.luna-swatch:focus-visible, .luna-chip:focus-visible { outline: 3px solid var(--sea-glass-deep, #3f6966); outline-offset: 2px; }
+.luna-howto { color: var(--muted, #5d6b69); font-size: 14px !important; }
+
+/* Pencil badge on the launcher */
+.luna-look-pin { position: fixed; z-index: 63; right: 12px; bottom: 66px; display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 1px solid rgba(48, 75, 82, 0.35); border-radius: 50%; background: #fffaf1; color: var(--ink, #26302f); font-size: 15px; line-height: 1; cursor: pointer; box-shadow: 0 6px 14px -8px rgba(33, 62, 67, 0.7); }
+.luna-look-pin:hover { border-color: var(--sea-glass-deep, #3f6966); }
+.luna-look-pin:focus-visible { outline: 3px solid var(--sea-glass-deep, #3f6966); outline-offset: 2px; }
+.luna-look-pin[hidden] { display: none; }
+body[data-current-route=guide] .luna-look-pin { display: none; }
+@media (max-width: 700px) { .luna-look-pin { right: 2px; bottom: 118px; } }
+
+/* "Luna is resting" note */
+.luna-notice { position: fixed; z-index: 2147483647; right: 16px; bottom: 110px; width: min(320px, calc(100vw - 32px)); padding: 14px 16px; border-radius: 16px; background: #fffaf1; color: var(--ink, #26302f); box-shadow: 0 18px 40px -22px rgba(33, 62, 67, 0.7); border: 1px solid rgba(48, 75, 82, 0.2); }
+.luna-notice p { margin: 0 0 8px; font-size: 15px; line-height: 1.5; }
+.luna-notice-actions { display: flex; gap: 16px; }
+@media (max-width: 700px) { .luna-notice { bottom: 150px; right: 12px; } }
