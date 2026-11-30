@@ -5,7 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f5eadb" />
     <title>Luneura V4</title>
-    <link rel="stylesheet" href="styles.css?v=32" />
+    <script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/examples/jsm/"}}</script>
+    <link rel="stylesheet" href="styles.css?v=85" />
+    <link rel="stylesheet" href="lab/lab.css?v=1" />
     <link rel="stylesheet" href="luna/luna.css?v=5" />
     <script>
       /*
@@ -92,6 +94,7 @@
       <button data-route="parents"><span>08</span><b data-i18n="space-parents">For parents & supporters</b></button>
       <button data-route="profile"><span>09</span><b data-i18n="space-profile">My Luneura</b></button>
       <button data-route="soundscapes"><span>10</span><b data-i18n="space-soundscapes">Soundscapes</b></button>
+      <button data-route="lab"><span>12</span><b>Coping Skills Lab</b></button>
       <button data-route="trust"><span>11</span><b data-i18n="space-trust">Trust, privacy & how it works</b></button>
     </aside>
 
@@ -143,11 +146,11 @@
     <button class="guide-access" data-route="guide" aria-label="Open Luneura Guide, Talk it through"><span class="guide-glyph" aria-hidden="true"><i></i><i></i></span><span class="guide-access-copy"><b>Luneura Guide</b><small>Talk it through</small></span></button>
     <main id="scene-main" tabindex="-1"></main>
     <div class="live-region" aria-live="polite" aria-atomic="true"></div>
-    <script src="home-flows.js?v=1"></script>
+    <script src="home-flows.js?v=2"></script>
     <script src="iep-guide.js?v=1"></script>
     <script src="books-guide.js?v=1"></script>
     <script src="assessment-bank.js?v=1"></script>
-    <script src="app.js?v=31"></script>
+    <script src="app.js?v=89"></script>
     <script src="luna/luna-config.js?v=2"></script>
     <script src="luna/luna.js?v=12"></script>
   </body>

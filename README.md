@@ -21,6 +21,7 @@ This is an **ASDRP** project conducted under the **Sahar Jahanikia Lab**.
 | **Understand** | Plain-language explanations of common autistic experiences, without labels or checklists. |
 | **Evidence (Research)** | Real, cited research on autism, with full citations, links, and stated limitations. |
 | **Notice Patterns** | A short, age-aware check-in (adapted from Luneura's original guided assessment) with plain-language category results, light scoring, never a diagnosis. |
+| **Coping Skills Lab** | A small 3D studio of four optional activities (Grounding Garden, Breathing Orb, Sensory Table, Thoughts & Feelings Box), each with a full 2D alternative. Nothing is saved unless you choose it. See `docs-coping-lab.md`. |
 | **Calm Reset** | A guided, autonomy-respecting way to step back when things feel like a lot. Nothing is forced. |
 | **Stories** | First-person perspectives from other autistic people, clearly labeled as editorial, not case studies. |
 | **Resources** | Hand-picked outside organizations and support, including a clearly separated urgent/crisis pathway. |
@@ -32,11 +33,11 @@ A short guided tour introduces every space on first visit, and can be replayed a
 
 ## Privacy
 
-Luneura runs entirely client-side. There is no account, no server, and no analytics, everything is stored in the browser's `localStorage` on the user's own device, and can be exported or deleted at any time from **My Luneura**. Nothing is sent anywhere automatically.
+Luneura runs entirely client-side. There is no account, no server, and no analytics, everything is stored in the browser's `localStorage` on the user's own device, and can be exported or deleted at any time from **My Luneura**. Nothing is sent anywhere automatically. The one optional exception is **Luna**, a voice and text AI guide (see `luna/`): it runs on ElevenLabs and only loads after the visitor agrees in a consent dialog. Clear `agentId` in `luna/luna-config.js` to switch her off.
 
 ## Tech stack
 
-Plain HTML, CSS, and vanilla JavaScript. No framework, no build step, no dependencies.
+Plain HTML, CSS, and vanilla JavaScript. No framework, no build step, no analytics; the only external service is the optional, consent-gated Luna agent. The optional 3D views use a local copy of three.js and `.glb` models built from `blender-src/`.
 
 ## Running locally
 
@@ -54,5 +55,10 @@ luneura-v4/
 ├── app.js               # All routing, state, and rendering logic
 ├── styles.css            # Full design system and layout
 ├── assessment-bank.js    # Question banks for Notice Patterns
-└── assets/                # Static assets
+├── scrapbook3d.js        # 3D My Luneura book (see docs-3d-scrapbook.md)
+├── lab/                  # Coping Skills Lab modules + styles (see docs-coping-lab.md)
+├── blender-src/          # Reproducible Blender builds for the 3D models
+├── vendor/three/         # Local three.js (no CDN)
+├── tests/                # node --test suites (npm test)
+└── assets/                # Static assets, including assets/3d/*.glb
 ```

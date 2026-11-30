@@ -59,8 +59,62 @@
     }
   };
 
+  // Optional three-question "where should I start?" helper. Answers are never
+  // stored and nothing is scored; every question can be skipped.
+  const quiz = [
+    { id: "hardest", question: "What has been hardest lately?", options: [
+      { id: "sensory", label: "Too much noise, light, or people" },
+      { id: "starting", label: "Getting started or keeping track of things" },
+      { id: "words", label: "Saying what I mean" },
+      { id: "drained", label: "Feeling drained or not like myself" },
+      { id: "unsure", label: "I’m not sure" }
+    ] },
+    { id: "energy", question: "How much energy do you have right now?", options: [
+      { id: "low", label: "Very little" },
+      { id: "some", label: "Some" },
+      { id: "plenty", label: "Enough to explore" }
+    ] },
+    { id: "wish", question: "What would feel good today?", options: [
+      { id: "quiet", label: "Something quiet" },
+      { id: "small", label: "One small thing done" },
+      { id: "understand", label: "Understanding why" },
+      { id: "write", label: "Getting it out of my head" }
+    ] }
+  ];
+
+  const destinations = {
+    coping: { route: "coping", label: "Build a support kit", detail: "Try one support and see what the evidence says" },
+    reset: { route: "reset", label: "Take a calm reset", detail: "A pause with nothing to read or finish" },
+    plan: { route: "plan", label: "Make one small plan", detail: "Sort only what matters now" },
+    communicate: { route: "communicate", label: "Prepare some words", detail: "A ready-to-share sentence you can edit" },
+    understand: { route: "understand", label: "Explore a field note", detail: "Plain-language topics, no labels" },
+    journal: { route: "journal", label: "Write privately", detail: "A blank page with no scoring" }
+  };
+
+  const hardestMap = {
+    sensory: ["coping", "reset", "Lowering input is often the quickest way to make room for everything else."],
+    starting: ["plan", "coping", "Shrinking the task to one visible step can make starting less heavy."],
+    words: ["communicate", "journal", "A sentence prepared in advance means you don’t have to find it under pressure."],
+    drained: ["reset", "understand", "Rest comes first. Understanding what drains you can wait until you have more room."],
+    unsure: ["understand", "reset", "You don’t have to name it yet. Looking around gently is enough."]
+  };
+  const wishMap = { quiet: "reset", small: "plan", understand: "understand", write: "journal" };
+
+  function recommend(answers) {
+    const [hardest = "unsure", energy = "some", wish = null] = Array.isArray(answers) ? answers : [];
+    const known = hardestMap[hardest] || hardestMap.unsure;
+    let [primary, secondary, why] = known;
+    if (hardest === "unsure" && wishMap[wish]) { primary = wishMap[wish]; secondary = primary === "reset" ? "understand" : "reset"; why = "You didn’t have to name the problem. This matches what you said would feel good."; }
+    if (energy === "low" && (hardest === "starting" || hardest === "drained" || hardest === "unsure") && primary !== "reset") { secondary = primary; primary = "reset"; why = "With very little energy, the kindest start is a pause. Everything else will still be here."; }
+    if (wish === "write" && primary !== "journal" && secondary !== "journal") secondary = "journal";
+    if (wish === "understand" && primary !== "understand" && secondary !== "understand" && energy !== "low") secondary = "understand";
+    if (secondary === primary) secondary = null;
+    return { primary: { ...destinations[primary] }, secondary: secondary ? { ...destinations[secondary] } : null, why };
+  }
+
   function panel(id) { return panels[id] || null; }
   function validChoice(id) { return choices.some(choice => choice.id === id); }
+  function validQuizAnswer(step, id) { return Boolean(quiz[step] && quiz[step].options.some(option => option.id === id)); }
 
-  root.LuneuraHomeFlows = Object.freeze({ choices, panels, panel, validChoice });
+  root.LuneuraHomeFlows = Object.freeze({ choices, panels, panel, validChoice, quiz, recommend, validQuizAnswer });
 })(globalThis);

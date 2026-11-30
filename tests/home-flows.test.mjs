@@ -35,3 +35,37 @@ test("invalid choices do not create a panel", () => {
   assert.equal(validChoice("diagnose-me"), false);
   assert.equal(panel("diagnose-me"), null);
 });
+
+const { quiz, recommend, validQuizAnswer } = globalThis.LuneuraHomeFlows;
+const quizRoutes = ["coping", "reset", "plan", "communicate", "understand", "journal"];
+
+test("the optional quiz has three skippable questions", () => {
+  assert.equal(quiz.length, 3);
+  for (const question of quiz) assert.ok(question.options.length >= 3);
+  assert.equal(validQuizAnswer(0, "sensory"), true);
+  assert.equal(validQuizAnswer(0, "diagnose-me"), false);
+});
+
+test("every answer combination lands on a real space and never a score", () => {
+  for (const hardest of [undefined, ...quiz[0].options.map(o => o.id)]) {
+    for (const energy of [undefined, ...quiz[1].options.map(o => o.id)]) {
+      for (const wish of [undefined, ...quiz[2].options.map(o => o.id)]) {
+        const result = recommend([hardest, energy, wish]);
+        assert.ok(quizRoutes.includes(result.primary.route));
+        if (result.secondary) assert.notEqual(result.secondary.route, result.primary.route);
+        assert.equal(JSON.stringify(result).includes("score"), false);
+      }
+    }
+  }
+});
+
+test("skipping every question still gives a gentle suggestion", () => {
+  assert.ok(recommend([]).primary.route);
+  assert.ok(recommend(null).primary.route);
+});
+
+test("very low energy leads with a pause when the problem is open-ended", () => {
+  assert.equal(recommend(["drained", "low"]).primary.route, "reset");
+  assert.equal(recommend(["starting", "low"]).primary.route, "reset");
+  assert.equal(recommend(["words", "low"]).primary.route, "communicate");
+});

@@ -318,6 +318,10 @@ const KIT_ITEMS = [
   { id: "task-chunking", name: "Breaking a task into visible steps", what: "Writing out a task as a list of small, concrete next actions instead of one big vague goal.", when: "A task feels too big or unclear to start.", why: "Naming the very next small step lowers the activation barrier. You're only committing to something small and achievable.", evidence: "A commonly cited executive-function strategy in both autism and ADHD literature for reducing task-initiation demands.", caution: "Breaking a task down takes some planning itself, sometimes worth doing with someone else, at least the first time." },
   { id: "visual-timer", name: "A visual timer", what: "A timer that shows time passing as a shrinking shape or color, not just numbers.", when: "Transitions, or tasks with an unclear or hard-to-feel endpoint.", why: "It turns an abstract sense of time into something you can see, which several studies link to better on-task behavior and less transition resistance.", evidence: "Studied in both autism and ADHD contexts, including improved self-regulation in young children using visual timers.", caution: "Some people find a visible countdown adds pressure rather than easing it, worth trying before relying on it." },
   { id: "if-then-plan", name: "An if-then plan", what: "Deciding in advance: 'If X happens, then I will do Y', for a specific, likely moment.", when: "Before a transition or situation you know is usually hard to navigate in the moment.", why: "Pre-deciding removes the need to improvise a response while already under load.", evidence: "Gollwitzer and Gawrilow's research found if-then planning improved follow-through and response inhibition in children with ADHD; autism research separately shows planning itself is often the harder step.", caution: "Works best for one specific, anticipated moment, not as a general all-purpose rule." },
+  { id: "lab-garden", lab: "garden", name: "Grounding Garden", what: "A small garden you arrange on screen, in 3D or a simple 2D view: stones, plants, paths and little extras.", when: "When you want something gentle and low-demand to look at or do, or to rest your attention on after something draining.", why: "Having one calm, self-paced thing to focus on can give attention somewhere to settle. Where things go is entirely up to you, and there is no goal.", evidence: "Noticing-your-surroundings (grounding) techniques have some general evidence for anxiety. There are no studies of this specific tool, and arranging objects on a screen has not been shown to treat distress.", caution: "Some people find screens tiring rather than calming, and it won't suit every kind of overwhelm. If it starts to feel like a task, stop. A non-screen support or the Calm reset may fit better." },
+  { id: "lab-breathing-orb", lab: "orb", name: "Breathing Orb", what: "A soft orb that grows and shrinks at a pace you choose. It can be animated, still, or text only.", when: "Rising tension, when slow, paced breathing already feels okay for you.", why: "A visible rhythm can be easier to follow than counting in your head. It never asks you to hold your breath.", evidence: "Slow paced breathing has mixed evidence for general anxiety and arousal. Research specific to autistic people is limited, and nothing has tested this orb.", caution: "Paced breathing makes some people, including some autistic people, feel worse. It is optional, so stop whenever you like. It is not meant for shutdown or sensory overload." },
+  { id: "lab-sensory-table", lab: "table", name: "Sensory Table (on screen)", what: "A few digital objects you can turn, tip, recolour and tuck into a tray.", when: "When you want something to turn over and arrange, or a visual alternative when a real fidget isn't available.", why: "Small, repeatable, self-directed actions can feel settling for some people, and you control all of it.", evidence: "Stimming and fidgeting can serve a regulating function for many people (see \"A stim or fidget item\"). These objects are pictures, so they give no real touch or pressure, and this digital version hasn't been studied.", caution: "Because there is no physical feedback, it won't replace a real fidget or deep-pressure item for everyone." },
+  { id: "lab-feelings-box", lab: "box", name: "Feelings card box", what: "Choose or write a word for a feeling on a card, place it in a virtual box, and keep it or let it go.", when: "When putting a word on something helps, or when you'd like to set a feeling down somewhere for a moment.", why: "A card makes the naming optional and low-pressure, and you decide whether anything is kept.", evidence: "Putting feelings into words (affect labelling) has some general research support. Many autistic people find naming feelings hard, and a word list may not fit. This tool hasn't been studied.", caution: "Naming feelings can be hard or unwelcome at times. \"Not sure\" and skipping are always fine." },
 ];
 
 function kitState() {
@@ -342,6 +346,10 @@ function itemIcon(id) {
     "task-chunking": `<rect x="4" y="4.5" width="4" height="4" rx="1" fill="currentColor" opacity=".85"/><rect x="4" y="10" width="4" height="4" rx="1" fill="currentColor" opacity=".6"/><rect x="4" y="15.5" width="4" height="4" rx="1" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M11 6.5h9M11 12h9M11 17.5h9" stroke="currentColor" stroke-width="1.4"/>`,
     "visual-timer": `<circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 13V6a7 7 0 0 1 0 14" fill="currentColor" opacity=".55"/><path d="M9.5 2.5h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>`,
     "if-then-plan": `<path d="M5 6h6" stroke="currentColor" stroke-width="1.6"/><circle cx="5" cy="6" r="2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M13 6h2a3 3 0 0 1 3 3v3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M15 18h4M19 18l-2.4-2.4M19 18l-2.4 2.4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
+    "lab-garden": `<ellipse cx="9" cy="16" rx="5.5" ry="3.6" fill="currentColor" opacity=".7"/><path d="M16 20v-7M16 13c-3-1-4-3-4-5 3 0 5 2 4 5Zm0 0c3-1 4-3 4-5-3 0-5 2-4 5Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>`,
+    "lab-breathing-orb": `<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.3" opacity=".55"/><circle cx="12" cy="12" r="5" fill="currentColor" opacity=".75"/>`,
+    "lab-sensory-table": `<path d="M12 3.5l2.6 5.3 5.9.8-4.3 4.1 1 5.8L12 16.7 6.8 19.5l1-5.8L3.5 9.6l5.9-.8Z" fill="currentColor" opacity=".78"/>`,
+    "lab-feelings-box": `<rect x="3.5" y="10" width="17" height="9" rx="2" fill="currentColor" opacity=".75"/><path d="M5 10 7 6h10l2 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><rect x="9" y="3.5" width="6" height="5" rx="1" fill="none" stroke="currentColor" stroke-width="1.3"/>`,
   };
   return `<svg viewBox="0 0 24 24" aria-hidden="true">${icons[id] || icons.stim}</svg>`;
 }
@@ -377,6 +385,7 @@ function kitScene() {
             <div><dt>What evidence suggests</dt><dd>${item.evidence}</dd></div>
             <div><dt>When it may not help</dt><dd>${item.caution}</dd></div>
           </dl>
+          ${item.lab?`<p class="kit-lab-link"><button class="text-action" data-lab-open="${item.lab}">Try this in the Coping Skills Lab</button></p>`:""}
           <button class="primary-action" data-pack-item="${item.id}">${kit.includes(item.id) ? "Remove from my kit" : "Add to my kit"}</button>
           ${kit.includes(item.id)?`<section class="kit-learning" aria-labelledby="kit-learning-h"><p class="exp-kicker">Personal field note</p><h3 id="kit-learning-h">Where might this help?</h3><div class="kit-contexts" role="group" aria-label="Contexts for ${item.name}">${KIT_CONTEXTS.map(context=>`<button data-kit-context="${context}" data-kit-id="${item.id}" aria-pressed="${record.contexts.includes(context)}">${context}</button>`).join("")}</div><h3>After trying it</h3><div class="kit-outcomes" role="group" aria-label="Did this support help?">${[["yes","Yes"],["little","A little"],["unsure","Not sure"],["no","No"]].map(([value,label])=>`<button data-kit-outcome="${value}" data-kit-id="${item.id}" aria-pressed="${record.outcome===value}">${label}</button>`).join("")}</div><label>Optional note<textarea data-kit-note="${item.id}" placeholder="Where did it help, or not help?">${record.note||""}</textarea></label><button class="primary-action" data-keep-kit-learning="${item.id}">${isKnowledgeKept("support",item.id)?"Update what I kept ✓":"Keep what I learned"}</button><p>This only enters My Luneura when you choose to keep it. No score, streak, or judgment.</p></section>`:""}
         ` : `<p class="kit-detail-empty">Choose something on the shelf to learn what it is, when it might help, and what evidence actually says, before deciding whether it belongs in your kit.</p>`}
@@ -896,11 +905,21 @@ const UNDERSTAND_TOPICS = [
 ];
 const UNDERSTAND_LINKS = [[0, 2], [1, 2], [2, 3], [2, 5], [4, 6], [5, 4]];
 let understandOpen = null;
+const UNDERSTAND_QUESTIONS = [
+  ["Why can a perfectly normal day leave me wiped out?", 0],
+  ["Why do some sounds and lights feel like too much?", 1],
+  ["Why do I need so much time to recover?", 2],
+  ["Why is starting simple things so hard?", 3],
+  ["Why does talking sometimes feel like guessing?", 4],
+  ["Why did no one notice until I was older?", 5],
+  ["Why do some friendships click and others take so much work?", 6],
+];
 
 function understand() {
   const t = understandOpen !== null ? UNDERSTAND_TOPICS[understandOpen] : null;
   return `<section class="scene understand-experience explore-field-guide" aria-labelledby="understand-h">
     <header class="exp-head"><p class="exp-kicker">Explore</p><h1 id="understand-h">A field guide to your patterns</h1><p class="exp-lede">Open a field note. Keep what helps you understand yourself; leave what does not.</p></header>
+    <section class="understand-questions" aria-labelledby="understand-q-h"><h2 id="understand-q-h">Questions people ask</h2><div>${UNDERSTAND_QUESTIONS.map(([question,i])=>`<button class="understand-q ${understandOpen===i?"is-open":""}" data-understand="${i}"><span>${UNDERSTAND_TOPICS[i].name}</span><strong>${question}</strong><i aria-hidden="true">${understandOpen===i?"Open below ↓":"Open the field note →"}</i></button>`).join("")}</div></section>
     <div class="explore-desk">
       <nav class="explore-tabs" aria-label="Explore a topic">${UNDERSTAND_TOPICS.map((topic,i)=>`<button class="explore-tab ${understandOpen===i?"is-open":""}" data-understand="${i}" style="--tab:${i}"><span>${String(i+1).padStart(2,"0")}</span><strong>${topic.name}</strong><small>${["social energy","body + environment","capacity","getting started","shared meaning","self-understanding","connection"][i]}</small></button>`).join("")}</nav>
       <article class="explore-note ${t?"is-open":""}" id="understand-result" aria-live="polite">
@@ -1240,11 +1259,11 @@ function trust(){
       <article><span>03</span><h2>Who can use it</h2><p>Diagnosed, self-identifying, questioning, or just curious, everyone's welcome. Recognizing an experience here doesn't mean autism; most experiences have more than one possible explanation.</p></article>
       <article><span>04</span><h2>How content is created right now</h2><p>This preview combines plain-language writing, cited research, practical tools, and illustrative stories. It <strong>hasn't yet had independent clinical, academic, accessibility, or autistic-advisory review</strong>, and no partnership or endorsement is implied.</p></article>
       <article><span>05</span><h2>How research summaries work</h2><p>Summaries separate what was studied, what was found, and what wasn't proved. No single study applies to everyone, and incomplete references are labeled as such rather than filled in.</p><button class="text-action" data-route="research">Open the research library →</button></article>
-      <article><span>06</span><h2>How saving works</h2><p>Luneura saves to this browser's local storage only; nothing is sent to a server automatically. Anyone sharing this browser profile could open it, clearing your browser erases it, and it won't follow you to another device.</p><button class="text-action" data-route="profile">Manage local data →</button></article>
+      <article><span>06</span><h2>How saving works</h2><p>Luneura saves to this browser's local storage only; nothing is sent to a server automatically. The one optional exception is Luna, which sends your conversation to an outside service only after you agree (see item 10). Anyone sharing this browser profile could open it, clearing your browser erases it, and it won't follow you to another device.</p><button class="text-action" data-route="profile">Manage local data →</button></article>
       <article><span>07</span><h2>Shared or managed devices</h2><p>A shared family, school, work, or library computer may not be private. Journal offers a session-only option before your first save, writing that disappears when the tab closes.</p></article>
       <article><span>08</span><h2>Urgent or clinical help</h2><p>Luneura can't monitor safety or respond in an emergency; contact local emergency or crisis support if someone may be in danger. Diagnosis, medication, and medical symptoms are questions for a qualified professional.</p></article>
       <article><span>09</span><h2>Review and corrections</h2><p>This version is honest about its limits, but a formal editorial owner, review schedule, correction process, and compensated autistic advisory review still need to be set up before it can be broadly recommended.</p><p class="trust-reviewed">Product information reviewed in this preview: August 2026</p></article>
-      <article><span>10</span><h2>Luneura Guide is a future feature</h2><p>The conversational Guide is still in development; no AI provider, chat service, translation, or memory is connected yet. This page only demonstrates the intended interaction and boundaries.</p><button class="text-action" data-route="guide">Open the Guide shell →</button></article>
+      <article><span>10</span><h2>Luna, the optional voice and text guide</h2><p>Luna is an AI guide you can talk or type with. She runs on an outside service, ElevenLabs, and only starts after you say yes: nothing is sent until then, and what you say or type while you talk with her is processed by that service. She is not a person, a doctor, or a therapist, cannot diagnose, and is not crisis care. Please don't share last names, addresses, school names, or medical details with her. The rest of Luneura works fully without Luna.</p><button class="text-action" data-route="guide">Open the simple, rule-based Guide instead →</button></article>
       <article><span>11</span><h2>Future Guide data handling is not decided</h2><p>Most Luneura data stays in this browser, but a future Guide may need to send messages to a server. Provider, retention, deletion, and security details are still undecided; don't assume the local-first promise above covers future Guide conversations.</p></article>
     </div>
     <button class="return-home" data-route="home">Return home</button>
@@ -1416,8 +1435,11 @@ function profile(){
   if(profileBookPage===null||profileBookPage===undefined)profileBookPage=Number(settings.lastPage)||0;
   profileBookPage=Math.max(0,Math.min(profileBookPage,pages.length-1));
   const labels=["Cover","Planner","Journal","Supports","Flashcards","Saved","Noticed","Share"];
+  const filledPages=[["Planner",Boolean(now)||Object.values(notes).some(list=>list.length)],["Journal",entries.length>0],["Supports",kit.length>0||helps.length>0],["Flashcards",deck.length>0],["Saved",saved.length>0],["Noticed",noticed.length>0]];
+  const filledCount=filledPages.filter(([,filled])=>filled).length;
+  pages[0]=pages[0].replace("<button class=\"sb-open-book\"",`<div class="sb-cover-progress"><span aria-hidden="true">${filledPages.map(([label,filled])=>`<i class="${filled?"is-filled":""}" title="${label}"></i>`).join("")}</span><small>${filledCount?`${filledCount} of ${filledPages.length} pages have something in them`:"Every page starts empty. Nothing here is required."}</small></div><button class=\"sb-open-book\"`);
   const printPages=pages.map((p,i)=>`<section><header>${escapeHTML(settings.title)} · ${labels[i]}</header>${p}<footer>Private personal book · full Journal text excluded · ${new Date().toLocaleDateString()}</footer></section>`).join("");
-  return `<section class="scene scrapbook-experience" aria-labelledby="profile-h"><header class="exp-head"><p class="exp-kicker">My Luneura</p><h1 id="profile-h">Your book inside Luneura</h1><p class="exp-lede">A private planner, Journal doorway, support collection, flashcard deck, and scrapbook of things you chose to keep.</p></header><details class="sb-customizer"><summary>Customize my book</summary><div class="sb-custom-grid"><label>Title<input data-scrapbook-text="title" maxlength="54" value="${escapeHTML(settings.title)}"></label><label>Subtitle<input data-scrapbook-text="subtitle" maxlength="90" value="${escapeHTML(settings.subtitle)}"></label><label>Cover<select data-scrapbook-set="cover">${[["linen","Linen"],["cloth","Cloth"],["paper","Paper"],["minimal","Minimal"],["dark","Dark notebook"],["warm","Warm journal"]].map(([v,l])=>bookOption(settings,"cover",v,l)).join("")}</select></label><label>Accent<select data-scrapbook-set="accent">${[["terracotta","Terracotta"],["seaglass","Sea glass"],["coral","Muted coral"],["green","Quiet green"],["ochre","Warm ochre"],["blue","Dusty blue"],["plum","Plum"],["ink","Ink"]].map(([v,l])=>bookOption(settings,"accent",v,l)).join("")}</select></label><label>Paper<select data-scrapbook-set="paper">${[["warm","Warm plain"],["plain","Plain"],["lined","Lined"],["dots","Dot grid"],["grid","Subtle grid"],["cool","Cool paper"]].map(([v,l])=>bookOption(settings,"paper",v,l)).join("")}</select></label><label>Typography<select data-scrapbook-set="type">${[["editorial","Editorial"],["classic","Classic"],["soft","Soft"],["hand-accent","Handwritten accent"]].map(([v,l])=>bookOption(settings,"type",v,l)).join("")}</select></label><label>Tabs<select data-scrapbook-set="tabs">${[["paper","Paper tabs"],["minimal","Minimal tabs"],["index","Index tabs"]].map(([v,l])=>bookOption(settings,"tabs",v,l)).join("")}</select></label><label>Tape<select data-scrapbook-set="tape">${[["linen","Linen"],["paper","Paper"],["none","None"]].map(([v,l])=>bookOption(settings,"tape",v,l)).join("")}</select></label><label>Bookmark<select data-scrapbook-set="bookmark">${[["coral","Coral"],["sage","Sage"],["ochre","Ochre"],["ink","Ink"],["none","None"]].map(([v,l])=>bookOption(settings,"bookmark",v,l)).join("")}</select></label><label>Open first<select data-scrapbook-set="startPage">${labels.slice(1).map((l,i)=>bookOption(settings,"startPage",i+1,l)).join("")}</select></label></div><button data-reset-scrapbook-appearance>Reset appearance only</button><p>Accessibility preferences stay separate and always take priority for readability.</p></details><div class="personal-scrapbook cover-${settings.cover} accent-${settings.accent} paper-${settings.paper} type-${settings.type} tabs-${settings.tabs} tape-${settings.tape} bookmark-${settings.bookmark}"><nav class="sb-tabs" aria-label="My Luneura sections">${labels.map((l,i)=>`<button data-profile-page="${i}" aria-current="${i===profileBookPage?"page":"false"}">${l}</button>`).join("")}</nav><span class="sb-bookmark" aria-hidden="true"></span><div class="sb-binding" aria-hidden="true">${Array.from({length:9},()=>"<i></i>").join("")}</div><main class="sb-paper">${pages[profileBookPage]}</main><div class="fieldbook-print" aria-hidden="true">${printPages}</div><nav class="sb-page-nav"><button data-profile-book="prev" ${profileBookPage===0?"disabled":""}>← Previous</button><span>${labels[profileBookPage]} · ${profileBookPage+1} of ${pages.length}</span><button data-profile-book="next" ${profileBookPage===pages.length-1?"disabled":""}>Next →</button></nav></div><div class="sb-export-row"><button data-action="print-scrapbook">Print / save my book as PDF</button><details class="local-data-manager"><summary>Privacy & local data</summary><div class="local-data-body"><p>Content and appearance stay in this browser profile. Other people using it may be able to open them. Full Journal text is excluded from scrapbook pages and selected-share export.</p><button data-action="export-data">Download raw local data</button><button class="danger" data-action="clear-all-data">Clear all local data</button></div></details></div><button class="return-home" data-route="home">Return home</button></section>`;
+  return `<section class="scene scrapbook-experience" aria-labelledby="profile-h"><header class="exp-head"><p class="exp-kicker">My Luneura</p><h1 id="profile-h">Your book inside Luneura</h1><p class="exp-lede">A private planner, Journal doorway, support collection, flashcard deck, and scrapbook of things you chose to keep.</p></header><details class="sb-customizer"><summary>Customize my book</summary><div class="sb-custom-grid"><label>Title<input data-scrapbook-text="title" maxlength="54" value="${escapeHTML(settings.title)}"></label><label>Subtitle<input data-scrapbook-text="subtitle" maxlength="90" value="${escapeHTML(settings.subtitle)}"></label><label>Cover<select data-scrapbook-set="cover">${[["linen","Linen"],["cloth","Cloth"],["paper","Paper"],["minimal","Minimal"],["dark","Dark notebook"],["warm","Warm journal"]].map(([v,l])=>bookOption(settings,"cover",v,l)).join("")}</select></label><label>Accent<select data-scrapbook-set="accent">${[["terracotta","Terracotta"],["seaglass","Sea glass"],["coral","Muted coral"],["green","Quiet green"],["ochre","Warm ochre"],["blue","Dusty blue"],["plum","Plum"],["ink","Ink"]].map(([v,l])=>bookOption(settings,"accent",v,l)).join("")}</select></label><label>Paper<select data-scrapbook-set="paper">${[["warm","Warm plain"],["plain","Plain"],["lined","Lined"],["dots","Dot grid"],["grid","Subtle grid"],["cool","Cool paper"]].map(([v,l])=>bookOption(settings,"paper",v,l)).join("")}</select></label><label>Typography<select data-scrapbook-set="type">${[["editorial","Editorial"],["classic","Classic"],["soft","Soft"],["hand-accent","Handwritten accent"]].map(([v,l])=>bookOption(settings,"type",v,l)).join("")}</select></label><label>Tabs<select data-scrapbook-set="tabs">${[["paper","Paper tabs"],["minimal","Minimal tabs"],["index","Index tabs"]].map(([v,l])=>bookOption(settings,"tabs",v,l)).join("")}</select></label><label>Tape<select data-scrapbook-set="tape">${[["linen","Linen"],["paper","Paper"],["none","None"]].map(([v,l])=>bookOption(settings,"tape",v,l)).join("")}</select></label><label>Bookmark<select data-scrapbook-set="bookmark">${[["coral","Coral"],["sage","Sage"],["ochre","Ochre"],["ink","Ink"],["none","None"]].map(([v,l])=>bookOption(settings,"bookmark",v,l)).join("")}</select></label><label>Open first<select data-scrapbook-set="startPage">${labels.slice(1).map((l,i)=>bookOption(settings,"startPage",i+1,l)).join("")}</select></label></div><button data-reset-scrapbook-appearance>Reset appearance only</button><p>Accessibility preferences stay separate and always take priority for readability.</p></details><div class="personal-scrapbook cover-${settings.cover} accent-${settings.accent} paper-${settings.paper} type-${settings.type} tabs-${settings.tabs} tape-${settings.tape} bookmark-${settings.bookmark}"><nav class="sb-tabs" aria-label="My Luneura sections">${labels.map((l,i)=>`<button class="${filledPages.some(([label,filled])=>filled&&label===l)?"has-content":""}" data-profile-page="${i}" aria-current="${i===profileBookPage?"page":"false"}">${l}</button>`).join("")}</nav><span class="sb-bookmark" aria-hidden="true"></span><div class="sb-binding" aria-hidden="true">${Array.from({length:9},()=>"<i></i>").join("")}</div><main class="sb-paper">${pages[profileBookPage]}</main><div class="fieldbook-print" aria-hidden="true">${printPages}</div><nav class="sb-page-nav"><button data-profile-book="prev" ${profileBookPage===0?"disabled":""}>← Previous</button><span>${labels[profileBookPage]} · ${profileBookPage+1} of ${pages.length}</span><button data-profile-book="next" ${profileBookPage===pages.length-1?"disabled":""}>Next →</button></nav></div><div class="sb-export-row"><button data-route="scrapbook3d">View my book in 3D</button><button data-action="print-scrapbook">Print / save my book as PDF</button><details class="local-data-manager"><summary>Privacy & local data</summary><div class="local-data-body"><p>Content and appearance stay in this browser profile. Other people using it may be able to open them. Full Journal text is excluded from scrapbook pages and selected-share export.</p><button data-action="export-data">Download raw local data</button><button class="danger" data-action="clear-all-data">Clear all local data</button></div></details></div><button class="return-home" data-route="home">Return home</button></section>`;
 }
 
 // ---- shared shell for lighter-touch routes ----------------------------------------
@@ -1455,6 +1477,67 @@ const HOME_TOUR_STEPS = [
 let homeTourOpen = false;
 let homeTourStep = 0;
 let homeNeedOpen = null;
+let homeTryItem = null;
+let homeQuiz = null;
+const HOME_TRY_ITEMS = [["headphones","Headphones"],["earplugs","Earplugs"],["stim","Fidget item"],["sunglasses","Sunglasses"]];
+const HOME_PLAN_DAYS = [["Monday","M","Library after school, then a quiet dinner."],["Tuesday","T","Quiet morning, appointment at 2, recovery time afterward."],["Wednesday","W","Group project: ask for the plan in writing."],["Thursday","T","Nothing scheduled. This is a rest day."],["Friday","F","One errand, then home."]];
+const HOME_JOURNAL_SAMPLES = [
+  { id: "a", text: "Loud hallway before first period. Put my headphones on and it actually helped." },
+  { id: "b", text: "Everything is noisy and my head feels full. Headphones again." },
+  { id: "c", text: "Quiet lunch. Tired but better after the noisy morning." },
+];
+const HOME_BOOK_LOOKS = [["linen","terracotta","Linen cover, terracotta","#b4543d"],["cloth","seaglass","Cloth cover, sea glass","#4f7f78"],["paper","plum","Paper cover, plum","#76566c"],["warm","ochre","Warm cover, ochre","#a8792c"],["minimal","ink","Minimal cover, ink","#304f55"],["dark","blue","Dark notebook, dusty blue","#5e768b"]];
+const HOME_BREATH_STEPS = [["Breathe in","in"],["Hold","hold-full"],["Breathe out","out"],["Hold","hold-empty"]];
+let homePlanDay = 1;
+let homeJournalDraft = "";
+let homeLookDraft = null;
+let homeBreathTimer = null;
+function homeJournalWordsInner(draft) {
+  const words = journalWordCounts([...HOME_JOURNAL_SAMPLES, { id: "you", text: draft || "" }]);
+  if (!words.length) return `<span class="hm-words-empty">Nothing has repeated yet. That’s normal.</span>`;
+  const max = words[0].count, min = words[words.length - 1].count;
+  return words.map((w, i) => { const t = max === min ? 1 : (w.count - min) / (max - min); return `<span class="journal-word" style="--jw-size:${Math.round(13 + t * 9)}px;--jw-opacity:${(0.6 + t * 0.4).toFixed(2)};--jw-rot:${(i % 2 ? 1 : -1) * (i % 3)}deg">${w.word}</span>`; }).join("");
+}
+function stopHomeBreath(){
+  clearTimeout(homeBreathTimer);homeBreathTimer=null;
+  const orb=document.querySelector(".hm-breath-orb");
+  if(orb){orb.dataset.phase="idle";orb.setAttribute("aria-pressed","false");orb.setAttribute("aria-label","Start a breathing visual");const label=orb.querySelector("[data-breath-label]");if(label)label.textContent="Tap to begin";}
+}
+function runHomeBreath(step=0,cycles=0){
+  const orb=document.querySelector(".hm-breath-orb");
+  if(!orb){homeBreathTimer=null;return;}
+  const label=orb.querySelector("[data-breath-label]");
+  if(step===0&&cycles>=2){stopHomeBreath();if(label)label.textContent="Done. Tap to go again";live.textContent="Breathing visual finished";return;}
+  const [text,phase]=HOME_BREATH_STEPS[step];
+  orb.dataset.phase=phase;if(label)label.textContent=text;
+  homeBreathTimer=setTimeout(()=>runHomeBreath((step+1)%4,step===3?cycles+1:cycles),4000);
+}
+function linkHomeHub(index){
+  const groups=[main.querySelectorAll(".home-book-tab"),main.querySelectorAll(".home-book-previews>.hm-peek-card"),main.querySelectorAll(".home-book-connectors path")];
+  groups.forEach(list=>list.forEach((el,i)=>el.classList.toggle("is-linked",i===index)));
+}
+function refreshHome(focusSelector){
+  stopHomeBreath();
+  main.innerHTML=home();
+  requestAnimationFrame(enhanceHomeConnectors);
+  if(focusSelector)main.querySelector(focusSelector)?.focus({preventScroll:true});
+}
+function homeQuizMarkup(){
+  const flows=globalThis.LuneuraHomeFlows;
+  if(!flows||!homeQuiz)return "";
+  const back=`<button class="home-need-back" data-home-quiz="exit">← All starting points</button>`;
+  if(homeQuiz.step>=flows.quiz.length){
+    const result=flows.recommend(homeQuiz.answers);
+    const action=(item,index,primary)=>`<button class="${primary?"is-primary":""}" data-route="${item.route}"><span>${String(index).padStart(2,"0")}</span><strong>${item.label}</strong><small>${item.detail}</small><b aria-hidden="true">→</b></button>`;
+    return `<div class="home-need-panel home-quiz" aria-live="polite">${back}<p class="home-quiz-step">A place to begin</p><h3 tabindex="-1" id="home-quiz-title">${result.primary.label}</h3><p>${result.why}</p><div class="home-need-actions">${action(result.primary,1,true)}${result.secondary?action(result.secondary,2,false):""}</div><p class="home-quiz-note">This is a suggestion, not an assessment. Nothing you picked was saved.</p><button class="text-action" data-home-quiz="restart">Start over</button></div>`;
+  }
+  const question=flows.quiz[homeQuiz.step];
+  return `<div class="home-need-panel home-quiz" aria-live="polite">${back}<p class="home-quiz-step">Question ${homeQuiz.step+1} of ${flows.quiz.length} · optional</p><h3 tabindex="-1" id="home-quiz-title">${question.question}</h3><div class="home-quiz-options">${question.options.map(option=>`<button data-home-quiz-answer="${option.id}">${option.label}</button>`).join("")}</div><div class="home-quiz-nav"><button class="text-action" data-home-quiz="skip">Skip this question</button>${homeQuiz.step>0?`<button class="text-action" data-home-quiz="back">← Back</button>`:""}</div></div>`;
+}
+function homeStoryMarkup(){
+  const story=STORIES[new Date().getDate()%STORIES.length],index=STORIES.indexOf(story),readTime=(story.by.split("·")[1]||"").trim();
+  return `<aside class="home-story" aria-labelledby="home-story-quote"><div class="home-story-meta"><p class="exp-kicker">Someone else’s words</p><span>Editorial composite story${readTime?` · ${escapeHTML(readTime)}`:""} · about ${escapeHTML(story.tag)}</span></div><blockquote id="home-story-quote">“${escapeHTML(story.quote)}”</blockquote><div class="home-story-actions"><button class="home-story-open" data-home-story="${index}">Read this letter →</button><button class="text-action" data-route="stories">More letters</button></div></aside>`;
+}
 function homeTourModal() {
   const step = HOME_TOUR_STEPS[homeTourStep];
   const last = homeTourStep === HOME_TOUR_STEPS.length - 1;
@@ -1495,6 +1578,44 @@ function home() {
     ? { example: false, text: planText, meta: "Your current plan · saved in this browser" }
     : { example: true, text: "Tuesday: quiet morning, appointment at 2, recovery time afterward.", meta: "Example planner, yours will appear here" };
   const activeNeed = homeFlows?.panel(homeNeedOpen);
+  const triedItem = KIT_ITEMS.find(item => item.id === homeTryItem);
+  const tryKitCard = `<div class="hm-peek-card hm-peek-kit hm-try-card">
+            <div class="hm-peek-head"><h3>Support kit</h3><span class="hm-peek-tag">Try it · nothing saved</span></div>
+            <p class="hm-try-hint">Tap a support to tuck it in.</p>
+            <div class="hm-try-chips">${HOME_TRY_ITEMS.map(([id, label]) => `<button class="hm-try-chip ${homeTryItem === id ? "is-in" : ""}" data-home-try="${id}" aria-pressed="${homeTryItem === id}">${homeTryItem === id ? "✓ " : ""}${label}</button>`).join("")}</div>
+            <div class="hm-try-result" aria-live="polite">${triedItem ? `<p><b>${escapeHTML(triedItem.name)}</b> might help when: ${escapeHTML(triedItem.when)}</p><button class="hm-try-link" data-route="coping">See the evidence and build my kit →</button>` : `<p class="hm-try-empty">Each one comes with what it is, when it helps, and when it might not.</p>`}</div>
+          </div>`;
+  const lookNow = homeLookDraft || { cover: bookSettings.cover, accent: bookSettings.accent };
+  const lookChanged = Boolean(homeLookDraft) && (homeLookDraft.cover !== bookSettings.cover || homeLookDraft.accent !== bookSettings.accent);
+  const stackCount = Math.min(8, entries.length + kit.length + (planText ? 1 : 0) + readJSON("luneura-v4-custom-flashcards", []).length + personalKnowledge().length);
+  const planDay = HOME_PLAN_DAYS[homePlanDay] || HOME_PLAN_DAYS[1];
+  const planTryCard = `<div class="hm-peek-card hm-peek-plan hm-try-card">
+            <div class="hm-peek-head"><h3>Planner</h3><span class="hm-peek-tag">Try it · nothing saved</span></div>
+            <div class="hm-day-row" role="group" aria-label="Pick a day to see its note">${HOME_PLAN_DAYS.map(([name, letter], i) => `<button class="hm-day ${i === homePlanDay ? "is-on" : ""}" data-home-plan-day="${i}" aria-pressed="${i === homePlanDay}" aria-label="${name}"><b>${letter}</b><i></i></button>`).join("")}</div>
+            <p class="hm-sticky" aria-live="polite"><b>${planDay[0]}:</b> ${escapeHTML(planDay[2])}</p>
+            <button class="hm-try-link" data-route="plan">Open the planner →</button>
+          </div>`;
+  const journalTryCard = `<div class="hm-peek-card hm-peek-journal hm-try-card">
+            <div class="hm-peek-head"><h3>Journal</h3><span class="hm-peek-tag">Try it · nothing saved</span></div>
+            <label class="hm-journal-try"><span>Add a line to three example entries and watch the words update.</span><textarea data-home-journal-demo maxlength="140" rows="2" placeholder="Start anywhere. Fragments count.">${escapeHTML(homeJournalDraft)}</textarea></label>
+            <div class="hm-words" role="group" aria-label="Words that come up often in the examples">${homeJournalWordsInner(homeJournalDraft)}</div>
+            <small>Words that repeat · not an interpretation</small>
+            <button class="hm-try-link" data-route="journal">Open a private Journal →</button>
+          </div>`;
+  const tryStrip = `<div class="home-book-tryrow" aria-label="Two more things to try">
+          <div class="hm-peek-card hm-peek-calm hm-try-card">
+            <div class="hm-peek-head"><h3>Calm reset</h3><span class="hm-peek-tag">Try it · nothing saved</span></div>
+            <button class="hm-breath-orb" data-home-breath data-phase="idle" aria-pressed="false" aria-label="Start a breathing visual"><span class="hm-breath-disc" aria-hidden="true"></span><span class="hm-breath-label" data-breath-label>Tap to begin</span></button>
+            <p class="hm-try-hint">In, hold, out, hold, about 4 seconds each. Stop any time.</p>
+            <button class="hm-try-link" data-route="reset">Open Calm reset →</button>
+          </div>
+          <div class="hm-peek-card hm-peek-words hm-try-card">
+            <div class="hm-peek-head"><h3>Words ready</h3><span class="hm-peek-tag">Try it · nothing saved</span></div>
+            <button class="hm-flipcard" data-home-flip aria-pressed="false" aria-label="Communication card. Tap to turn it over."><span class="hm-flip-inner"><span class="hm-flip-front"><small>Tap to turn over</small><strong>${escapeHTML(MESSAGE_TEMPLATES[1][0])}</strong></span><span class="hm-flip-back"><strong>${escapeHTML(MESSAGE_TEMPLATES[1][1])}</strong></span></span></button>
+            <div class="hm-flip-actions"><button class="hm-try-link" data-home-copy>Copy this sentence</button><button class="hm-try-link" data-route="communicate">Make my own →</button></div>
+          </div>
+        </div>`;
+  const looksMarkup = `<div class="home-book-looks" role="group" aria-label="Try a different look for your book"><span>Make it yours</span>${HOME_BOOK_LOOKS.map(([cover, accent, label, dot]) => `<button class="home-look ${lookNow.cover === cover && lookNow.accent === accent ? "is-on" : ""}" style="--dot:${dot}" data-home-look="${cover}:${accent}" aria-pressed="${lookNow.cover === cover && lookNow.accent === accent}" aria-label="${label}"></button>`).join("")}${lookChanged ? `<button class="home-look-keep" data-home-look-keep>Keep this look</button>` : ""}</div>`;
   let lastRoute = "";
   try { lastRoute = localStorage.getItem("luneura-v4-last-space") || ""; } catch {}
   const routeLabels = { journal:"Journal", coping:"Support kit", communicate:"Communication", plan:"Plan", assessment:"What feels familiar", understand:"Explore", research:"Evidence", reset:"Calm reset", soundscapes:"Soundscapes", stories:"Stories", resources:"Resources", parents:"Parents & supporters" };
@@ -1515,35 +1636,37 @@ function home() {
 
       <section class="home-scrapbook-hub" aria-labelledby="home-book-title">
         <div class="home-book-wrap">
-          <button class="home-book cover-${bookSettings.cover} accent-${bookSettings.accent} paper-${bookSettings.paper} type-${bookSettings.type} tape-${bookSettings.tape} bookmark-${bookSettings.bookmark}" data-route="profile" aria-label="Open My Luneura scrapbook">
+          <button class="home-book cover-${lookNow.cover} accent-${lookNow.accent} paper-${bookSettings.paper} type-${bookSettings.type} tape-${bookSettings.tape} bookmark-${bookSettings.bookmark}" data-route="profile" style="--stack:${stackCount}" aria-label="Open My Luneura scrapbook">
             <span class="home-book-rings" aria-hidden="true"></span>
             <span class="home-book-tape" aria-hidden="true"></span><span class="home-book-bookmark" aria-hidden="true"></span>
             <span class="home-book-title" id="home-book-title">${escapeHTML(bookSettings.title)}</span>
             <strong>${escapeHTML(bookSettings.subtitle)}</strong>
             <small>${entries.length} journal ${entries.length===1?"entry":"entries"} · ${kit.length} kit ${kit.length===1?"item":"items"}${planText?" · plan started":""}</small>
-            ${["Planner","Supports","Journal","More"].map((label,i)=>`<i class="home-book-tab" style="--tab-i:${i}">${label}</i>`).join("")}
+            ${[["Planner",Boolean(planText)||Object.values(plannerNotes()).some(list=>list.length),1],["Supports",kit.length>0,3],["Journal",entries.length>0,2],["More",false,0]].map(([label,filled,page],i)=>`<i class="home-book-tab ${filled?"is-filled":""}" data-book-page="${page}" style="--tab-i:${i}">${label}</i>`).join("")}
           </button>
           <button class="home-open-book" data-route="profile">Open My Luneura →</button>
+          ${looksMarkup}
         </div>
         <svg class="home-book-connectors" aria-hidden="true"></svg>
         <div class="home-book-previews" aria-label="A preview of what your scrapbook can contain">
-          <button class="hm-peek-card hm-peek-plan" data-route="plan">
+          ${plannerPeek.example ? planTryCard : `<button class="hm-peek-card hm-peek-plan" data-route="plan">
             <div class="hm-peek-head"><h3>Planner</h3>${plannerPeek.example ? `<span class="hm-peek-tag">Example preview</span>` : `<span class="hm-peek-tag is-yours">Your saved data</span>`}</div>
             <div class="hm-mini-calendar" aria-hidden="true"><b>M</b><b>T</b><b>W</b><b>T</b><b>F</b><i></i><i></i><i class="has-note"></i><i></i><i></i></div>
             <p>${escapeHTML(plannerPeek.text.slice(0, 92))}${plannerPeek.text.length>92?"…":""}</p>
-            ${plannerPeek.example ? "" : `<small>${plannerPeek.meta}</small>`}
-          </button>
-          <button class="hm-peek-card hm-peek-kit" data-route="coping">
-            <div class="hm-peek-head"><h3>Support kit</h3>${kitPeek.example ? `<span class="hm-peek-tag">Example preview</span>` : `<span class="hm-peek-tag is-yours">Your saved data</span>`}</div>
+            <small>${plannerPeek.meta}</small>
+          </button>`}
+          ${kitPeek.example ? tryKitCard : `<button class="hm-peek-card hm-peek-kit" data-route="coping">
+            <div class="hm-peek-head"><h3>Support kit</h3><span class="hm-peek-tag is-yours">Your saved data</span></div>
             <ul>${kitPeek.items.map(name => `<li>${escapeHTML(name)}</li>`).join("")}</ul>
-            ${kitPeek.example ? "" : `<small>${kitPeek.meta}</small>`}
-          </button>
-          <button class="hm-peek-card hm-peek-journal" data-route="journal">
+            <small>${kitPeek.meta}</small>
+          </button>`}
+          ${journalPeek.example ? journalTryCard : `<button class="hm-peek-card hm-peek-journal" data-route="journal">
             <div class="hm-peek-head"><h3>Journal</h3>${journalPeek.example ? `<span class="hm-peek-tag">Example preview</span>` : `<span class="hm-peek-tag is-yours">Your saved data</span>`}</div>
             <p>${escapeHTML(journalPeek.text.slice(0, 100))}${journalPeek.text.length > 100 ? "…" : ""}</p>
-            ${journalPeek.example ? "" : `<small>${journalPeek.meta}</small>`}
-          </button>
+            <small>${journalPeek.meta}</small>
+          </button>`}
         </div>
+        ${tryStrip}
       </section>
 
       <section class="home-need-first" aria-labelledby="home-need-title">
@@ -1551,15 +1674,17 @@ function home() {
           <div><p class="exp-kicker">Start with what you need</p><h2 id="home-need-title">What would help right now?</h2></div>
           <span>Pick one. You do not need to use everything.</span>
         </header>
-        ${activeNeed ? `<div class="home-need-panel" aria-live="polite">
+        ${homeQuiz ? homeQuizMarkup() : activeNeed ? `<div class="home-need-panel" aria-live="polite">
           <button class="home-need-back" data-home-need-back>← All starting points</button>
           <h3 tabindex="-1" id="home-need-panel-title">${activeNeed.title}</h3>
           <p>${activeNeed.note}</p>
           <div class="home-need-actions">${activeNeed.actions.map((action, index) => `<button class="${action.primary ? "is-primary" : ""}" ${action.route ? `data-route="${action.route}"` : "data-home-explore"}${action.seedMessage ? ` data-seed-message="${escapeHTML(action.seedMessage)}"` : ""}>
             <span>${String(index + 1).padStart(2,"0")}</span><strong>${action.label}</strong>${action.detail ? `<small>${action.detail}</small>` : ""}${action.development ? `<em>In development</em>` : ""}<b aria-hidden="true">→</b>
           </button>`).join("")}</div>
-        </div>` : `<div class="home-need-choices">${(homeFlows?.choices || []).map((choice, index) => `<button data-home-need="${choice.id}"><span>${String(index + 1).padStart(2,"0")}</span><strong>${choice.label}</strong><small>${choice.note}</small><b aria-hidden="true">→</b></button>`).join("")}</div>`}
+        </div>` : `<div class="home-need-choices">${(homeFlows?.choices || []).map((choice, index) => `<button data-home-need="${choice.id}"><span>${String(index + 1).padStart(2,"0")}</span><strong>${choice.label}</strong><small>${choice.note}</small><b aria-hidden="true">→</b></button>`).join("")}</div><button class="home-quiz-link" data-home-quiz="start"><strong>Not sure where to start?</strong><span>Answer 3 short questions · optional · nothing is saved</span><b aria-hidden="true">→</b></button>`}
       </section>
+
+      ${homeStoryMarkup()}
 
       ${hasPersonalData || routeLabels[lastRoute] ? `<aside class="home-returning" aria-label="Continue in Luneura"><div><span>Welcome back</span><strong>Your things are still here.</strong></div>${hasPersonalData ? `<button data-route="profile">Open My Luneura →</button>` : ""}${routeLabels[lastRoute] ? `<button data-route="${lastRoute}">Continue ${routeLabels[lastRoute]} →</button>` : ""}</aside>` : ""}
 
@@ -1677,7 +1802,29 @@ function booksGuide(){
 }
 
 // ---- Nav hub pages: a few clear options per category, not a floating menu -----
-function navHub(kicker, title, lede, options){
+// One real illustration per hub (unDraw, recolored to the hub's accent), with the
+// figure itself drawn using small props (headphones, a kit box, a chat bubble...)
+// tied to that hub's sub-pages, baked directly into the saved SVG file.
+// Clickable spots on each hub illustration: [route, x, y, w, h] in the SVG's own viewBox units.
+const HUB_SPOTS = {
+  support:{vb:[853.56,645.78],spots:[["soundscapes",640,395,100,100],["coping",728,580,54,54,"bottom"],["communicate",248,120,74,54],["reset",140,150,225,160,"bottom"]]},
+  reflect:{vb:[960,618.36],spots:[["guide",876,108,74,68],["journal",20,0,430,580],["assessment",776,124,190,478,"bottom"]]},
+  understand:{vb:[844.16,800],spots:[["understand",118,198,80,80],["research",362,120,60,60],["stories",780,38,60,50]]},
+  organize:{vb:[960,531.94],spots:[["resources",832,82,102,106],["parents",844,386,106,78],["plan",160,128,345,290]]},
+};
+function hubScene(key,options){
+  const cfg=HUB_SPOTS[key]; if(!cfg)return "";
+  const [vw,vh]=cfg.vb;
+  const spots=[...cfg.spots].sort((a,b)=>b[3]*b[4]-a[3]*a[4]).map(([route,x,y,w,h,tag])=>{
+    const opt=options.find(o=>o[0]===route); if(!opt)return "";
+    const cx=(x+w/2)/vw*100, cy=(y+h/2)/vh*100;
+    const side=cx>62?"pop-right":cx<38?"pop-left":"";
+    const vert=cy<28?"pop-below":"";
+    return `<button type="button" class="hub-spot ${side} ${vert}${tag==="bottom"?" tag-bottom":""}" data-route="${route}" style="left:${x/vw*100}%;top:${y/vh*100}%;width:${w/vw*100}%;height:${h/vh*100}%" aria-label="${opt[1]}: ${opt[2]}"><span class="hub-spot-tag" aria-hidden="true">${opt[1]}</span><span class="hub-spot-pop" role="presentation"><b>${opt[1]}</b><small>${opt[2]}</small><em>Open &rarr;</em></span></button>`;
+  }).join("");
+  return `<figure class="nav-hub-scene"><div class="nav-hub-scene-frame"><img src="illustrations/${key}.svg?v=11" alt="" />${spots}</div><figcaption>Tap the highlighted items to jump in.</figcaption></figure>`;
+}
+function navHub(kicker, title, lede, options, sceneKey){
   return `<section class="scene nav-hub-experience" aria-labelledby="nav-hub-h">
     <header class="exp-head">
       <p class="exp-kicker">${kicker}</p>
@@ -1688,15 +1835,104 @@ function navHub(kicker, title, lede, options){
       ${options.map(([route,name,note],i)=>`<button data-route="${route}"><span>${String(i+1).padStart(2,"0")}</span><strong>${name}</strong><small>${note}</small><b>→</b></button>`).join("")}
     </div>
     <button class="return-home" data-route="home">Return home</button>
+    ${sceneKey?hubScene(sceneKey,options):""}
   </section>`;
 }
-function reflectHub(){ return navHub("Check In","Notice what's going on, in your own words","Three ways to slow down and pay attention to yourself. Pick whichever fits right now.",[["journal","Journal","Write privately"],["assessment","What feels familiar","A light check-in, not a diagnosis"],["guide","Talk it through","A simple chat helper"]]); }
-function supportHub(){ return navHub("Get support","Something to help right now","Different kinds of support for different moments.",[["coping","Support kit","Things that actually help"],["reset","Calm reset","Step back, one small step"],["communicate","Communicate","Words ready when you need them"],["soundscapes","Soundscapes","Optional sound for studying or resting"]]); }
-function understandHub(){ return navHub("Learn","Learn how this actually works","Plain explanations, real research, and other people's words.",[["understand","Explore","Plain-language topics"],["research","Evidence","Cited research, not guesses"],["stories","Stories","First-person perspectives"]]); }
-function organizeHub(){ return navHub("Plan","Get your bearings","Sort what's on your plate, or find outside support.",[["plan","Plan","Now, Later, Not Today"],["resources","Resources","Outside organizations & support"],["parents","Parents & supporters","For the people around you"]]); }
+function reflectHub(){ return navHub("Check In","Notice what's going on, in your own words","Three ways to slow down and pay attention to yourself. Pick whichever fits right now.",[["journal","Journal","Write privately"],["assessment","What feels familiar","A light check-in, not a diagnosis"],["guide","Talk it through","A simple chat helper"]],"reflect"); }
+function supportHub(){ return navHub("Get support","Something to help right now","Different kinds of support for different moments.",[["coping","Support kit","Things that actually help"],["reset","Calm reset","Step back, one small step"],["communicate","Communicate","Words ready when you need them"],["lab","Coping Skills Lab","Gentle 3D activities, with a simple view"],["soundscapes","Soundscapes","Optional sound for studying or resting"]],"support"); }
+function understandHub(){ return navHub("Learn","Learn how this actually works","Plain explanations, real research, and other people's words.",[["understand","Explore","Plain-language topics"],["research","Evidence","Cited research, not guesses"],["stories","Stories","First-person perspectives"]],"understand"); }
+function organizeHub(){ return navHub("Plan","Get your bearings","Sort what's on your plate, or find outside support.",[["plan","Plan","Now, Later, Not Today"],["resources","Resources","Outside organizations & support"],["parents","Parents & supporters","For the people around you"]],"organize"); }
 
-const routes = { home, checkin, coping: kitScene, reset, journal: journalScene, soundscapes: soundscapesScene, communicate, plan, understand, stories, profile, parents, assessment, research: researchScene, resources, schoolguide: schoolGuide, books: booksGuide, guide, trust, reflecthub: reflectHub, supporthub: supportHub, understandhub: understandHub, organizehub: organizeHub };
+const routes = { home, checkin, coping: kitScene, reset, journal: journalScene, soundscapes: soundscapesScene, communicate, plan, understand, stories, profile, parents, assessment, research: researchScene, resources, schoolguide: schoolGuide, books: booksGuide, guide, trust, reflecthub: reflectHub, supporthub: supportHub, understandhub: understandHub, organizehub: organizeHub, scrapbook3d: scrapbook3dScene, lab: labScene };
 let currentRoute = "home";
+
+// ---- My Luneura 3D scrapbook (prototype) -----------------------------------------
+// Local-only view over the same intentional keeps; journal text is never included.
+let scrapbook3dDispose = null;
+// Sections for the 3D book, built from the same intentional keeps as the 2D scrapbook
+// (scrapbookCandidates + the current plan). Journal entries are never included, only
+// separate journal keepsakes. Items carry the route of the activity they came from.
+function scrapbook3dData(){
+  const all = scrapbookCandidates();
+  const learnedRoute = x => x.source === "Research" ? ["research","Research"] : x.source === "Resource" ? ["resources","Resources"] : x.source === "Editorial story" ? ["stories","Stories"] : ["research","Research"];
+  const defs = [
+    ["noticed","Things I noticed","assessment","Notice patterns","Nothing kept here yet. Explore experiences gently and keep what feels true."],
+    ["support","What helps","coping","Support kit","Nothing kept here yet. Try a support, then keep what you learn."],
+    ["words","Words I saved","communicate","Communicate","Nothing kept here yet. Make a card for asking, pausing or explaining."],
+    ["learned","Things I learned","research","Research","Nothing kept here yet. Saved research, resources and stories gather here."],
+    ["journal","Journal keepsakes","journal","Journal","Nothing kept here yet. Only a separate note you choose to keep appears, never a full entry."]
+  ];
+  const sections = defs.map(([type,title,route,space,empty]) => ({
+    id:type,title,route,space,empty,
+    items: all.filter(x=>x.type===type).map(x=>{
+      const [r,sp] = type==="learned" ? learnedRoute(x) : [route,space];
+      return {id:x.id,title:x.title||"",text:x.text||"",note:x.note||"",source:x.source||"",route:r,space:sp};
+    })
+  }));
+  const plan = localStorage.getItem("luneura-v4-plan") || "";
+  sections.push({id:"trying",title:"What I'm trying",route:"plan",space:"Plan",empty:"Nothing kept here yet. Choose one gentle next step in Plan.",
+    items: plan ? [{id:"plan",title:"My current focus",text:plan,note:"",source:"Plan",route:"plan",space:"Plan"}] : []});
+  return sections;
+}
+function scrapbook3dScene(){
+  const sections = scrapbook3dData();
+  const list = sections.some(sec=>sec.items.length)
+    ? sections.filter(sec=>sec.items.length).map(sec=>`<h3>${escapeHTML(sec.title)}</h3><ul class="sb3d-list">${sec.items.map(x=>`<li><b>${escapeHTML(x.title||"Something I kept")}</b> <small>${escapeHTML(x.source)}</small><p>${escapeHTML(x.text)}</p>${x.note?`<p><i>My note: ${escapeHTML(x.note)}</i></p>`:""}<button class="text-action" data-route="${x.route}">Open in ${escapeHTML(x.space)}</button></li>`).join("")}</ul>`).join("")
+    : `<p class="sb3d-empty">Nothing kept yet. Keep something in any space and it will appear here.</p>`;
+  return `<section class="scene sb3d-scene" aria-labelledby="sb3d-h"><header class="exp-head"><p class="exp-kicker">My Luneura · 3D</p><h1 id="sb3d-h">Your book, in 3D</h1><p class="exp-lede">The same things you chose to keep, on the pages of a notebook. Your private Journal is never shown here, and everything stays on this device.</p></header>
+  <div class="sb3d" id="sb3d" aria-busy="true"><p class="sb3d-loading">Preparing your book…</p></div>
+  <details class="sb3d-text"><summary>Everything you kept, as a plain list</summary>${list}</details>
+  <button class="text-action" data-route="profile">← Back to the regular My Luneura</button></section>`;
+}
+function startScrapbook3d(){
+  const el = main.querySelector("#sb3d");
+  if (!el) return;
+  const fail = () => { el.removeAttribute("aria-busy"); el.innerHTML = `<p class="sb3d-fallback">The 3D book couldn't start here, so it isn't shown. Everything you kept is in the list below, and the regular My Luneura book works as always.</p>`; main.querySelector(".sb3d-text")?.setAttribute("open",""); };
+  import("./scrapbook3d.js?v=6").then(mod=>{
+    if (currentRoute !== "scrapbook3d" || !main.contains(el)) return;
+    const s = scrapbookSettings();
+    el.removeAttribute("aria-busy");
+    scrapbook3dDispose = mod.mount(el, {sections: scrapbook3dData(), settings: s}, {
+      modelUrl: "assets/3d/scrapbook-book.glb",
+      onNavigate: route => render(route),
+      onSetting: (key, value) => { const cur = scrapbookSettings(); cur[key] = value; writeJSON("luneura-v4-scrapbook-settings", cur); },
+      onFallback: () => main.querySelector(".sb3d-text")?.setAttribute("open", "")
+    });
+  }).catch(fail);
+}
+// ---- Coping Skills Lab (3D + simple view; see lab/ and docs-coping-lab.md) --------------------------------
+// The lab only touches existing data through LAB_STRATEGY, and only after an explicit click: it adds the
+// activity to the Support Kit, records an optional outcome note, or keeps a reference in My Luneura. Garden
+// arrangements and written cards live in the lab's own keys and are never copied into those stores.
+let labDispose = null, labInitial = "room";
+const LAB_OUTCOMES = { yes: "Worked well", little: "Helped a little", unsure: "Not sure yet", no: "Did not help" };
+const LAB_STRATEGY = {
+  getStatus(id) { const rec = kitRecords()[id] || {}; return { inKit: kitState().includes(id), outcome: rec.outcome || "", kept: isKnowledgeKept("support", id) }; },
+  addToKit(id) { const kit = kitState(); if (!kit.includes(id)) writeJSON("luneura-v4-kit-items", [...kit, id]); },
+  removeFromKit(id) { writeJSON("luneura-v4-kit-items", kitState().filter(x => x !== id)); },
+  setOutcome(id, outcome) { const records = kitRecords(), rec = Object.assign({ contexts: [], outcome: "", note: "" }, records[id] || {}); rec.outcome = outcome; records[id] = rec; writeJSON("luneura-v4-kit-records", records); },
+  keep(id) {
+    const item = KIT_ITEMS.find(entry => entry.id === id), record = Object.assign({ contexts: [], outcome: "", note: "" }, kitRecords()[id] || {});
+    keepKnowledge({ type: "support", sourceId: id, title: item?.name || id, body: `${LAB_OUTCOMES[record.outcome] || "Still trying"}${record.contexts.length ? ` · ${record.contexts.join(", ")}` : ""}`, detail: record.note || "", sourceRoute: "coping", label: "What helps me" });
+  },
+};
+function labScene() {
+  return `<section class="scene lab-scene" aria-labelledby="lab-h"><header class="exp-head"><p class="exp-kicker">Get support · Try something gentle</p><h1 id="lab-h">Coping Skills Lab</h1><p class="exp-lede">A small studio of optional activities. Pick one, skip any, and stop whenever you like. Nothing is scored or timed, and nothing is saved unless you choose it. These are things some people find calming, not treatment.</p></header>
+  <div id="lab-root" aria-busy="true"><p class="lab-loading">Setting up the lab…</p></div>
+  <p class="lab-foot">Private by design: everything stays in this browser. Nothing is sent anywhere.</p>
+  <div class="lab-links"><button class="text-action" data-route="coping">Open my Support Kit</button> <button class="text-action" data-route="supporthub">← Back to Get support</button></div></section>`;
+}
+function startLab() {
+  const el = main.querySelector("#lab-root");
+  if (!el) return;
+  const start = labInitial; labInitial = "room";
+  const fail = () => { el.removeAttribute("aria-busy"); el.innerHTML = `<p class="lab-notice">The lab couldn't start here. Your Support Kit and the Calm reset work as always.</p><p><button class="text-action" data-route="reset">Go to Calm reset</button></p>`; };
+  import("./lab/lab.js?v=1").then(mod => {
+    if (currentRoute !== "lab" || !main.contains(el)) return;
+    el.removeAttribute("aria-busy");
+    labDispose = mod.mount(el, { modelUrl: "assets/3d/coping-lab.glb", strategyApi: LAB_STRATEGY, initial: start });
+  }).catch(err => { console.warn("Coping Skills Lab failed to load", err); fail(); });
+}
 let resetStep = 0;
 
 function enhanceScrapbook(){
@@ -1743,6 +1979,16 @@ function enhanceHomeConnectors(){
   });
   svg.innerHTML=paths.map(d=>`<path d="${d}"/>`).join("");
 }
+function homeHubIndex(target){
+  const tab=target.closest?.(".home-book-tab"),card=target.closest?.(".home-book-previews>.hm-peek-card");
+  if(tab)return [...main.querySelectorAll(".home-book-tab")].indexOf(tab);
+  if(card)return [...main.querySelectorAll(".home-book-previews>.hm-peek-card")].indexOf(card);
+  return -1;
+}
+document.addEventListener("pointerover",event=>{if(currentRoute==="home")linkHomeHub(homeHubIndex(event.target));});
+document.addEventListener("pointerout",event=>{if(currentRoute==="home"&&!event.relatedTarget)linkHomeHub(-1);});
+document.addEventListener("focusin",event=>{if(currentRoute==="home")linkHomeHub(homeHubIndex(event.target));});
+document.addEventListener("focusout",()=>{if(currentRoute==="home")linkHomeHub(-1);});
 let homeConnectorResizeTimer=null;
 window.addEventListener("resize",()=>{
   if(currentRoute!=="home")return;
@@ -1766,6 +2012,9 @@ document.addEventListener("keydown",event=>{
 });
 
 function render(route, announce = true) {
+  stopHomeBreath();
+  if (scrapbook3dDispose) { scrapbook3dDispose(); scrapbook3dDispose = null; }
+  if (labDispose) { labDispose(); labDispose = null; }
   if (currentRoute === "reset" && route !== "reset" && breathingTimer) clearTimeout(breathingTimer);
   currentRoute = routes[route] ? route : "home";
   document.body.dataset.currentRoute = currentRoute;
@@ -1776,6 +2025,11 @@ function render(route, announce = true) {
   if (currentRoute !== "stories") storyOpen = null;
   if (currentRoute === "home") {
     homeNeedOpen = null;
+    homeQuiz = null;
+    homeTryItem = null;
+    homePlanDay = 1;
+    homeJournalDraft = "";
+    homeLookDraft = null;
   } else {
     try { localStorage.setItem("luneura-v4-last-space", currentRoute); } catch {}
   }
@@ -1785,6 +2039,8 @@ function render(route, announce = true) {
   applyLanguage();
   if(currentRoute==="schoolguide"||currentRoute==="books") window.scrollTo({top:0,behavior:"auto"});
   if(currentRoute==="profile")enhanceScrapbook();
+  if(currentRoute==="scrapbook3d")startScrapbook3d();
+  if(currentRoute==="lab")startLab();
   if(currentRoute==="home"){requestAnimationFrame(enhanceHomeConnectors);setTimeout(enhanceHomeConnectors,300);}
   if (!document.documentElement.classList.contains("reduce-motion")) {
     main.animate([{ opacity: .3, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }], { duration: 420, easing: "cubic-bezier(.2,.75,.2,1)" });
@@ -1833,8 +2089,55 @@ document.addEventListener("click", event => {
   const guideStarter=event.target.closest("[data-guide-starter]");
   if(guideStarter){sendGuideMessage(guideStarter.dataset.guideStarter);return;}
   if(event.target.closest("[data-home-all-spaces]")){placesPanel.hidden=false;placesButton?.setAttribute("aria-expanded","true");placesPanel.querySelector("button")?.focus();return;}
+  const bookTab = event.target.closest(".home-book-tab[data-book-page]");
+  if(bookTab){profileBookPage=Number(bookTab.dataset.bookPage);render("profile");return;}
+  const homePlanDayButton = event.target.closest("[data-home-plan-day]");
+  if(homePlanDayButton){homePlanDay=Number(homePlanDayButton.dataset.homePlanDay);refreshHome(`[data-home-plan-day="${homePlanDay}"]`);return;}
+  if(event.target.closest("[data-home-breath]")){
+    if(homeBreathTimer){stopHomeBreath();live.textContent="Breathing visual stopped";return;}
+    const orb=document.querySelector(".hm-breath-orb");
+    orb?.setAttribute("aria-pressed","true");orb?.setAttribute("aria-label","Stop the breathing visual");
+    live.textContent="Breathing visual started. Tap again to stop.";
+    runHomeBreath();return;
+  }
+  const homeFlip = event.target.closest("[data-home-flip]");
+  if(homeFlip){const flipped=homeFlip.classList.toggle("is-flipped");homeFlip.setAttribute("aria-pressed",String(flipped));homeFlip.setAttribute("aria-label",flipped?"Communication card, showing the full sentence. Tap to turn it back.":"Communication card. Tap to turn it over.");return;}
+  const homeCopy = event.target.closest("[data-home-copy]");
+  if(homeCopy){
+    const original=homeCopy.textContent;
+    navigator.clipboard?.writeText(MESSAGE_TEMPLATES[1][1]).then(()=>{homeCopy.textContent="Copied ✓";live.textContent="Sentence copied";setTimeout(()=>{homeCopy.textContent=original;},1600);}).catch(()=>{live.textContent="Copying isn’t available in this browser";});
+    return;
+  }
+  const homeLook = event.target.closest("[data-home-look]");
+  if(homeLook){const [cover,accent]=homeLook.dataset.homeLook.split(":");homeLookDraft={cover,accent};refreshHome(`[data-home-look="${homeLook.dataset.homeLook}"]`);live.textContent=`Previewing ${homeLook.getAttribute("aria-label")}`;return;}
+  if(event.target.closest("[data-home-look-keep]")&&homeLookDraft){const settings=scrapbookSettings();settings.cover=homeLookDraft.cover;settings.accent=homeLookDraft.accent;writeJSON("luneura-v4-scrapbook-settings",settings);homeLookDraft=null;refreshHome("[data-home-look].is-on");live.textContent="Look saved to My Luneura";return;}
+  const homeTry = event.target.closest("[data-home-try]");
+  if(homeTry){homeTryItem=homeTryItem===homeTry.dataset.homeTry?null:homeTry.dataset.homeTry;refreshHome(`[data-home-try="${homeTry.dataset.homeTry}"]`);return;}
+  const homeStory = event.target.closest("[data-home-story]");
+  if(homeStory){storyOpen=Number(homeStory.dataset.homeStory);render("stories");main.querySelector(".story-reading")?.scrollIntoView({block:"start"});return;}
+  const homeQuizButton = event.target.closest("[data-home-quiz]");
+  if(homeQuizButton){
+    const action=homeQuizButton.dataset.homeQuiz;
+    if(action==="start"){homeNeedOpen=null;homeQuiz={step:0,answers:[]};}
+    else if(action==="exit"){homeQuiz=null;}
+    else if(action==="restart"){homeQuiz={step:0,answers:[]};}
+    else if(action==="skip"&&homeQuiz){homeQuiz={step:homeQuiz.step+1,answers:[...homeQuiz.answers,null]};}
+    else if(action==="back"&&homeQuiz&&homeQuiz.step>0){homeQuiz={step:homeQuiz.step-1,answers:homeQuiz.answers.slice(0,-1)};}
+    refreshHome(homeQuiz?"#home-quiz-title":"#home-need-title");
+    live.textContent=homeQuiz?(homeQuiz.step>=3?"A suggestion is ready":`Question ${homeQuiz.step+1} of 3`):"All starting points are shown";
+    return;
+  }
+  const homeQuizAnswer = event.target.closest("[data-home-quiz-answer]");
+  if(homeQuizAnswer&&homeQuiz){
+    const flows=globalThis.LuneuraHomeFlows,id=homeQuizAnswer.dataset.homeQuizAnswer;
+    if(!flows?.validQuizAnswer(homeQuiz.step,id))return;
+    homeQuiz={step:homeQuiz.step+1,answers:[...homeQuiz.answers,id]};
+    refreshHome("#home-quiz-title");
+    live.textContent=homeQuiz.step>=3?"A suggestion is ready":`Question ${homeQuiz.step+1} of 3`;
+    return;
+  }
   const homeNeed = event.target.closest("[data-home-need]");
-  if(homeNeed){homeNeedOpen=homeNeed.dataset.homeNeed;main.innerHTML=home();main.querySelector("#home-need-panel-title")?.focus({preventScroll:true});live.textContent="A smaller set of choices is open";return;}
+  if(homeNeed){homeNeedOpen=homeNeed.dataset.homeNeed;homeQuiz=null;main.innerHTML=home();main.querySelector("#home-need-panel-title")?.focus({preventScroll:true});live.textContent="A smaller set of choices is open";return;}
   if(event.target.closest("[data-home-need-back]")){homeNeedOpen=null;main.innerHTML=home();main.querySelector("#home-need-title")?.focus({preventScroll:true});live.textContent="All starting points are shown";return;}
   if(event.target.closest("[data-home-explore]")){placesPanel.hidden=false;placesButton?.setAttribute("aria-expanded","true");placesPanel.querySelector("button")?.focus();live.textContent="All Luneura spaces are open";return;}
   if (event.target.closest("#places-button")) {
@@ -2048,6 +2351,8 @@ document.addEventListener("click", event => {
   if(addSticker&&activeEntryId){const entries=journalEntries();const entry=entries.find(e=>e.id===activeEntryId);if(entry){entry.stickers=entry.stickers||[];const offset=(entry.stickers.length%5)*7;entry.stickers.push({id:`s${Date.now()}`,kind:addSticker.dataset.addJournalSticker,x:68-offset,y:22+offset,rotation:(entry.stickers.length%2?5:-5)});writeJournalEntries(entries);main.innerHTML=journalScene();live.textContent="Sticker added. Drag it anywhere on the page.";}return;}
 
   // ---- coping kit ----
+  const labOpen = event.target.closest("[data-lab-open]");
+  if (labOpen) { labInitial = labOpen.dataset.labOpen; render("lab"); return; }
   const inspect = event.target.closest("[data-inspect]");
   if (inspect) {
     inspectedItem = inspect.dataset.inspect;
@@ -2319,7 +2624,8 @@ document.addEventListener("click", event => {
   if (topic) {
     understandOpen = Number(topic.dataset.understand);
     main.innerHTML = understand();
-    document.querySelector(`[data-understand="${understandOpen}"]`)?.focus({ preventScroll: true });
+    document.querySelector(`.explore-tab[data-understand="${understandOpen}"]`)?.focus({ preventScroll: true });
+    document.querySelector("#understand-result")?.scrollIntoView({ block: "nearest" });
     return;
   }
 
@@ -2450,6 +2756,12 @@ document.addEventListener("drop", event => {
 });
 
 document.addEventListener("input", event => {
+  if (event.target.matches?.("[data-home-journal-demo]")) {
+    homeJournalDraft = event.target.value;
+    const words = document.querySelector(".hm-words");
+    if (words) words.innerHTML = homeJournalWordsInner(homeJournalDraft);
+    return;
+  }
   if (event.target.id === "soundscape-search") {
     soundscapeQuery = event.target.value;
     main.innerHTML = soundscapesScene();
