@@ -73,3 +73,37 @@ test("supported browsers are stated, and old browsers and missing JavaScript are
   assert.match(app, /CSS\.supports\("color: color-mix\(in srgb, red, blue\)"\)/);
   assert.match(html, /<noscript>/);
 });
+
+test("the main menu, footer and audience row are real links you can open in a new tab", () => {
+  for (const route of ["reflecthub", "supporthub", "understandhub", "organizehub", "profile", "resources", "trust"]) {
+    assert.match(html, new RegExp(`<a [^>]*href="#${route}" data-route="${route}"`), `header link for ${route}`);
+  }
+  for (const route of ["privacy", "terms", "accessibility", "research"]) {
+    assert.match(html, new RegExp(`<a href="#${route}" data-route="${route}">`), `footer link for ${route}`);
+  }
+  assert.match(html, /<a class="brand" href="#home"/);
+  for (const route of ["parents", "teachers", "clinicians"]) {
+    assert.match(app, new RegExp(`<a href="#${route}" data-route="${route}">`), `audience link for ${route}`);
+  }
+});
+
+test("links go to the page normally, but Ctrl, Cmd, Shift and middle click open a new tab", () => {
+  assert.match(app, /if \(routeButton\.tagName === "A"\) event\.preventDefault\(\);/);
+  assert.match(app, /event\.ctrlKey \|\| event\.metaKey \|\| event\.shiftKey/);
+  assert.match(app, /document\.addEventListener\("auxclick"/);
+});
+
+test("other buttons that go to a page are announced as links, and the current page is marked", () => {
+  assert.match(app, /button\[data-route\]:not\(\[role\]\)/);
+  assert.match(app, /setAttribute\("aria-current", "page"\)/);
+});
+
+test("the home page headings stay in order", () => {
+  assert.match(app, /<h2 class="visually-hidden">What your scrapbook can hold<\/h2>/);
+});
+
+test("the link menu keeps its phone layout: centered labels, Trust hidden in the header, audience row after the hero", () => {
+  assert.match(css, /\.site-header nav a \{ display: block; text-align: center; \}/);
+  assert.match(css, /@media \(max-width: 900px\) \{ \.site-header a\.nav-trust-link \{ display: none; \} \}/);
+  assert.match(css, /@media \(max-width: 1100px\) \{ \.home-audiences \{ order: 3; \} \}/);
+});

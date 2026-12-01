@@ -1620,6 +1620,7 @@ function home() {
       </div>
 
       <section class="home-scrapbook-hub" aria-labelledby="home-book-title">
+        <h2 class="visually-hidden">What your scrapbook can hold</h2>
         <div class="home-book-wrap">
           <button class="home-book cover-${lookNow.cover} accent-${lookNow.accent} paper-${bookSettings.paper} type-${bookSettings.type} tape-${bookSettings.tape} bookmark-${bookSettings.bookmark}" data-route="profile" style="--stack:${stackCount}" aria-label="Open My Luneura scrapbook">
             <span class="home-book-rings" aria-hidden="true"></span>
@@ -1672,9 +1673,9 @@ function home() {
         <h2 id="home-aud-h">Supporting someone else?</h2>
         <p>Luneura is built for autistic girls and women. These pages are for the people around them.</p>
         <div>
-          <button data-route="parents"><strong>Parents &amp; supporters</strong><small>Listening, planning together, and school supports.</small></button>
-          <button data-route="teachers"><strong>Teachers &amp; schools</strong><small>Practical classroom starting points.</small></button>
-          <button data-route="clinicians"><strong>Clinicians &amp; professionals</strong><small>What it is, what it is not, and how it is reviewed.</small></button>
+          <a href="#parents" data-route="parents"><strong>Parents &amp; supporters</strong><small>Listening, planning together, and school supports.</small></a>
+          <a href="#teachers" data-route="teachers"><strong>Teachers &amp; schools</strong><small>Practical classroom starting points.</small></a>
+          <a href="#clinicians" data-route="clinicians"><strong>Clinicians &amp; professionals</strong><small>What it is, what it is not, and how it is reviewed.</small></a>
         </div>
       </section>
 
@@ -2125,7 +2126,7 @@ function render(route, announce = true) {
     placesButton?.setAttribute("aria-expanded", "false");
   }
   document.querySelectorAll("[data-route]").forEach(button => {
-    if (button.closest("nav")) button.toggleAttribute("aria-current", button.dataset.route === currentRoute);
+    if (button.closest("nav")) { if (button.dataset.route === currentRoute) button.setAttribute("aria-current", "page"); else button.removeAttribute("aria-current"); }
   });
   if (announce) {
     live.textContent = `${PAGE_TITLES[currentRoute] || currentRoute} opened`;
@@ -2222,6 +2223,13 @@ document.addEventListener("click", event => {
   }
   const routeButton = event.target.closest("[data-route]");
   if (routeButton) {
+    // Ctrl, Cmd or Shift opens the page in a new tab or window, like a normal link.
+    if (event.ctrlKey || event.metaKey || event.shiftKey) {
+      if (routeButton.tagName === "A") return;
+      window.open(`${location.pathname}${location.search}#${routeButton.dataset.route}`, "_blank", "noopener");
+      return;
+    }
+    if (routeButton.tagName === "A") event.preventDefault();
     if(routeButton.dataset.seedResearch) pendingResearchQuery=routeButton.dataset.seedResearch;
     if(routeButton.dataset.seedMessage) storageSet("luneura-v4-communicate-draft",routeButton.dataset.seedMessage);
     return render(routeButton.dataset.route);
@@ -2999,6 +3007,21 @@ document.querySelectorAll("[data-customize]").forEach(button => button.addEventL
 
 applyAppearance();
 applyLanguage();
+
+// Pages are reached by "buttons" in many templates. Tell assistive technology they go to a
+// page, and let a middle click open the page in a new tab.
+function markRouteButtons() {
+  document.querySelectorAll("button[data-route]:not([role])").forEach(button => button.setAttribute("role", "link"));
+}
+markRouteButtons();
+new MutationObserver(markRouteButtons).observe(document.body, { childList: true, subtree: true });
+document.addEventListener("auxclick", event => {
+  if (event.button !== 1) return;
+  const button = event.target.closest("button[data-route]");
+  if (!button) return;
+  event.preventDefault();
+  window.open(`${location.pathname}${location.search}#${button.dataset.route}`, "_blank", "noopener");
+});
 
 // Tell people on a browser that is too old for the site's CSS, instead of showing a broken page.
 (function showOldBrowserNotice() {
