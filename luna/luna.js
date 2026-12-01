@@ -356,6 +356,7 @@
     card.appendChild(el("h2", { id: "luna-consent-title", tabindex: "-1" }, "Talk with Luna"));
     card.appendChild(el("p", {}, "Luna is an AI guide you can talk or type with. She is not a person, a doctor, or a therapist, she can't diagnose anything, and she is not crisis care."));
     card.appendChild(el("p", {}, "Luna runs on an outside service, ElevenLabs. Nothing is sent until you press start. After that, what you say or type is processed, and may be recorded and stored, by that service, and your browser contacts ElevenLabs and a few services it uses to load Luna's parts. Please don't share last names, addresses, school names, or medical details."));
+    card.appendChild(el("p", {}, "Luna is meant for people 13 and older. If you are under 18, ask a parent or guardian before you start."));
     card.appendChild(el("p", { class: "luna-howto" }, "After you press start, Luna begins listening. Allow your microphone when your browser asks, or use the small chat bubble to type instead."));
     var crisis = el("p", { class: "luna-consent-crisis" });
     crisis.appendChild(document.createTextNode("If you need help right now, call or text 988 (U.S.) or open "));

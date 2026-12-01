@@ -1733,6 +1733,51 @@ function clinicians() {
   `, "clinicians");
 }
 
+const LEGAL_UPDATED = "November 30, 2026";
+const LEGAL_CONTACT = `<a href="mailto:sahar.jahanikia@asdrp.org">sahar.jahanikia@asdrp.org</a> or <a href="mailto:sadhana.arivoli@gmail.com">sadhana.arivoli@gmail.com</a>`;
+function legalPage(route, id, kicker, title, lede, sections) {
+  return experienceShell(route, id, kicker, title, lede, `
+    <p class="audience-draft"><strong>Last updated ${LEGAL_UPDATED}.</strong> This page is written in plain language and has not yet been reviewed by a lawyer.</p>
+    <div class="audience-sections">${sections.map(([h, paras]) => `<section><h2>${h}</h2>${paras.map(p => `<p>${p}</p>`).join("")}</section>`).join("")}</div>
+    <div class="audience-actions"><button data-route="trust">Trust &amp; privacy</button><button data-route="home">Return home</button></div>
+  `, route);
+}
+
+function privacy() {
+  return legalPage("privacy", "privacy-h", "Privacy policy", "What happens to your information", "Short version: Luneura keeps what you write on your own device. It has no accounts, no ads, no cookies and no analytics.", [
+    ["Who runs Luneura", ["Luneura is made by a team led by Principal Investigator Sahar Jahanikia (see the Trust page for the team). Questions about privacy: " + LEGAL_CONTACT + "."]],
+    ["What we collect", ["We do not collect your name, email, journal entries, check-in answers or anything else you type. There are no accounts. Luneura does not use cookies, advertising, or analytics or tracking tools.", "Like any website, whoever hosts these pages may keep basic server logs, such as your IP address and which pages were requested. We do not use them to identify visitors."]],
+    ["What stays on your device", ["Anything you save, such as journal entries, your plan, your support kit, saved items, check-in answers and results, drafts, language and display settings, and how Luna looks, is stored in your browser's local storage on this device. Choosing the session-only Journal option means it is erased when you close the tab.", "It does not follow you to another device. Anyone who can use this browser profile could open it, so use the session-only option on shared computers.", "You control it. In My Luneura you can download your data or clear everything saved on this device. Clearing your browser data also erases it."]],
+    ["Luna, the optional voice and text guide", ["Luna is an AI guide that runs on an outside service, ElevenLabs. Nothing is sent to ElevenLabs until you agree and press start. After that, what you say or type is processed, and may be recorded and stored, by ElevenLabs, and your browser contacts ElevenLabs and the services it uses to load Luna. Their handling of that information is covered by their own policies: <a href=\"https://elevenlabs.io/privacy-policy\" target=\"_blank\" rel=\"noopener noreferrer\">ElevenLabs privacy policy</a>.", "Please do not share last names, addresses, school names or medical details with Luna. Luna is meant for people 13 and older. If you are under 18, ask a parent or guardian before using her. Everything else on Luneura works without Luna."]],
+    ["Children", ["Luneura does not collect information from anyone, including children, because it does not collect information at all. A parent or supporter can use \"Check in together\" to answer about a younger child. The answers stay on that device like everything else.", "Luna is the one exception, and is not meant for children under 13."]],
+    ["Links to other sites", ["Luneura links to other websites, such as research papers, Spotify, bookstores and support organizations. Those sites have their own privacy practices. We do not add tracking to these links."]],
+    ["Your choices", ["Because we do not hold your information, there is nothing on our side to look up or delete. To remove what is on your device, clear it in My Luneura or clear your browser data. If you used Luna and want to ask ElevenLabs about your conversation, contact them directly."]],
+    ["Changes", ["If this changes, we will update the date at the top of this page."]]
+  ]);
+}
+
+function terms() {
+  return legalPage("terms", "terms-h", "Terms of use", "Using Luneura", "Plain-language terms for using this website.", [
+    ["What Luneura is", ["Luneura is a self-support and education tool for autistic girls and women, and for the people around them. It is not medical care, therapy, a diagnosis, or crisis support. The check-in is a reflection tool, not a validated screening tool."]],
+    ["In an emergency", ["Luneura cannot monitor safety or respond to a crisis. If you or someone else may be in danger, contact your local emergency number or a crisis line. See Get help now."]],
+    ["Your responsibility", ["Talk to a qualified professional about diagnosis, medication, and medical or mental health symptoms. Use what you find here as information to think with, not as professional advice. You decide what to try, and what to share with anyone."]],
+    ["About the content", ["The writing, research summaries, tools and stories are meant to be accurate and helpful, but they have not yet had independent clinical or academic review, and may contain mistakes. Stories are composites written by the Luneura team. Illustrations and Luna's avatar were made with AI image tools. Research summaries are not a substitute for reading the original studies."]],
+    ["Using the site fairly", ["Please do not misuse Luneura, try to break it, or present it as medical advice or as endorsed by anyone it is not endorsed by."]],
+    ["Ownership and other people's work", ["Unless a license says otherwise, the Luneura writing, design and illustrations belong to the Luneura team, and you should ask before copying them. Third-party software, including three.js and the ElevenLabs widget, is used under its own open-source license. Other websites and the works they host belong to their owners."]],
+    ["No guarantees", ["Luneura is provided as is, without promises that it will always be available, error-free, or right for you. To the extent the law allows, the Luneura team is not responsible for losses that come from using it."]],
+    ["Changes and contact", ["We may update these terms and will change the date at the top when we do. Questions: " + LEGAL_CONTACT + "."]]
+  ]);
+}
+
+function accessibilityStatement() {
+  return legalPage("accessibility", "accessibility-h", "Accessibility", "Accessibility on Luneura", "We want Luneura to work for people with different sensory, cognitive, motor and vision needs.", [
+    ["Our goal", ["We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.2, level AA. We have not had an independent accessibility audit, so we cannot say we fully meet it."]],
+    ["What is built in", ["There is a skip link, every page has a title and main heading, and the site can be used with a keyboard. \"Make this easier\" at the top lets you choose calmer colors, larger text, higher contrast, and reduced motion. The 3D scrapbook and Coping Skills Lab have simpler 2D versions. Nothing plays sound or video on its own. Text can be read aloud, and Luna can be used by typing instead of speaking."]],
+    ["Known gaps", ["Page links are buttons, not links, so they cannot be opened in a new tab. Some headings skip a level on the home page. A few tap targets are smaller than 44 pixels. Spanish and French translations are partial. We have not yet tested with screen readers or with disabled users, and plan to."]],
+    ["Tell us what is hard", ["If something on Luneura is hard to use, or you need information in another form, tell us: " + LEGAL_CONTACT + ". Please say which page and what device or assistive technology you use."]]
+  ]);
+}
+
 function schoolGuide(){
   const g = window.IEP_GUIDE_DATA;
   if(!g) return `<section class="scene guide-page"><p>This guide isn't available right now.</p><button class="return-home" data-route="parents">Return to Parents & supporters</button></section>`;
@@ -1872,7 +1917,7 @@ function supportHub(){ return navHub("Get support","Something to help right now"
 function understandHub(){ return navHub("Learn","Learn how this actually works","Plain explanations, real research, and other people's words.",[["understand","Explore","Plain-language topics"],["research","Evidence","Cited research, not guesses"],["stories","Stories","First-person perspectives"]],"understand"); }
 function organizeHub(){ return navHub("Plan","Get your bearings","Sort what's on your plate, or find outside support.",[["plan","Plan","Now, Later, Not Today"],["resources","Resources","Outside organizations & support"],["parents","Parents & supporters","For the people around you"]],"organize"); }
 
-const routes = { home, checkin, coping: kitScene, reset, journal: journalScene, soundscapes: soundscapesScene, communicate, plan, understand, stories, profile, parents, teachers, clinicians, assessment, research: researchScene, resources, schoolguide: schoolGuide, books: booksGuide, guide, trust, reflecthub: reflectHub, supporthub: supportHub, understandhub: understandHub, organizehub: organizeHub, scrapbook3d: scrapbook3dScene, lab: labScene };
+const routes = { home, checkin, coping: kitScene, reset, journal: journalScene, soundscapes: soundscapesScene, communicate, plan, understand, stories, profile, parents, teachers, clinicians, privacy, terms, accessibility: accessibilityStatement, assessment, research: researchScene, resources, schoolguide: schoolGuide, books: booksGuide, guide, trust, reflecthub: reflectHub, supporthub: supportHub, understandhub: understandHub, organizehub: organizeHub, scrapbook3d: scrapbook3dScene, lab: labScene };
 let currentRoute = "home";
 
 // ---- My Luneura 3D scrapbook (prototype) -----------------------------------------
@@ -2040,7 +2085,7 @@ document.addEventListener("keydown",event=>{
   }
 });
 
-const PAGE_TITLES = { home:"Private support for autistic girls and women", reflecthub:"Check in", supporthub:"Get support", understandhub:"Learn", organizehub:"Plan", profile:"My Luneura", resources:"Get help now", trust:"Trust, privacy and how it works", guide:"Talk it through", research:"Research library", assessment:"Check-in", checkin:"Check in", reset:"Calm reset", communicate:"Prepare what to say", plan:"Plan", stories:"Stories", parents:"For parents and supporters", teachers:"For teachers and schools", clinicians:"For clinicians and professionals", soundscapes:"Soundscapes", lab:"Coping Skills Lab", coping:"Support kit", schoolguide:"IEP and 504 plan guide", books:"Books", scrapbook3d:"My Luneura in 3D", journal:"Journal", understand:"Explore" };
+const PAGE_TITLES = { home:"Private support for autistic girls and women", reflecthub:"Check in", supporthub:"Get support", understandhub:"Learn", organizehub:"Plan", profile:"My Luneura", resources:"Get help now", trust:"Trust, privacy and how it works", guide:"Talk it through", research:"Research library", assessment:"Check-in", checkin:"Check in", reset:"Calm reset", communicate:"Prepare what to say", plan:"Plan", stories:"Stories", parents:"For parents and supporters", teachers:"For teachers and schools", clinicians:"For clinicians and professionals", soundscapes:"Soundscapes", lab:"Coping Skills Lab", coping:"Support kit", schoolguide:"IEP and 504 plan guide", books:"Books", scrapbook3d:"My Luneura in 3D", journal:"Journal", understand:"Explore", privacy:"Privacy policy", terms:"Terms of use", accessibility:"Accessibility" };
 function pageTitle(route){ const t = PAGE_TITLES[route]; return t ? (route === "home" ? `Luneura: ${t}` : `${t} · Luneura`) : "Luneura"; }
 function render(route, announce = true) {
   stopHomeBreath();
