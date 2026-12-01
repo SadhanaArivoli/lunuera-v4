@@ -190,9 +190,9 @@ export function createGardenStation(env) {
       h("p", { class: "lab-small" }, "Only saved when you press the button, on this device only."),
       h("div", { class: "lab-row" }, h("label", { class: "lab-sr", for: "garden-name" }, "Arrangement name"), nameInput, saveBtn),
       saveStatus, savedList),
-    h("details", { class: "lab-sec" }, h("summary", {}, "Gentle prompts (optional)"),
+    h("details", { class: "lab-sec" }, h("summary", {}, "Prompts (optional)"),
       h("p", { class: "lab-small" }, "Short ideas for noticing what's around you. They're optional, you can skip any of them, and nothing is tracked."),
-      h("label", { class: "lab-check" }, promptToggle, "Show gentle prompts"), promptBox),
+      h("label", { class: "lab-check" }, promptToggle, "Show prompts"), promptBox),
     strategy);
 
   // ---- events from the model --------------------------------------------------------------------------------------------------------

@@ -108,7 +108,7 @@ export function createBreathingStation(env) {
   // ---- assemble ---------------------------------------------------------------------------------------------------
   root.append(
     h("h2", { class: "lab-h2", tabindex: "-1" }, "Breathing Orb"),
-    h("p", { class: "lab-lede" }, "A soft orb that grows and shrinks. You can breathe with it, just watch it, or skip this station altogether."),
+    h("p", { class: "lab-lede" }, "An orb that grows and shrinks. You can breathe with it, just watch it, or skip this station altogether."),
     h("p", { class: "lab-small" }, "Paced breathing isn’t comfortable or helpful for everyone. There’s no breath-holding and no “right” way here. If it doesn’t feel good, stop."),
     h("div", { class: "lab-row lab-wrap" }, startBtn, pauseBtn, resumeBtn, stopBtn),
     status,

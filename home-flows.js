@@ -4,7 +4,7 @@
     { id: "words", label: "I need words for something.", note: "Prepare what you want to say" },
     { id: "understand", label: "I want to understand what’s going on.", note: "Notice, learn, or check the research" },
     { id: "unload", label: "I need to get something out of my head.", note: "Write it down or choose one next step" },
-    { id: "unsure", label: "I’m not sure what I need.", note: "Start gently, without having to decide yet" }
+    { id: "unsure", label: "I’m not sure what I need.", note: "You don’t have to decide yet" }
   ];
 
   const panels = {
@@ -50,7 +50,7 @@
     },
     unsure: {
       title: "You do not have to know yet.",
-      note: "Try one gentle starting point, or browse when you feel ready.",
+      note: "Pick one starting point, or browse.",
       actions: [
         { label: "Notice what feels familiar", detail: "A reflection with no score", route: "assessment", primary: true },
         { label: "Preview talking it through", detail: "Luneura Guide is in development, not a working chatbot yet", route: "guide", development: true },
@@ -92,11 +92,11 @@
   };
 
   const hardestMap = {
-    sensory: ["coping", "reset", "Lowering input is often the quickest way to make room for everything else."],
+    sensory: ["coping", "reset", "Cutting down noise and light is often the quickest way to free up energy for everything else."],
     starting: ["plan", "coping", "Shrinking the task to one visible step can make starting less heavy."],
     words: ["communicate", "journal", "A sentence prepared in advance means you don’t have to find it under pressure."],
     drained: ["reset", "understand", "Rest comes first. Understanding what drains you can wait until you have more room."],
-    unsure: ["understand", "reset", "You don’t have to name it yet. Looking around gently is enough."]
+    unsure: ["understand", "reset", "You don’t have to name it yet. Just looking around is enough."]
   };
   const wishMap = { quiet: "reset", small: "plan", understand: "understand", write: "journal" };
 

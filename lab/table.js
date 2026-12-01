@@ -6,7 +6,7 @@ import { TableModel, KINDS, KIND_ORDER, COLORS, SLOT_POS, ANIM_WORDS, TURN_STEP,
 import { TABLE_GLYPHS, glyphSvg } from "./glyphs.js";
 import { createTable2D } from "./table-2d.js";
 
-const KEY_HELP = "Keyboard: in Move mode the arrow keys move the chosen object; in Turn mode left and right turn it and up and down tip it. T switches between Move and Turn, N and P choose the next or previous object, Space gives a spinner a gentle spin, Escape lets go.";
+const KEY_HELP = "Keyboard: in Move mode the arrow keys move the chosen object; in Turn mode left and right turn it and up and down tip it. T switches between Move and Turn, N and P choose the next or previous object, Space gives a spinner a slow spin, Escape lets go.";
 
 export function createTableStation(env) {
   const model = new TableModel();
@@ -51,7 +51,7 @@ export function createTableStation(env) {
     list.replaceChildren(...model.items.map((it, i) => {
       const sel = it.id === model.selectedId, tab = sel || (model.selectedId == null && i === 0);
       return h("li", {}, h("button", { class: "lab-listitem", type: "button", "aria-pressed": String(sel), tabindex: tab ? "0" : "-1", dataset: { id: it.id }, onclick: () => model.select(it.id) },
-        icon(it), h("span", { class: "lab-li-text" }, h("b", {}, model.label(it)), h("small", {}, `${colorName(it.color)} · ${model.where(it)}${it.animate ? " · moving gently" : ""}`))));
+        icon(it), h("span", { class: "lab-li-text" }, h("b", {}, model.label(it)), h("small", {}, `${colorName(it.color)} · ${model.where(it)}${it.animate ? " · moving slowly" : ""}`))));
     }));
     if (focusedId) list.querySelector(`[data-id="${focusedId}"]`)?.focus({ preventScroll: true });
   }

@@ -15,7 +15,7 @@ export const KINDS = {
   cube: { name: "Soft cube", node: "Sens_Cube", r: 0.17, tint: "Tint_Soft", glyph: "cube", anim: "tumble" },
 };
 KINDS.stoneA.anim = "rock"; KINDS.stoneB.anim = "rock";
-export const ANIM_WORDS = { spin: "spin slowly", sway: "sway gently", turn: "turn slowly", tumble: "tip gently back and forth", rock: "rock a little" };
+export const ANIM_WORDS = { spin: "spin slowly", sway: "sway slowly", turn: "turn slowly", tumble: "tip back and forth", rock: "rock a little" };
 export const KIND_ORDER = ["stoneA", "stoneB", "star", "spinner", "ring", "cube"];
 export const COLORS = [["lavender", "Lavender", "#bdb1d6"], ["sage", "Sage", "#a9bca3"], ["rose", "Rose", "#dcaaa8"], ["cream", "Cream", "#eadfc9"], ["sky", "Soft blue", "#9db6d6"], ["peach", "Peach", "#e8b78f"], ["slate", "Slate", "#8e98a6"]];
 export const colorHex = id => (COLORS.find(c => c[0] === id) || COLORS[0])[2];
