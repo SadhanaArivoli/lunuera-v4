@@ -1808,3 +1808,19 @@ html.reduce-motion .hm-breath-disc,html.reduce-motion .hm-flip-inner{transition:
 .audience-actions button { min-height: 44px; padding: 10px 16px; border: 1px solid var(--ink); border-radius: 999px; background: transparent; color: var(--ink); font: inherit; cursor: pointer; }
 
 .team-list { margin: 8px 0 12px; padding-left: 20px; line-height: 1.7; }
+
+.team-list { margin: 10px 0 0; padding: 0; list-style: none; }
+.team-list li { display: grid; grid-template-columns: minmax(150px, 1.1fr) minmax(150px, 1.3fr) minmax(180px, 1.6fr); gap: 4px 16px; padding: 10px 0; border-top: 1px solid var(--line); }
+.team-list span { color: var(--muted); }
+@media (max-width: 700px) { .team-list li { grid-template-columns: 1fr; } }
+
+/* Home hero: columns must not grow from their content, or the scrapbook column gets squeezed and clipped */
+@media (min-width: 1101px) {
+  .home-canvas { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .home-intro { min-width: 0; }
+  .home-scrapbook-hub { min-width: 0; min-height: 0; }
+}
+@media (min-width: 1101px) {
+  .home-scrapbook-hub { grid-template-columns: minmax(0, .85fr) minmax(0, 1fr); gap: 22px; padding-inline: 24px; }
+  .home-book-wrap, .home-book, .home-book-previews, .home-book-previews .hm-peek-card { min-width: 0; max-width: 100%; }
+}

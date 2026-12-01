@@ -1267,18 +1267,7 @@ function trust(){
       <article><span>10</span><h2>Luna, the optional voice and text guide</h2><p>Luna is an AI guide you can talk or type with. She runs on an outside service, ElevenLabs, and only starts after you say yes: nothing is sent until then, and what you say or type while you talk with her is processed by that service. She is not a person, a doctor, or a therapist, cannot diagnose, and is not crisis care. Please don't share last names, addresses, school names, or medical details with her. The rest of Luneura works fully without Luna.</p><button class="text-action" data-route="guide">Open the simple, rule-based Guide instead →</button></article>
       <article><span>11</span><h2>Future Guide data handling is not decided</h2><p>Most Luneura data stays in this browser, but a future Guide may need to send messages to a server. Provider, retention, deletion, and security details are still undecided; don't assume the local-first promise above covers future Guide conversations.</p></article>
       <article><span>12</span><h2>Images and stories</h2><p>The illustrations and Luna's avatar were made with AI image tools. They are not photographs or portraits of real people. The stories were written by the Luneura team as composites of common experiences, and are not real people's accounts.</p></article>
-      <article><span>13</span><h2>Who makes Luneura</h2>
-        <ul class="team-list">
-          <li>Sahar Jahanikia, Principal Investigator</li>
-          <li>Sadhana Arivoli, site design and development</li>
-          <li>Pratiksha Saravanan</li>
-          <li>Tarini Kovelamudi</li>
-          <li>Allison Mathias</li>
-          <li>Anya Jain</li>
-          <li>Isha Singh</li>
-          <li>Khushi Chhajer</li>
-        </ul>
-        <p>Questions, corrections or feedback: <a href="mailto:sahar.jahanikia@asdrp.org">sahar.jahanikia@asdrp.org</a> or <a href="mailto:sadhana.arivoli@students.asdrp.org">sadhana.arivoli@students.asdrp.org</a>.</p></article>
+            <article><span>13</span><h2>Who makes Luneura</h2><p>Luneura is made by a team led by Principal Investigator Sahar Jahanikia. For feedback or corrections, email anyone below.</p><ul class="team-list"><li><strong>Sahar Jahanikia</strong><span>Principal Investigator</span><span><a href="mailto:sahar.jahanikia@asdrp.org">sahar.jahanikia@asdrp.org</a></span></li><li><strong>Sadhana Arivoli</strong><span>Site design and development</span><span><a href="mailto:sadhana.arivoli@gmail.com">sadhana.arivoli@gmail.com</a></span></li><li><strong>Pratiksha Saravanan</strong><span>[role]</span><span>[email]</span></li><li><strong>Tarini Kovelamudi</strong><span>[role]</span><span>[email]</span></li><li><strong>Allison Mathias</strong><span>[role]</span><span>[email]</span></li><li><strong>Anya Jain</strong><span>[role]</span><span>[email]</span></li><li><strong>Isha Singh</strong><span>[role]</span><span>[email]</span></li><li><strong>Khushi Chhajer</strong><span>[role]</span><span>[email]</span></li></ul></article>
     </div>
     <button class="return-home" data-route="home">Return home</button>
   </section>`;
@@ -1616,20 +1605,6 @@ function home() {
             <small>Words that repeat · not an interpretation</small>
             <button class="hm-try-link" data-route="journal">Open a private Journal →</button>
           </div>`;
-  const tryStrip = `<div class="home-book-tryrow" aria-label="Two more things to try">
-          <div class="hm-peek-card hm-peek-calm hm-try-card">
-            <div class="hm-peek-head"><h3>Calm reset</h3><span class="hm-peek-tag">Try it · nothing saved</span></div>
-            <button class="hm-breath-orb" data-home-breath data-phase="idle" aria-pressed="false" aria-label="Start a breathing visual"><span class="hm-breath-disc" aria-hidden="true"></span><span class="hm-breath-label" data-breath-label>Tap to begin</span></button>
-            <p class="hm-try-hint">In, hold, out, hold, about 4 seconds each. Stop any time.</p>
-            <button class="hm-try-link" data-route="reset">Open Calm reset →</button>
-          </div>
-          <div class="hm-peek-card hm-peek-words hm-try-card">
-            <div class="hm-peek-head"><h3>Words ready</h3><span class="hm-peek-tag">Try it · nothing saved</span></div>
-            <button class="hm-flipcard" data-home-flip aria-pressed="false" aria-label="Communication card. Tap to turn it over."><span class="hm-flip-inner"><span class="hm-flip-front"><small>Tap to turn over</small><strong>${escapeHTML(MESSAGE_TEMPLATES[1][0])}</strong></span><span class="hm-flip-back"><strong>${escapeHTML(MESSAGE_TEMPLATES[1][1])}</strong></span></span></button>
-            <div class="hm-flip-actions"><button class="hm-try-link" data-home-copy>Copy this sentence</button><button class="hm-try-link" data-route="communicate">Make my own →</button></div>
-          </div>
-        </div>`;
-  const looksMarkup = `<div class="home-book-looks" role="group" aria-label="Try a different look for your book"><span>Make it yours</span>${HOME_BOOK_LOOKS.map(([cover, accent, label, dot]) => `<button class="home-look ${lookNow.cover === cover && lookNow.accent === accent ? "is-on" : ""}" style="--dot:${dot}" data-home-look="${cover}:${accent}" aria-pressed="${lookNow.cover === cover && lookNow.accent === accent}" aria-label="${label}"></button>`).join("")}${lookChanged ? `<button class="home-look-keep" data-home-look-keep>Keep this look</button>` : ""}</div>`;
   let lastRoute = "";
   try { lastRoute = localStorage.getItem("luneura-v4-last-space") || ""; } catch {}
   const routeLabels = { journal:"Journal", coping:"Support kit", communicate:"Communication", plan:"Plan", assessment:"What feels familiar", understand:"Explore", research:"Evidence", reset:"Calm reset", soundscapes:"Soundscapes", stories:"Stories", resources:"Resources", parents:"Parents & supporters" };
@@ -1659,7 +1634,6 @@ function home() {
             ${[["Planner",Boolean(planText)||Object.values(plannerNotes()).some(list=>list.length),1],["Supports",kit.length>0,3],["Journal",entries.length>0,2],["More",false,0]].map(([label,filled,page],i)=>`<i class="home-book-tab ${filled?"is-filled":""}" data-book-page="${page}" style="--tab-i:${i}">${label}</i>`).join("")}
           </button>
           <button class="home-open-book" data-route="profile">Open My Luneura →</button>
-          ${looksMarkup}
         </div>
         <svg class="home-book-connectors" aria-hidden="true"></svg>
         <div class="home-book-previews" aria-label="A preview of what your scrapbook can contain">
@@ -1680,7 +1654,6 @@ function home() {
             <small>${journalPeek.meta}</small>
           </button>`}
         </div>
-        ${tryStrip}
       </section>
 
       <section class="home-need-first" aria-labelledby="home-need-title">
