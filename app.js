@@ -1044,6 +1044,7 @@ const CHALLENGE_TIERS = [{max:33,label:"Few concerns reported"},{max:66,label:"S
 const STRENGTH_TIERS = [{max:33,label:"Emerging strength"},{max:66,label:"Reported strength"},{max:100,label:"Strongly reported strength"}];
 const OVERALL_PATTERN_THRESHOLD = 34;
 const OVERALL_PATTERN_TIERS = [
+  {maxMatched:0,label:"No area stands out",description:"Your answers do not point to one area where support would help most. That is a fine result, and your own experience counts for more than any score."},
   {maxMatched:1,label:"A focused pattern",description:"Support may help in one specific area. The categories below show which."},
   {maxMatched:3,label:"A broader pattern",description:"Support may help across a few different areas. The categories below can help you decide where to start."},
   {maxMatched:4,label:"A wide-ranging pattern",description:"Support may help across most areas measured here. That's useful information, not a cause for alarm. It simply points to where extra strategies could help most."},
@@ -1068,12 +1069,13 @@ function assessmentQuestions(ageGroupId){return (window.OG_ASSESSMENT_BANKS&&win
 function interpretCategory(categoryId,percentage){const cat=ASSESSMENT_CATEGORIES.find(c=>c.id===categoryId);const table=cat&&cat.scoringType==="strength"?STRENGTH_TIERS:CHALLENGE_TIERS;return (table.find(t=>percentage<=t.max)||table[table.length-1]).label;}
 function scoreAssessment(ageGroupId,answers){
   const questions=assessmentQuestions(ageGroupId);
-  const totals={}; ASSESSMENT_CATEGORIES.forEach(c=>{totals[c.id]={earned:0,possible:0};});
-  questions.forEach((q,i)=>{const bucket=totals[q.category];if(!bucket)return;const value=answers[i];if(typeof value!=="number")return;bucket.earned+=value;bucket.possible+=4;});
-  return ASSESSMENT_CATEGORIES.map(c=>{const bucket=totals[c.id];const percentage=bucket.possible>0?Math.round((bucket.earned/bucket.possible)*100):0;return {id:c.id,label:c.label,shortLabel:c.shortLabel,scoringType:c.scoringType,percentage,interpretation:interpretCategory(c.id,percentage)};});
+  const totals={}; ASSESSMENT_CATEGORIES.forEach(c=>{totals[c.id]={earned:0,possible:0,answered:0};});
+  questions.forEach((q,i)=>{const bucket=totals[q.category];if(!bucket)return;const value=answers[i];if(typeof value!=="number")return;bucket.earned+=value;bucket.possible+=4;bucket.answered+=1;});
+  return ASSESSMENT_CATEGORIES.map(c=>{const bucket=totals[c.id];const percentage=bucket.possible>0?Math.round((bucket.earned/bucket.possible)*100):0;return {id:c.id,label:c.label,shortLabel:c.shortLabel,scoringType:c.scoringType,percentage,answered:bucket.answered,interpretation:bucket.answered===0?"No answers":interpretCategory(c.id,percentage)};});
 }
 function overallPattern(categories){
   const challenge=categories.filter(c=>c.scoringType==="challenge");
+  if(categories.every(c=>!c.answered))return {label:"No answers yet",description:"You skipped every question, so there is nothing to summarize. You can retake the check-in whenever you like.",matched:0,total:challenge.length};
   const matched=challenge.filter(c=>c.percentage>=OVERALL_PATTERN_THRESHOLD).length;
   const tier=OVERALL_PATTERN_TIERS.find(t=>matched<=t.maxMatched)||OVERALL_PATTERN_TIERS[OVERALL_PATTERN_TIERS.length-1];
   return {...tier,matched,total:challenge.length};
@@ -2038,6 +2040,8 @@ document.addEventListener("keydown",event=>{
   }
 });
 
+const PAGE_TITLES = { home:"Private support for autistic girls and women", reflecthub:"Check in", supporthub:"Get support", understandhub:"Learn", organizehub:"Plan", profile:"My Luneura", resources:"Get help now", trust:"Trust, privacy and how it works", guide:"Talk it through", research:"Research library", assessment:"Check-in", checkin:"Check in", reset:"Calm reset", communicate:"Prepare what to say", plan:"Plan", stories:"Stories", parents:"For parents and supporters", teachers:"For teachers and schools", clinicians:"For clinicians and professionals", soundscapes:"Soundscapes", lab:"Coping Skills Lab", coping:"Support kit", schoolguide:"IEP and 504 plan guide", books:"Books", scrapbook3d:"My Luneura in 3D", journal:"Journal", understand:"Explore" };
+function pageTitle(route){ const t = PAGE_TITLES[route]; return t ? (route === "home" ? `Luneura: ${t}` : `${t} · Luneura`) : "Luneura"; }
 function render(route, announce = true) {
   stopHomeBreath();
   if (scrapbook3dDispose) { scrapbook3dDispose(); scrapbook3dDispose = null; }
@@ -2045,6 +2049,7 @@ function render(route, announce = true) {
   if (currentRoute === "reset" && route !== "reset" && breathingTimer) clearTimeout(breathingTimer);
   currentRoute = routes[route] ? route : "home";
   document.body.dataset.currentRoute = currentRoute;
+  document.title = pageTitle(currentRoute);
   if (currentRoute !== "journal") activeEntryId = null;
   if (currentRoute !== "coping") inspectedItem = null;
   if (currentRoute !== "research") researchDetailId = null;
@@ -2080,7 +2085,7 @@ function render(route, announce = true) {
     if (button.closest("nav")) button.toggleAttribute("aria-current", button.dataset.route === currentRoute);
   });
   if (announce) {
-    live.textContent = `${currentRoute === "home" ? "Home" : currentRoute} opened`;
+    live.textContent = `${PAGE_TITLES[currentRoute] || currentRoute} opened`;
     main.focus({ preventScroll: true });
   }
   history.replaceState(null, "", `#${currentRoute}`);
