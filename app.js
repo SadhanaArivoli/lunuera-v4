@@ -2,12 +2,55 @@ const main = document.querySelector("#scene-main");
 const live = document.querySelector(".live-region");
 
 // ---- storage helpers -------------------------------------------------------
+// Browsers can block site storage (strict privacy settings, some private modes, sandboxed
+// frames). Every read and write goes through these helpers so the site still starts and
+// works for the visit, keeping data in memory when real storage is unavailable.
+const memoryLocal = new Map();
+const memorySession = new Map();
+function storageGet(key) {
+  if (memoryLocal.has(key)) return memoryLocal.get(key);
+  try { return localStorage.getItem(key); } catch { return null; }
+}
+function storageSet(key, value) {
+  try { localStorage.setItem(key, value); memoryLocal.delete(key); }
+  catch { memoryLocal.set(key, String(value)); }
+}
+function storageRemove(key) {
+  memoryLocal.delete(key);
+  try { localStorage.removeItem(key); } catch {}
+}
+function storageKeys() {
+  let keys = [];
+  try { keys = Object.keys(localStorage); } catch {}
+  return [...new Set([...keys, ...memoryLocal.keys()])];
+}
+function sessionGet(key) {
+  if (memorySession.has(key)) return memorySession.get(key);
+  try { return sessionStorage.getItem(key); } catch { return null; }
+}
+function sessionSet(key, value) {
+  try { sessionStorage.setItem(key, value); memorySession.delete(key); }
+  catch { memorySession.set(key, String(value)); }
+}
+function sessionRemove(key) {
+  memorySession.delete(key);
+  try { sessionStorage.removeItem(key); } catch {}
+}
+// Saved data can be corrupt, or valid but the wrong shape (an older version, hand edits).
+// Return the fallback unless the saved value has the same kind of shape.
 function readJSON(key, fallback) {
-  try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; }
-  catch { return fallback; }
+  try {
+    const raw = storageGet(key);
+    if (!raw) return fallback;
+    const value = JSON.parse(raw);
+    if (Array.isArray(fallback)) return Array.isArray(value) ? value : fallback;
+    if (fallback !== null && typeof fallback === "object") return value && typeof value === "object" && !Array.isArray(value) ? value : fallback;
+    if (typeof fallback === "string" || typeof fallback === "number" || typeof fallback === "boolean") return typeof value === typeof fallback ? value : fallback;
+    return value;
+  } catch { return fallback; }
 }
 function writeJSON(key, value) {
-  try { localStorage.setItem(key, JSON.stringify(value)); } catch {}
+  try { storageSet(key, JSON.stringify(value)); } catch {}
 }
 
 // ---- Intentional personal knowledge -------------------------------------------
@@ -35,7 +78,7 @@ const LUNEURA_TRANSLATIONS = {
   es: {"nav-explore":"Explorar","nav-reflect":"Reflexionar","nav-kit":"Kit de apoyo","nav-evidence":"Evidencia","nav-patterns":"Lo que me resulta familiar","nav-all":"Todos los espacios","preferences-button":"Haz esta página más fácil","preferences-title":"Haz esta página más fácil","preferences-colors":"Colores más suaves","preferences-text":"Texto más grande","preferences-contrast":"Mayor contraste","preferences-motion":"Reducir movimiento","language-title":"Idioma","preferences-tour":"Repetir el recorrido de bienvenida","preferences-done":"Listo","space-guide":"Guía Luneura · Háblalo","space-evidence":"Evidencia · Biblioteca de investigación","space-reset":"Pausa de calma","space-communicate":"Espacio de comunicación","space-plan":"Hacer un plan","space-stories":"Historias","space-resources":"Encontrar recursos","space-parents":"Para madres, padres y personas de apoyo","space-profile":"Mi Luneura","space-soundscapes":"Paisajes sonoros","space-trust":"Confianza, privacidad y cómo funciona","sound-kicker":"Paisajes sonoros","sound-title":"Encuentra un sonido que deje espacio para ti","sound-lede":"Una pequeña colección de listas de Spotify para estudiar, descansar o cambiar cómo se siente un espacio. Tú eres la experta en lo que te ayuda, te resulta neutral o es demasiado.","sound-note-title":"No existe una banda sonora correcta.","sound-note":"Prueba unos segundos, ajusta el volumen, sáltala o elige silencio. Una lista es solo una opción, no un tratamiento ni una prueba.","sound-volume":"Consejo de volumen","sound-volume-copy":"¿Usas auriculares? Empieza con el volumen de tu dispositivo al 10 % y ajústalo poco a poco.","sound-player":"Espacio visual de escucha","sound-none":"Todavía no hay nada seleccionado","sound-player-empty":"Elige una lista y colócala aquí si un poco de ritmo visual te resulta agradable.","sound-search":"Buscar listas","sound-sort":"Ordenar","sound-all":"Todas las listas","sound-study":"Estudiar","sound-transitions":"Transiciones","sound-rest":"Descansar","sound-custom-kicker":"Tu propio sonido seguro","sound-custom-title":"Fija una lista de Spotify que ya te encanta","sound-custom-copy":"Se queda en esta página, en este navegador. Ponle el nombre que quieras.","sound-name":"Nombre","sound-url":"URL de la lista de Spotify","sound-add":"Añadir mi lista","sound-private":"Las selecciones guardadas se quedan solo en este navegador. Spotify se abre por separado y usa su propia configuración de servicio y privacidad."},
   fr: {"nav-explore":"Explorer","nav-reflect":"Réfléchir","nav-kit":"Kit de soutien","nav-evidence":"Données","nav-patterns":"Ce qui me semble familier","nav-all":"Tous les espaces","preferences-button":"Faciliter cette page","preferences-title":"Faciliter cette page","preferences-colors":"Couleurs plus douces","preferences-text":"Texte plus grand","preferences-contrast":"Contraste renforcé","preferences-motion":"Réduire les animations","language-title":"Langue","preferences-tour":"Revoir la visite de bienvenue","preferences-done":"Terminé","space-guide":"Guide Luneura · En parler","space-evidence":"Données · Bibliothèque de recherche","space-reset":"Pause calme","space-communicate":"Espace de communication","space-plan":"Faire un plan","space-stories":"Récits","space-resources":"Trouver des ressources","space-parents":"Pour les parents et les proches","space-profile":"Mon Luneura","space-soundscapes":"Paysages sonores","space-trust":"Confiance, confidentialité et fonctionnement","sound-kicker":"Paysages sonores","sound-title":"Trouve un son qui te laisse de la place","sound-lede":"Une petite collection de playlists Spotify pour étudier, se reposer ou changer l'ambiance d'un espace. Tu es la mieux placée pour savoir ce qui t'aide, te laisse neutre ou devient trop intense.","sound-note-title":"Il n'existe pas de bonne bande-son.","sound-note":"Essaie quelques secondes, ajuste le volume, passe-la ou choisis le silence. Une playlist est seulement une option, pas un traitement ni un test.","sound-volume":"Conseil de volume","sound-volume-copy":"Avec un casque ? Commence avec le volume de ton appareil à 10 % et augmente doucement.","sound-player":"Espace d'écoute visuel","sound-none":"Rien n'est encore sélectionné","sound-player-empty":"Choisis une playlist, puis place-la ici si un peu de rythme visuel te fait du bien.","sound-search":"Rechercher des playlists","sound-sort":"Trier","sound-all":"Toutes les playlists","sound-study":"Étudier","sound-transitions":"Transitions","sound-rest":"Se reposer","sound-custom-kicker":"Ton propre son sûr","sound-custom-title":"Épingle une playlist Spotify que tu aimes déjà","sound-custom-copy":"Elle reste sur cette page, dans ce navigateur. Donne-lui le nom que tu veux.","sound-name":"Nom","sound-url":"URL de la playlist Spotify","sound-add":"Ajouter ma playlist","sound-private":"Les choix enregistrés restent uniquement dans ce navigateur. Spotify s'ouvre séparément et utilise ses propres paramètres de service et de confidentialité."}
 };
-let currentLanguage = localStorage.getItem("luneura-v4-language") || "en";
+let currentLanguage = storageGet("luneura-v4-language") || "en";
 if (!LUNEURA_TRANSLATIONS[currentLanguage]) currentLanguage = "en";
 const ENGLISH_LABELS = {};
 function t(key, fallback = key){ return LUNEURA_TRANSLATIONS[currentLanguage]?.[key] || fallback; }
@@ -56,10 +99,10 @@ function scrapbookSettings(){const s=Object.assign({title:"My Luneura",subtitle:
 // into the first entry the first time the new format is read.
 let sessionJournalEntries = [];
 function journalPrivacyMode(){
-  const saved=localStorage.getItem("luneura-v4-journal-privacy-choice");
+  const saved=storageGet("luneura-v4-journal-privacy-choice");
   if(saved==="device") return "device";
-  if(sessionStorage.getItem("luneura-v4-journal-session")==="true") return "session";
-  if(localStorage.getItem("luneura-v4-journal-entries")||localStorage.getItem("luneura-v4-journal-draft")) return "device";
+  if(sessionGet("luneura-v4-journal-session")==="true") return "session";
+  if(storageGet("luneura-v4-journal-entries")||storageGet("luneura-v4-journal-draft")) return "device";
   return null;
 }
 function writeJournalEntries(entries){
@@ -69,12 +112,13 @@ function writeJournalEntries(entries){
 function journalEntries() {
   if(journalPrivacyMode()==="session") return sessionJournalEntries;
   let entries = readJSON("luneura-v4-journal-entries", null);
+  if (entries !== null && !Array.isArray(entries)) entries = null;
   if (entries === null) {
-    const legacy = localStorage.getItem("luneura-v4-journal-draft");
+    const legacy = storageGet("luneura-v4-journal-draft");
     entries = legacy && legacy.trim() ? [{ id: "e0", date: new Date().toISOString(), text: legacy }] : [];
     if(legacy&&legacy.trim()) writeJournalEntries(entries);
   }
-  return entries;
+  return entries.filter(entry => entry && typeof entry === "object");
 }
 function journalPrivacyChoice(){return `<aside class="privacy-choice" role="dialog" aria-labelledby="privacy-choice-h" aria-describedby="privacy-choice-d"><span class="privacy-choice-tab">Before private writing</span><h2 id="privacy-choice-h">Where should this journal live?</h2><p id="privacy-choice-d">Device saving uses this browser profile. If other people use the same profile, they may be able to open your writing.</p><div><button class="primary-action" data-journal-privacy="device"><strong>Save on this device</strong><small>Keep entries after this tab closes</small></button><button class="text-action" data-journal-privacy="session"><strong>Use without saving</strong><small>Writing disappears on refresh or close</small></button></div><button class="text-action" data-route="trust">Learn exactly how privacy works →</button></aside>`;}
 function journalSettings() {
@@ -325,7 +369,7 @@ const KIT_ITEMS = [
 ];
 
 function kitState() {
-  return readJSON("luneura-v4-kit-items", []);
+  return readJSON("luneura-v4-kit-items", []).filter(id => KIT_ITEMS.some(item => item.id === id));
 }
 function kitRecords(){return readJSON("luneura-v4-kit-records",{});}
 const KIT_CONTEXTS=["Home","School","University","Work","Travel","Social situations","Recovery","Other"];
@@ -643,7 +687,7 @@ function moodTileSvg(emotion) {
 }
 
 let selectedEmotion = (() => {
-  try { return localStorage.getItem("luneura-v4-current-emotion") || null; }
+  try { return storageGet("luneura-v4-current-emotion") || null; }
   catch { return null; }
 })();
 
@@ -807,7 +851,7 @@ let commCardFlipped = false;
 function communicationCards(){ return [...MESSAGE_TEMPLATES.map(([title,text],i)=>({id:`built-${i}`,title,text,custom:false})),...readJSON("luneura-v4-custom-flashcards",[]).map(card=>({...card,custom:true}))]; }
 
 function communicate() {
-  const savedDraft = localStorage.getItem("luneura-v4-communicate-draft") || "";
+  const savedDraft = storageGet("luneura-v4-communicate-draft") || "";
   const ownKnowledge=personalKnowledge().filter(x=>x.type==="noticed"||x.type==="support").slice(0,4);
   const cards=communicationCards(); if(selectedCommCard>=cards.length) selectedCommCard=0; const card=cards[selectedCommCard]; const cardName=escapeHTML(card.title), cardText=escapeHTML(card.text);
   return experienceShell("communicate", "communicate-h", "The communication space", "Prepare what you want to say", "Choose a context and a starting sentence, edit it until it's right, then copy it when ready; nothing sends automatically.", `
@@ -859,7 +903,7 @@ function plannerGrid(notes){
 function plan() {
   const state = planState();
   const tasks = allPlanTasks();
-  const nowTask = localStorage.getItem("luneura-v4-plan") || "";
+  const nowTask = storageGet("luneura-v4-plan") || "";
   const zone = i => tasks[i] === nowTask ? "now" : (state[i] || "later");
   const later = tasks.map((t, i) => [t, i]).filter(([, i]) => zone(i) === "later");
   const notToday = tasks.map((t, i) => [t, i]).filter(([, i]) => zone(i) === "not-today");
@@ -878,15 +922,15 @@ function plan() {
     <div class="plan-triage">
       <div class="plan-zone plan-zone-now">
         <p class="pz-label">Now</p>
-        ${nowTask ? `<div class="plan-now-card"><strong>${nowTask}</strong><div><button data-keep-now-today>Keep in today’s planner</button><button data-open-book-planner>Choose a day</button><button data-action="clear-task">Remove</button></div></div>` : `<p class="pz-empty">Choose one thing from Later.</p>`}
+        ${nowTask ? `<div class="plan-now-card"><strong>${escapeHTML(nowTask)}</strong><div><button data-keep-now-today>Keep in today’s planner</button><button data-open-book-planner>Choose a day</button><button data-action="clear-task">Remove</button></div></div>` : `<p class="pz-empty">Choose one thing from Later.</p>`}
       </div>
       <div class="plan-zone plan-zone-later">
         <p class="pz-label">Later</p>
-        <div class="plan-chip-row">${later.map(([t, i]) => `<div class="plan-chip-wrap"><button class="plan-chip" data-plan-now="${i}">${t}</button><button class="plan-chip-x" data-plan-notoday="${i}" aria-label="Not today: ${t}">×</button></div>`).join("") || `<p class="pz-empty">Nothing waiting.</p>`}</div>
+        <div class="plan-chip-row">${later.map(([t, i]) => `<div class="plan-chip-wrap"><button class="plan-chip" data-plan-now="${i}">${escapeHTML(t)}</button><button class="plan-chip-x" data-plan-notoday="${i}" aria-label="Not today: ${escapeHTML(t)}">×</button></div>`).join("") || `<p class="pz-empty">Nothing waiting.</p>`}</div>
       </div>
       <div class="plan-zone plan-zone-notoday">
         <p class="pz-label">Not today</p>
-        <div class="plan-chip-row">${notToday.map(([t, i]) => `<button class="plan-chip quiet" data-plan-later="${i}">${t}</button>`).join("") || `<p class="pz-empty">Empty.</p>`}</div>
+        <div class="plan-chip-row">${notToday.map(([t, i]) => `<button class="plan-chip quiet" data-plan-later="${i}">${escapeHTML(t)}</button>`).join("") || `<p class="pz-empty">Empty.</p>`}</div>
       </div>
     </div>
     <button class="return-home" data-route="home">Return home</button>
@@ -953,7 +997,7 @@ function stories() {
   const s = storyOpen !== null ? STORIES[storyOpen] : null;
   const savedStories = readJSON("luneura-v4-saved-stories", []);
   const visibleStories = STORIES.map((story,index)=>({story,index})).filter(({story})=>storyFilter==="all"||story.tag===storyFilter||storyFilter==="saved"&&savedStories.includes(index));
-  const savedFeeling = s ? localStorage.getItem(`luneura-v4-story-feeling-${storyOpen}`) : null;
+  const savedFeeling = s ? storageGet(`luneura-v4-story-feeling-${storyOpen}`) : null;
   return `<section class="scene stories-experience" aria-labelledby="stories-h" style="${s ? `--story-accent:${s.accent}` : ""}">
     <header class="exp-head story-archive-head">
       <p class="exp-kicker">Stories</p>
@@ -1015,7 +1059,7 @@ function parents() {
         <div class="clipboard-heading"><span>Shared support sheet</span><em>Use together · skip anything</em></div>
         <div class="choice-list">${topics.map(([name, note, steps], i) => `<button class="choice" data-parent="${i}" data-parent-steps="${steps.join("|")}" aria-label="${name}, ${note}"><span class="clipboard-box" aria-hidden="true"></span><strong>${name}</strong><small>${note}</small></button>`).join("")}</div>
         <div class="result-card" id="parent-result"><strong>Choose a topic to work through together.</strong><p>Each sheet turns advice into a few specific, optional actions.</p></div>
-        <label class="clipboard-notes">Notes we both agree can be kept<textarea id="parent-notes" placeholder="What helped? What should we try differently?">${escapeHTML(localStorage.getItem("luneura-v4-parent-notes") || "")}</textarea></label>
+        <label class="clipboard-notes">Notes we both agree can be kept<textarea id="parent-notes" placeholder="What helped? What should we try differently?">${escapeHTML(storageGet("luneura-v4-parent-notes") || "")}</textarea></label>
       </div>
     </div>
   `, "parents");
@@ -1300,7 +1344,7 @@ function buildLuneuraSummaryText() {
     lines.push("Support kit", ...kit.map(id => { const item = KIT_ITEMS.find(i => i.id === id); return `- ${item ? item.name : id}`; }), "");
   }
 
-  const planNow = localStorage.getItem("luneura-v4-plan") || "";
+  const planNow = storageGet("luneura-v4-plan") || "";
   if (planNow) lines.push("Current focus", planNow, "");
 
   lines.push("This summary includes intentional keeps only. Full Journal entries are excluded. Luneura does not interpret or send this information anywhere automatically.");
@@ -1341,7 +1385,7 @@ function scrapbookCalendar(notes){
   return `<div class="sb-calendar"><div class="sb-weekdays">${["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].map(x=>`<span>${x}</span>`).join("")}</div><div class="sb-month-grid">${Array.from({length:first.getDay()},()=>"<i></i>").join("")}${Array.from({length:count},(_,i)=>{const d=new Date(year,month,i+1),key=plannerDateKey(d),dayNotes=notes[key]||[];const dayLabel=d.toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"})+(dayNotes.length?`, ${dayNotes.length} note${dayNotes.length>1?"s":""}`:"")+(key===profileCalendarDay?", selected":"");return `<button data-sb-day="${key}" aria-label="${dayLabel}" class="${key===profileCalendarDay?"is-selected":""} ${d.toDateString()===new Date().toDateString()?"is-today":""}"><b aria-hidden="true">${i+1}</b>${dayNotes.slice(0,2).map(n=>`<span class="sticky-${n.color||"sunshine"}" aria-hidden="true">${escapeHTML(noteText(n).slice(0,18))}</span>`).join("")}${dayNotes.length>2?`<small aria-hidden="true">+${dayNotes.length-2}</small>`:""}</button>`;}).join("")}</div></div>`;
 }
 function profile(){
-  const settings=scrapbookSettings(),entries=journalEntries().slice().sort((a,b)=>new Date(b.date)-new Date(a.date)),notes=plannerNotes(),kit=kitState(),records=kitRecords(),cards=readJSON("luneura-v4-custom-flashcards",[]),usedIds=readJSON("luneura-v4-used-flashcards",[]),usedCards=usedIds.map(id=>communicationCards().find(c=>c.id===id)).filter(Boolean),knowledge=personalKnowledge(),helps=knowledge.filter(x=>x.type==="support"),noticed=knowledge.filter(x=>x.type==="noticed"),keepsakes=knowledge.filter(x=>x.type==="journal"),saved=[...savedResearchItems(),...savedResourceItems(),...savedStoryItems()],all=scrapbookCandidates(),selected=shareSelection(),selectedItems=all.filter(x=>selected.includes(x.id)),now=localStorage.getItem("luneura-v4-plan")||"";
+  const settings=scrapbookSettings(),entries=journalEntries().slice().sort((a,b)=>new Date(b.date)-new Date(a.date)),notes=plannerNotes(),kit=kitState(),records=kitRecords(),cards=readJSON("luneura-v4-custom-flashcards",[]),usedIds=readJSON("luneura-v4-used-flashcards",[]),usedCards=usedIds.map(id=>communicationCards().find(c=>c.id===id)).filter(Boolean),knowledge=personalKnowledge(),helps=knowledge.filter(x=>x.type==="support"),noticed=knowledge.filter(x=>x.type==="noticed"),keepsakes=knowledge.filter(x=>x.type==="journal"),saved=[...savedResearchItems(),...savedResourceItems(),...savedStoryItems()],all=scrapbookCandidates(),selected=shareSelection(),selectedItems=all.filter(x=>selected.includes(x.id)),now=storageGet("luneura-v4-plan")||"";
   const selectedNotes=notes[profileCalendarDay]||[],monthLabel=profileCalendarCursor.toLocaleDateString(undefined,{month:"long",year:"numeric"});
   const deck=[...cards,...usedCards.filter(c=>!cards.some(x=>x.id===c.id))];
   const pages=[
@@ -1494,7 +1538,7 @@ function home() {
   const bookSettings = scrapbookSettings();
   const entries = journalEntries().slice().sort((a, b) => new Date(b.date) - new Date(a.date));
   const kit = kitState();
-  const planText = localStorage.getItem("luneura-v4-plan") || "";
+  const planText = storageGet("luneura-v4-plan") || "";
 
   const journalPeek = entries.length
     ? { example: false, text: entries[0].text || "A blank page, waiting.", meta: `Entry ${entries.length} · saved in this browser` }
@@ -1532,7 +1576,7 @@ function home() {
             <button class="hm-try-link" data-route="journal">Open a private Journal →</button>
           </div>`;
   let lastRoute = "";
-  try { lastRoute = localStorage.getItem("luneura-v4-last-space") || ""; } catch {}
+  try { lastRoute = storageGet("luneura-v4-last-space") || ""; } catch {}
   const routeLabels = { journal:"Journal", coping:"Support kit", communicate:"Communication", plan:"Plan", assessment:"What feels familiar", understand:"Explore", research:"Evidence", reset:"Calm reset", soundscapes:"Soundscapes", stories:"Stories", resources:"Resources", parents:"Parents & supporters" };
   const hasPersonalData = entries.length > 0 || kit.length > 0 || Boolean(planText);
 
@@ -1622,7 +1666,7 @@ function worldMemory() {
     return {
       journal: journalEntries().length > 0,
       bag: kitState().length,
-      plan: localStorage.getItem("luneura-v4-plan") || ""
+      plan: storageGet("luneura-v4-plan") || ""
     };
   } catch { return { journal: false, bag: 0, plan: "" }; }
 }
@@ -1868,7 +1912,7 @@ function scrapbook3dData(){
       return {id:x.id,title:x.title||"",text:x.text||"",note:x.note||"",source:x.source||"",route:r,space:sp};
     })
   }));
-  const plan = localStorage.getItem("luneura-v4-plan") || "";
+  const plan = storageGet("luneura-v4-plan") || "";
   sections.push({id:"trying",title:"What I'm trying",route:"plan",space:"Plan",empty:"Nothing kept here yet. Choose one next step in Plan.",
     items: plan ? [{id:"plan",title:"My current focus",text:plan,note:"",source:"Plan",route:"plan",space:"Plan"}] : []});
   return sections;
@@ -2033,7 +2077,7 @@ function render(route, announce = true) {
     homeJournalDraft = "";
     homeLookDraft = null;
   } else {
-    try { localStorage.setItem("luneura-v4-last-space", currentRoute); } catch {}
+    try { storageSet("luneura-v4-last-space", currentRoute); } catch {}
   }
   if (window.speechSynthesis) window.speechSynthesis.cancel();
   setReadAloudState("idle");
@@ -2083,7 +2127,7 @@ document.addEventListener("click", event => {
   const languageButton = event.target.closest("[data-language]");
   if (languageButton) {
     currentLanguage = languageButton.dataset.language;
-    localStorage.setItem("luneura-v4-language", currentLanguage);
+    storageSet("luneura-v4-language", currentLanguage);
     main.innerHTML = routes[currentRoute]();
     applyLanguage();
     languageButton.focus({ preventScroll: true });
@@ -2152,7 +2196,7 @@ document.addEventListener("click", event => {
   const routeButton = event.target.closest("[data-route]");
   if (routeButton) {
     if(routeButton.dataset.seedResearch) pendingResearchQuery=routeButton.dataset.seedResearch;
-    if(routeButton.dataset.seedMessage) localStorage.setItem("luneura-v4-communicate-draft",routeButton.dataset.seedMessage);
+    if(routeButton.dataset.seedMessage) storageSet("luneura-v4-communicate-draft",routeButton.dataset.seedMessage);
     return render(routeButton.dataset.route);
   }
 
@@ -2251,7 +2295,7 @@ document.addEventListener("click", event => {
   const emotionOption = event.target.closest("[data-emotion]");
   if (emotionOption) {
     selectedEmotion = emotionOption.dataset.emotion;
-    try { localStorage.setItem("luneura-v4-current-emotion", selectedEmotion); } catch {}
+    try { storageSet("luneura-v4-current-emotion", selectedEmotion); } catch {}
     main.innerHTML = checkin();
     document.querySelector(`[data-emotion="${selectedEmotion}"]`)?.focus({ preventScroll: true });
     const emotion = EMOTIONS.find(item => item.id === selectedEmotion);
@@ -2270,7 +2314,7 @@ document.addEventListener("click", event => {
 
   // ---- journal ----
   const journalPrivacy=event.target.closest("[data-journal-privacy]");
-  if(journalPrivacy){if(journalPrivacy.dataset.journalPrivacy==="device"){localStorage.setItem("luneura-v4-journal-privacy-choice","device");sessionStorage.removeItem("luneura-v4-journal-session");}else{sessionStorage.setItem("luneura-v4-journal-session","true");sessionJournalEntries=[];}main.innerHTML=journalScene();live.textContent=journalPrivacy.dataset.journalPrivacy==="device"?"Journal will stay in this browser":"Journal is session only";return;}
+  if(journalPrivacy){if(journalPrivacy.dataset.journalPrivacy==="device"){storageSet("luneura-v4-journal-privacy-choice","device");sessionRemove("luneura-v4-journal-session");}else{sessionSet("luneura-v4-journal-session","true");sessionJournalEntries=[];}main.innerHTML=journalScene();live.textContent=journalPrivacy.dataset.journalPrivacy==="device"?"Journal will stay in this browser":"Journal is session only";return;}
   const bookMove=event.target.closest("[data-profile-book]");
   if(bookMove){const direction=bookMove.dataset.profileBook,nextPage=profileBookPage+(direction==="next"?1:-1);turnScrapbookTo(nextPage,direction,`[data-profile-book="${direction}"]`);return;}
   const profilePage=event.target.closest("[data-profile-page]");
@@ -2285,7 +2329,7 @@ document.addEventListener("click", event => {
   if(event.target.closest("[data-sb-today]")){profileCalendarCursor=new Date();profileCalendarDay=plannerDateKey(new Date());main.innerHTML=profile();return;}
   const sbDay=event.target.closest("[data-sb-day]");
   if(sbDay){profileCalendarDay=sbDay.dataset.sbDay;main.innerHTML=profile();return;}
-  if(event.target.closest("[data-keep-now-in-planner]")){const value=localStorage.getItem("luneura-v4-plan");if(value){const days=plannerNotes();days[profileCalendarDay]=[...(days[profileCalendarDay]||[]),{text:value,color:"mint"}];writeJSON("luneura-v4-plan-days",days);main.innerHTML=profile();live.textContent="Current Now item kept on the selected day";}return;}
+  if(event.target.closest("[data-keep-now-in-planner]")){const value=storageGet("luneura-v4-plan");if(value){const days=plannerNotes();days[profileCalendarDay]=[...(days[profileCalendarDay]||[]),{text:value,color:"mint"}];writeJSON("luneura-v4-plan-days",days);main.innerHTML=profile();live.textContent="Current Now item kept on the selected day";}return;}
   if(event.target.closest("[data-toggle-flashcard-show-all]")){profileFlashcardShowAll=!profileFlashcardShowAll;main.innerHTML=profile();document.querySelector("[data-toggle-flashcard-show-all]")?.focus({preventScroll:true});return;}
   const sbFlip=event.target.closest("[data-sb-card-flip]");
   if(sbFlip){const id=sbFlip.dataset.sbCardFlip;if(profileFlashcardOpen===id&&id.startsWith("card-")){const cards=readJSON("luneura-v4-custom-flashcards",[]),card=cards.find(c=>c.id===id);if(card){const title=prompt("Edit this card title",card.title);if(title===null)return;const words=prompt("Edit the words on this card",card.text);if(words===null)return;card.title=title.trim()||card.title;card.text=words.trim()||card.text;writeJSON("luneura-v4-custom-flashcards",cards);live.textContent="Flashcard updated";}main.innerHTML=profile();document.querySelector(`[data-sb-card-flip="${id}"]`)?.focus({preventScroll:true});return;}profileFlashcardOpen=profileFlashcardOpen===id?null:id;main.innerHTML=profile();document.querySelector(`[data-sb-card-flip="${id}"]`)?.focus({preventScroll:true});return;}
@@ -2486,7 +2530,7 @@ document.addEventListener("click", event => {
   }
   if (event.target.closest("[data-action='export-data']")) {
     const payload = { exportedAt: new Date().toISOString(), source: "Luneura V4", data: {} };
-    Object.keys(localStorage).filter(k=>k.startsWith("luneura-v4-")).forEach(k=>{ try{ payload.data[k]=JSON.parse(localStorage.getItem(k)); }catch{ payload.data[k]=localStorage.getItem(k); } });
+    storageKeys().filter(k=>k.startsWith("luneura-v4-")).forEach(k=>{ try{ payload.data[k]=JSON.parse(storageGet(k)); }catch{ payload.data[k]=storageGet(k); } });
     const blob = new Blob([JSON.stringify(payload, null, 2)], {type:"application/json"});
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -2498,8 +2542,8 @@ document.addEventListener("click", event => {
   }
   if (event.target.closest("[data-action='clear-all-data']")) {
     if (confirm("Clear all local Luneura data? This removes your journal, kit, saved research, and preferences from this device.")) {
-      Object.keys(localStorage).filter(k=>k.startsWith("luneura-v4-")).forEach(k=>localStorage.removeItem(k));
-      sessionStorage.removeItem("luneura-v4-journal-session"); sessionJournalEntries=[];
+      storageKeys().filter(k=>k.startsWith("luneura-v4-")).forEach(k=>storageRemove(k));
+      sessionRemove("luneura-v4-journal-session"); sessionJournalEntries=[];
       render("home");
       live.textContent = "All local data cleared";
     }
@@ -2529,7 +2573,7 @@ document.addEventListener("click", event => {
   if (event.target.closest("[data-flip-card]")) { commCardFlipped=!commCardFlipped; document.querySelector(".message-flashcard")?.classList.toggle("is-flipped",commCardFlipped); return; }
   if (event.target.closest("[data-card-prev]") || event.target.closest("[data-card-next]")) {
     const isNext=!!event.target.closest("[data-card-next]");
-    const draft=document.querySelector("#phone-message")?.value||""; if(draft) localStorage.setItem("luneura-v4-communicate-draft",draft);
+    const draft=document.querySelector("#phone-message")?.value||""; if(draft) storageSet("luneura-v4-communicate-draft",draft);
     const cardsList=communicationCards(); const count=cardsList.length; selectedCommCard=(selectedCommCard+(isNext?1:-1)+count)%count; commCardFlipped=false; main.innerHTML=communicate();
     document.querySelector(isNext?"[data-card-next]":"[data-card-prev]")?.focus({preventScroll:true});
     live.textContent=`Card ${selectedCommCard+1} of ${count}: ${cardsList[selectedCommCard].title}`;
@@ -2552,7 +2596,7 @@ document.addEventListener("click", event => {
   }
   if (event.target.closest("[data-action='save-message']")) {
     const text = document.querySelector("#phone-message").value;
-    if (text.trim()) { localStorage.setItem("luneura-v4-communicate-draft", text); live.textContent = "Saved as template on this device"; }
+    if (text.trim()) { storageSet("luneura-v4-communicate-draft", text); live.textContent = "Saved as template on this device"; }
   }
   if (event.target.closest("[data-action='make-flashcard']")) {
     const text=document.querySelector("#phone-message")?.value.trim(); if(!text) return;
@@ -2577,7 +2621,7 @@ document.addEventListener("click", event => {
   // ---- plan ----
   const planNow = event.target.closest("[data-plan-now]");
   if (planNow) {
-    localStorage.setItem("luneura-v4-plan", allPlanTasks()[planNow.dataset.planNow]);
+    storageSet("luneura-v4-plan", allPlanTasks()[planNow.dataset.planNow]);
     main.innerHTML = plan();
     live.textContent = `${allPlanTasks()[planNow.dataset.planNow]} moved to Now`;
     return;
@@ -2613,14 +2657,14 @@ document.addEventListener("click", event => {
     return;
   }
   if (event.target.closest("[data-action='clear-task']")) {
-    localStorage.removeItem("luneura-v4-plan");
+    storageRemove("luneura-v4-plan");
     main.innerHTML = plan();
     return;
   }
   const useMemoryPlan=event.target.closest("[data-use-memory-in-plan]");
-  if(useMemoryPlan){const memory=personalKnowledge().find(x=>x.id===useMemoryPlan.dataset.useMemoryInPlan);if(memory){localStorage.setItem("luneura-v4-plan",`Next step: ${memory.title}`);main.innerHTML=plan();live.textContent="Added as your current focus";}return;}
+  if(useMemoryPlan){const memory=personalKnowledge().find(x=>x.id===useMemoryPlan.dataset.useMemoryInPlan);if(memory){storageSet("luneura-v4-plan",`Next step: ${memory.title}`);main.innerHTML=plan();live.textContent="Added as your current focus";}return;}
   if(event.target.closest("[data-dismiss-memory]")){event.target.closest(".planner-memory")?.remove();live.textContent="Saved note hidden for now";return;}
-  if(event.target.closest("[data-keep-now-today]")){const value=localStorage.getItem("luneura-v4-plan");if(value){const key=plannerDateKey(new Date()),days=plannerNotes();days[key]=[...(days[key]||[]),{text:value,color:"mint"}];writeJSON("luneura-v4-plan-days",days);live.textContent="Current Now item kept in today’s planner";}return;}
+  if(event.target.closest("[data-keep-now-today]")){const value=storageGet("luneura-v4-plan");if(value){const key=plannerDateKey(new Date()),days=plannerNotes();days[key]=[...(days[key]||[]),{text:value,color:"mint"}];writeJSON("luneura-v4-plan-days",days);live.textContent="Current Now item kept in today’s planner";}return;}
   if(event.target.closest("[data-open-book-planner]")){profileBookPage=1;profileCalendarCursor=new Date();profileCalendarDay=plannerDateKey(new Date());render("profile");return;}
 
   // ---- understand ----
@@ -2653,7 +2697,7 @@ document.addEventListener("click", event => {
   if (event.target.closest("[data-story-next]")) { storyOpen = ((storyOpen || 0) + 1) % STORIES.length; main.innerHTML = stories(); return; }
   if (event.target.closest("[data-story-shuffle]")) { storyOpen = Math.floor(Math.random()*STORIES.length); main.innerHTML=stories(); return; }
   const storyFeeling=event.target.closest("[data-story-feeling]");
-  if(storyFeeling){document.querySelectorAll("[data-story-feeling]").forEach(b=>b.setAttribute("aria-pressed",String(b===storyFeeling)));localStorage.setItem(`luneura-v4-story-feeling-${storyOpen}`,storyFeeling.dataset.storyFeeling);live.textContent="Reflection saved";}
+  if(storyFeeling){document.querySelectorAll("[data-story-feeling]").forEach(b=>b.setAttribute("aria-pressed",String(b===storyFeeling)));storageSet(`luneura-v4-story-feeling-${storyOpen}`,storyFeeling.dataset.storyFeeling);live.textContent="Reflection saved";}
 
   // ---- parents ----
   const parentTopic = event.target.closest("[data-parent]");
@@ -2806,7 +2850,7 @@ document.addEventListener("input", event => {
   if (event.target.id === "story-note" && storyOpen !== null) {
     const notes = readJSON("luneura-v4-story-notes", {}); notes[storyOpen] = event.target.value; writeJSON("luneura-v4-story-notes", notes);
   }
-  if (event.target.id === "parent-notes") localStorage.setItem("luneura-v4-parent-notes", event.target.value);
+  if (event.target.id === "parent-notes") storageSet("luneura-v4-parent-notes", event.target.value);
   if (event.target.matches("[data-parent-check]")) {
     const box = document.querySelector(".parent-checklist"); const total = box?.querySelectorAll("input").length || 0; const checked = box?.querySelectorAll("input:checked").length || 0;
     const progress = document.querySelector(".parent-progress"); if (progress) progress.textContent = `${checked} of ${total} ideas marked useful`;
@@ -2850,12 +2894,12 @@ document.querySelector("#replay-tour").addEventListener("click", () => {
 // ---- Read this page aloud (native browser speech synthesis, nothing sent anywhere) ----
 const readAloudButton = document.querySelector("#read-aloud-button");
 const readAloudStop = document.querySelector("#read-aloud-stop");
-let readAloudRate = Number(localStorage.getItem("luneura-v4-read-aloud-rate")) || 1;
+let readAloudRate = Number(storageGet("luneura-v4-read-aloud-rate")) || 1;
 document.querySelectorAll("[data-read-rate]").forEach(button => {
   button.setAttribute("aria-pressed", String(Number(button.dataset.readRate) === readAloudRate));
   button.addEventListener("click", () => {
     readAloudRate = Number(button.dataset.readRate);
-    localStorage.setItem("luneura-v4-read-aloud-rate", String(readAloudRate));
+    storageSet("luneura-v4-read-aloud-rate", String(readAloudRate));
     document.querySelectorAll("[data-read-rate]").forEach(b => b.setAttribute("aria-pressed", String(b === button)));
   });
 });
@@ -2892,11 +2936,11 @@ readAloudStop.addEventListener("click", () => {
 const placesButton = document.querySelector("#places-button");
 const placesPanel = document.querySelector("#places-panel");
 
-const appearance = JSON.parse(localStorage.getItem("luneura-v4-canonical-appearance") || "{}") || {};
+const appearance = JSON.parse(storageGet("luneura-v4-canonical-appearance") || "{}") || {};
 const legacyAccentMap = { "#9b4d3a": "#a6452f", "#526d55": "#3f6966", "#496d78": "#3f6966", "#765a78": "#984039", "#80465f": "#a6452f", "#446b6a": "#3f6966", "#5b668d": "#9a5a20", "#6b557d": "#984039" };
 if (legacyAccentMap[appearance.accent]) {
   appearance.accent = legacyAccentMap[appearance.accent];
-  localStorage.setItem("luneura-v4-canonical-appearance", JSON.stringify(appearance));
+  storageSet("luneura-v4-canonical-appearance", JSON.stringify(appearance));
 }
 function applyAppearance() {
   const accent = appearance.accent || "#a6452f";
@@ -2908,20 +2952,20 @@ function applyAppearance() {
 }
 document.querySelectorAll("[data-customize]").forEach(button => button.addEventListener("click", () => {
   appearance[button.dataset.customize] = button.dataset.value;
-  localStorage.setItem("luneura-v4-canonical-appearance", JSON.stringify(appearance));
+  storageSet("luneura-v4-canonical-appearance", JSON.stringify(appearance));
   applyAppearance();
   live.textContent = "Accent color updated";
 }));
 [["calmer-colors", "calmer-colors"], ["larger-text", "larger-text"], ["higher-contrast", "higher-contrast"], ["reduce-motion", "reduce-motion"], ["dark-mode", "dark-mode"]].forEach(([id, className]) => {
   const input = document.querySelector(`#${id}`);
-  const savedRaw = localStorage.getItem(`luneura-v4-${id}`);
+  const savedRaw = storageGet(`luneura-v4-${id}`);
   const osReduced = id === "reduce-motion" && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const saved = savedRaw === null ? osReduced : savedRaw === "true";
   input.checked = saved;
   document.documentElement.classList.toggle(className, saved);
   input.addEventListener("change", () => {
     document.documentElement.classList.toggle(className, input.checked);
-    localStorage.setItem(`luneura-v4-${id}`, String(input.checked));
+    storageSet(`luneura-v4-${id}`, String(input.checked));
   });
 });
 
