@@ -8,6 +8,7 @@ Luna's behavior is set in the ElevenLabs agent, not in this repo. `luna-system-p
 - Adds a rule that Luna is not a therapist or counselor and gives no therapy, treatment plans or guided clinical exercises.
 - Adds a rule that Luna is for people 13 and older. A child under 13 is told kindly and redirected to a grown-up. v9 had wording for talking with children under 8.
 - Crisis section: use the person's own words, be literal, never say "calm down", point to a real person right now, add the Samaritans (116 123) for the UK and Ireland, never describe methods, and don't promise to always be there.
+- Keeps "trusted advisor" from the original brief, but adds "not a friend, a therapist, or a counselor" to limit dependence. Adds a line for returning visitors: welcome them back, and say she doesn't remember earlier conversations.
 - Says Luna runs on an outside voice and AI service and points to the Trust page. v9 said only "no details".
 - Contact: points to the Trust page. v9 said a contact method was "coming soon".
 
