@@ -1806,3 +1806,5 @@ html.reduce-motion .hm-breath-disc,html.reduce-motion .hm-flip-inner{transition:
 .audience-sections ul { margin: 0; padding-left: 20px; line-height: 1.6; }
 .audience-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .audience-actions button { min-height: 44px; padding: 10px 16px; border: 1px solid var(--ink); border-radius: 999px; background: transparent; color: var(--ink); font: inherit; cursor: pointer; }
+
+.team-list { margin: 8px 0 12px; padding-left: 20px; line-height: 1.7; }

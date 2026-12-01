@@ -1267,7 +1267,18 @@ function trust(){
       <article><span>10</span><h2>Luna, the optional voice and text guide</h2><p>Luna is an AI guide you can talk or type with. She runs on an outside service, ElevenLabs, and only starts after you say yes: nothing is sent until then, and what you say or type while you talk with her is processed by that service. She is not a person, a doctor, or a therapist, cannot diagnose, and is not crisis care. Please don't share last names, addresses, school names, or medical details with her. The rest of Luneura works fully without Luna.</p><button class="text-action" data-route="guide">Open the simple, rule-based Guide instead →</button></article>
       <article><span>11</span><h2>Future Guide data handling is not decided</h2><p>Most Luneura data stays in this browser, but a future Guide may need to send messages to a server. Provider, retention, deletion, and security details are still undecided; don't assume the local-first promise above covers future Guide conversations.</p></article>
       <article><span>12</span><h2>Images and stories</h2><p>The illustrations and Luna's avatar were made with AI image tools. They are not photographs or portraits of real people. The stories were written by the Luneura team as composites of common experiences, and are not real people's accounts.</p></article>
-      <article><span>13</span><h2>Who makes Luneura</h2><p>Luneura is made by a team led by Principal Investigator Sahar Jahanikia. Site design and development: Sadhana Arivoli. Team: Pratiksha Saravanan, Tarini Kovelamudi, Allison Mathias, Anya Jain, Isha Singh, and Khushi Chhajer. A contact address for feedback has not been set up yet.</p></article>
+      <article><span>13</span><h2>Who makes Luneura</h2>
+        <ul class="team-list">
+          <li>Sahar Jahanikia, Principal Investigator</li>
+          <li>Sadhana Arivoli, site design and development</li>
+          <li>Pratiksha Saravanan</li>
+          <li>Tarini Kovelamudi</li>
+          <li>Allison Mathias</li>
+          <li>Anya Jain</li>
+          <li>Isha Singh</li>
+          <li>Khushi Chhajer</li>
+        </ul>
+        <p>Questions, corrections or feedback: <a href="mailto:sahar.jahanikia@asdrp.org">sahar.jahanikia@asdrp.org</a> or <a href="mailto:sadhana.arivoli@students.asdrp.org">sadhana.arivoli@students.asdrp.org</a>.</p></article>
     </div>
     <button class="return-home" data-route="home">Return home</button>
   </section>`;
@@ -1739,7 +1750,7 @@ function clinicians() {
     ["What it is not", "It does not assess, diagnose or treat.", ["The check-in is a reflection tool with plain-language results. It has no scores for clinical use and has not been validated.", "It cannot monitor safety or respond to a crisis.", "It does not replace an assessment or ongoing care."]],
     ["How a client might use it with you", "She decides what to bring.", ["My Luneura lets her pick exactly what to share. Nothing is selected by default.", "Her private journal is never included automatically.", "You will not see anything unless she shows you."]],
     ["Evidence", "The research library summarises published studies.", ["Each summary says what was studied, what was found, and what was not shown.", "References that could not be confirmed are labeled as incomplete.", "It is a plain-language summary, not a systematic review."]],
-    ["Review status", "Be aware of what has not been done yet.", ["Content has not had independent clinical, academic or accessibility review, and has not had review by compensated autistic advisors.", "A contact for professional feedback has not been set up yet."]]
+    ["Review status", "Be aware of what has not been done yet.", ["Content has not had independent clinical, academic or accessibility review, and has not had review by compensated autistic advisors.", 'Send feedback to <a href="mailto:sahar.jahanikia@asdrp.org">sahar.jahanikia@asdrp.org</a> or <a href="mailto:sadhana.arivoli@students.asdrp.org">sadhana.arivoli@students.asdrp.org</a>.']]
   ];
   return experienceShell("clinicians", "clinicians-h", "For clinicians & professionals", "What Luneura is and is not", "A short summary for anyone deciding whether to mention it to a client.", `
     <div class="audience-sections">${sections.map(([h, note, items]) => `<section><h2>${h}</h2><p>${note}</p><ul>${items.map(i => `<li>${i}</li>`).join("")}</ul></section>`).join("")}</div>
