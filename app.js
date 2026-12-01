@@ -1448,6 +1448,13 @@ function profile(){
 }
 
 // ---- shared shell for lighter-touch routes ----------------------------------------
+const SITE_CONTENT_UPDATED = "November 2026";
+const CREDIT_PLACES = new Set(["parents","teachers","clinicians","understand","coping","stories","research","resources","schoolguide","books"]);
+function pageCredit(place) {
+  if (!CREDIT_PLACES.has(place)) return "";
+  const sources = place === "research" ? "Every summary names the study it comes from." : place === "resources" ? "These are independent organizations, and we do not run them." : "Sources: see the research library.";
+  return `<p class="page-credit">Written by the Luneura team. Not yet independently reviewed. Site content last updated ${SITE_CONTENT_UPDATED}. ${sources} <button class="text-action" data-route="trust">How this is made</button></p>`;
+}
 function experienceShell(place, id, kicker, title, description, panel, extraClass) {
   return `<section class="scene experience-shell place-${place} ${extraClass || ""}" aria-labelledby="${id}">
     <header class="exp-head">
@@ -2113,6 +2120,7 @@ function render(route, announce = true) {
   if (window.speechSynthesis) window.speechSynthesis.cancel();
   setReadAloudState("idle");
   main.innerHTML = routes[currentRoute]();
+  if (CREDIT_PLACES.has(currentRoute)) { const credit = pageCredit(currentRoute), anchor = main.querySelector(".return-home"); if (anchor) anchor.insertAdjacentHTML("beforebegin", credit); else main.insertAdjacentHTML("beforeend", credit); }
   applyLanguage();
   if(currentRoute==="schoolguide"||currentRoute==="books") window.scrollTo({top:0,behavior:"auto"});
   if(currentRoute==="profile")enhanceScrapbook();

@@ -1823,3 +1823,6 @@ html.reduce-motion .hm-breath-disc,html.reduce-motion .hm-flip-inner{transition:
   .home-scrapbook-hub { grid-template-columns: minmax(0, .85fr) minmax(0, 1fr); gap: 22px; padding-inline: 24px; }
   .home-book-wrap, .home-book, .home-book-previews, .home-book-previews .hm-peek-card { min-width: 0; max-width: 100%; }
 }
+
+.page-credit { max-width: 70ch; margin: 28px auto 8px; padding: 0 clamp(18px, 3.5vw, 54px); color: var(--muted); font-size: 14px; line-height: 1.55; }
+.page-credit .text-action { display: inline; min-height: 44px; padding: 0 2px; border: 0; background: transparent; color: var(--ink); font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }

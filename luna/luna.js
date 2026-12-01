@@ -359,7 +359,7 @@
     card.appendChild(el("p", {}, "Luna is meant for people 13 and older. If you are under 18, ask a parent or guardian before you start."));
     card.appendChild(el("p", { class: "luna-howto" }, "After you press start, Luna begins listening. Allow your microphone when your browser asks, or use the small chat bubble to type instead."));
     var crisis = el("p", { class: "luna-consent-crisis" });
-    crisis.appendChild(document.createTextNode("If you need help right now, call or text 988 (U.S.) or open "));
+    crisis.appendChild(document.createTextNode("If you need help right now, call or text 988 (U.S.), call 116 123 (UK and Ireland), or open "));
     var res = el("button", { type: "button", class: "luna-link", "data-route": "resources" }, "Resources");
     res.addEventListener("click", closeDialog);
     crisis.appendChild(res);
