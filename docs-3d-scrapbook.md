@@ -1,5 +1,7 @@
 # 3D scrapbook
 
+> Note: `blender-src/` is kept locally and is not in this repository. The paths below that point into it will not exist in a fresh clone.
+
 Route `#scrapbook3d`, opened from My Luneura -> "View my book in 3D". The regular 2D My Luneura scrapbook is unchanged and remains the complete alternative.
 
 ## Files

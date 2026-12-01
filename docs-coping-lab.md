@@ -1,5 +1,7 @@
 # Coping Skills Lab
 
+> Note: `blender-src/` is kept locally and is not in this repository. The build steps below only work on the machine that has it.
+
 Route `#lab`. Open it from **Get support → Coping Skills Lab**, from the Support Kit ("Try this in the Coping Skills Lab" on the four lab supports), or from the "All Luneura spaces" panel. It is a small studio of four optional activities. The studio itself is never required: every station is reachable from the tab row, and every station has a complete **Simple view** that needs no WebGL.
 
 Serve over http (not `file://`):

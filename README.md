@@ -37,7 +37,7 @@ Luneura runs entirely client-side. There is no account, no server, and no analyt
 
 ## Tech stack
 
-Plain HTML, CSS, and vanilla JavaScript. No framework, no build step, no analytics; the only external service is the optional, consent-gated Luna agent. The optional 3D views use a local copy of three.js and `.glb` models built from `blender-src/`.
+Plain HTML, CSS, and vanilla JavaScript. No framework, no build step, no analytics; the only external service is the optional, consent-gated Luna agent. The optional 3D views use a local copy of three.js and `.glb` models built in Blender. The Blender source files are kept locally and are not included in this repository, so the models cannot be rebuilt from here.
 
 ## Running locally
 
@@ -57,7 +57,6 @@ luneura-v4/
 ├── assessment-bank.js    # Question banks for Notice Patterns
 ├── scrapbook3d.js        # 3D My Luneura book (see docs-3d-scrapbook.md)
 ├── lab/                  # Coping Skills Lab modules + styles (see docs-coping-lab.md)
-├── blender-src/          # Reproducible Blender builds for the 3D models
 ├── vendor/three/         # Local three.js (no CDN)
 ├── tests/                # node --test suites (npm test)
 └── assets/                # Static assets, including assets/3d/*.glb

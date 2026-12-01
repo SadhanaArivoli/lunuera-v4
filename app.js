@@ -958,7 +958,7 @@ function stories() {
     <header class="exp-head story-archive-head">
       <p class="exp-kicker">Stories</p>
       <h1 id="stories-h">${s ? s.title : "A listening collection"}</h1>
-      ${s ? `<p class="exp-lede"><strong>Editorial composite story.</strong> It combines recurring experiences and is not presented as one real person's testimony. Take what resonates; leave the rest.</p>` : `<p class="exp-lede">Open an editorial composite story inspired by recurring autistic experiences. These are perspectives, not instructions or universal accounts.</p>`}
+      ${s ? `<p class="exp-lede"><strong>Editorial composite story, written by the Luneura team.</strong> It combines recurring experiences and is not one real person's testimony. Take what resonates; leave the rest.</p>` : `<p class="exp-lede">Open an editorial composite story inspired by recurring autistic experiences. These are perspectives, not instructions or universal accounts.</p>`}
     </header>
     ${s ? `
       <div class="story-letter-desk">
@@ -1266,6 +1266,7 @@ function trust(){
       <article><span>09</span><h2>Review and corrections</h2><p>This version is honest about its limits, but a formal editorial owner, review schedule, correction process, and compensated autistic advisory review still need to be set up before it can be broadly recommended.</p><p class="trust-reviewed">Product information reviewed in this preview: August 2026</p></article>
       <article><span>10</span><h2>Luna, the optional voice and text guide</h2><p>Luna is an AI guide you can talk or type with. She runs on an outside service, ElevenLabs, and only starts after you say yes: nothing is sent until then, and what you say or type while you talk with her is processed by that service. She is not a person, a doctor, or a therapist, cannot diagnose, and is not crisis care. Please don't share last names, addresses, school names, or medical details with her. The rest of Luneura works fully without Luna.</p><button class="text-action" data-route="guide">Open the simple, rule-based Guide instead →</button></article>
       <article><span>11</span><h2>Future Guide data handling is not decided</h2><p>Most Luneura data stays in this browser, but a future Guide may need to send messages to a server. Provider, retention, deletion, and security details are still undecided; don't assume the local-first promise above covers future Guide conversations.</p></article>
+      <article><span>12</span><h2>Images and stories</h2><p>The illustrations and Luna's avatar were made with AI image tools. They are not photographs or portraits of real people. The stories were written by the Luneura team as composites of common experiences, and are not real people's accounts.</p></article>
     </div>
     <button class="return-home" data-route="home">Return home</button>
   </section>`;
