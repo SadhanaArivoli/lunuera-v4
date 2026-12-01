@@ -1837,6 +1837,32 @@ html.reduce-motion .hm-breath-disc,html.reduce-motion .hm-flip-inner{transition:
 .video-transcript { padding: 12px 18px 18px; background: #fff; color: var(--ink); border-radius: 0 0 18px 18px; font-size: 15px; line-height: 1.55; }
 .video-transcript summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 700; }
 .video-transcript p { margin: 0 0 10px; }
+/* Contrast: calmer-colors number badges, and the preferences icon */
+html.calmer-colors { --sea-glass: #b4c0ba; }
+.preferences span[aria-hidden="true"] { color: #8a4234; }
+.preferences span:not([aria-hidden]) { color: var(--ink); }
+.noscript-note, .browser-note { margin: 0; padding: 14px clamp(18px, 4vw, 40px); background: #fff3dc; color: #3b2a14; font-size: 15px; line-height: 1.5; border-bottom: 1px solid #d8c39a; }
+.browser-note { position: relative; z-index: 1; margin-top: 68px; }
+.print-only { display: none; }
+
+/* Printing the people-and-practice pages: plain, ink-friendly, links spelled out */
+@media print {
+  body:is([data-current-route="parents"], [data-current-route="teachers"], [data-current-route="clinicians"], [data-current-route="privacy"], [data-current-route="terms"], [data-current-route="accessibility"], [data-current-route="trust"], [data-current-route="resources"], [data-current-route="schoolguide"]) {
+    background: #fff !important; color: #000 !important; font-size: 11pt;
+  }
+  body:is([data-current-route="parents"], [data-current-route="teachers"], [data-current-route="clinicians"], [data-current-route="privacy"], [data-current-route="terms"], [data-current-route="accessibility"], [data-current-route="trust"], [data-current-route="resources"], [data-current-route="schoolguide"]) :is(.site-footer, .guide-access, .luna-launcher, [class*="luna-"], #preferences-panel, #places-panel, .skip-link, .live-region, .video-modal, .audience-actions, .parent-school-guide, .parent-clipboard, .browser-note, .noscript-note) { display: none !important; }
+  body[data-current-route="parents"] .print-only { display: block !important; }
+  body:is([data-current-route="parents"], [data-current-route="teachers"], [data-current-route="clinicians"], [data-current-route="privacy"], [data-current-route="terms"], [data-current-route="accessibility"], [data-current-route="trust"]) #scene-main { padding: 0 !important; }
+  body:is([data-current-route="parents"], [data-current-route="teachers"], [data-current-route="clinicians"], [data-current-route="privacy"], [data-current-route="terms"], [data-current-route="accessibility"], [data-current-route="trust"]) #scene-main::before { content: "Luneura: private support for autistic girls and women"; display: block; margin-bottom: 8pt; color: #444; font-size: 9pt; }
+  body:is([data-current-route="parents"], [data-current-route="teachers"], [data-current-route="clinicians"], [data-current-route="privacy"], [data-current-route="terms"], [data-current-route="accessibility"], [data-current-route="trust"]) :is(.scene, .exp-panel, .experience-shell) { padding: 0 !important; margin: 0 !important; box-shadow: none !important; background: #fff !important; }
+  body:is([data-current-route="parents"], [data-current-route="teachers"], [data-current-route="clinicians"], [data-current-route="privacy"], [data-current-route="terms"], [data-current-route="accessibility"], [data-current-route="trust"]) main a[href^="http"]::after,
+  body:is([data-current-route="parents"], [data-current-route="teachers"], [data-current-route="clinicians"], [data-current-route="privacy"], [data-current-route="terms"], [data-current-route="accessibility"], [data-current-route="trust"]) main a[href^="mailto:"]::after { content: " (" attr(href) ")"; font-size: 9pt; word-break: break-all; }
+  .audience-sections { display: block !important; }
+  .audience-sections section, .print-topic { break-inside: avoid; border: 1px solid #999 !important; border-radius: 0 !important; background: #fff !important; margin: 0 0 8pt; padding: 8pt 10pt; }
+  .print-topic h3 { margin: 0 0 2pt; font-size: 12pt; }
+  .print-topic p { margin: 0 0 4pt; }
+}
+
 /* ==== Readable, uniform type (keep this block last) ====================================
    One typeface, sentence-case labels and normal letter spacing everywhere. The only
    exceptions are the fonts people choose themselves for their Journal page and scrapbook. */

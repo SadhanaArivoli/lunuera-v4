@@ -77,3 +77,7 @@ luneura-v4/
 ## License
 
 All rights reserved by the Luneura team for now. See `LICENSE`. Third-party components keep their own licenses, listed in `THIRD_PARTY_NOTICES.md`.
+
+## Browser support
+
+Luneura needs JavaScript and a current browser: Chrome and Edge 111 or newer, Firefox 121 or newer, and Safari 16.4 or newer, on computers, phones and tablets. These minimums come from the features the code uses: CSS `color-mix()` (Chrome 111, Firefox 113, Safari 16.2), the `:has()` selector (Chrome 105, Firefox 121, Safari 15.4), and import maps for the 3D views (Chrome 89, Firefox 108, Safari 16.4). They have not been tested on every version. Older browsers show a notice, and the 3D views may not work.

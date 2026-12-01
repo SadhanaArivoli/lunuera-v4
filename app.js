@@ -1062,6 +1062,8 @@ function parents() {
         <label class="clipboard-notes">Notes we both agree can be kept<textarea id="parent-notes" placeholder="What helped? What should we try differently?">${escapeHTML(storageGet("luneura-v4-parent-notes") || "")}</textarea></label>
       </div>
     </div>
+    <div class="audience-actions"><button data-action="print-page">Print the support sheet</button></div>
+    <section class="print-only"><h2>Shared support sheet</h2><p>Use together. Skip anything that does not fit.</p>${topics.map(([name, note, steps]) => `<div class="print-topic"><h3>${name}</h3><p>${note}</p><ul>${steps.map(step => `<li>${step}</li>`).join("")}</ul></div>`).join("")}</section>
   `, "parents");
 }
 
@@ -1105,9 +1107,32 @@ const ASSESSMENT_STORAGE_KEY = "luneura-v4-assessment-result";
 function saveAssessmentResult(){ writeJSON(ASSESSMENT_STORAGE_KEY, {mode:patternState.mode, ageGroup:patternState.ageGroup, answers:patternState.answers}); }
 function loadAssessmentResult(){ return readJSON(ASSESSMENT_STORAGE_KEY, null); }
 const savedAssessmentResult = loadAssessmentResult();
-let patternState = savedAssessmentResult
+// An unfinished check-in is kept only for this tab (session storage), so a reload does not
+// lose 35 answers. It is cleared when the check-in finishes, restarts, or data is cleared.
+const CHECKIN_PROGRESS_KEY = "luneura-v4-checkin-progress";
+function loadCheckinProgress() {
+  try {
+    const saved = JSON.parse(sessionGet(CHECKIN_PROGRESS_KEY) || "null");
+    const group = saved && AGE_GROUPS[saved.ageGroup];
+    if (!group || saved.mode !== group.mode) return null;
+    const total = assessmentQuestions(saved.ageGroup).length;
+    if (!Number.isInteger(saved.index) || saved.index < 0 || saved.index >= total) return null;
+    if (!saved.answers || typeof saved.answers !== "object" || Array.isArray(saved.answers)) return null;
+    const answers = {};
+    for (const [key, value] of Object.entries(saved.answers)) {
+      const i = Number(key);
+      if (Number.isInteger(i) && i >= 0 && i < total && Number.isInteger(value) && value >= 0 && value <= 4) answers[i] = value;
+    }
+    return { step: "questions", mode: saved.mode, ageGroup: saved.ageGroup, index: saved.index, answers, consented: true };
+  } catch { return null; }
+}
+function saveCheckinProgress() {
+  if (patternState.step === "questions") sessionSet(CHECKIN_PROGRESS_KEY, JSON.stringify({ mode: patternState.mode, ageGroup: patternState.ageGroup, index: patternState.index, answers: patternState.answers }));
+  else sessionRemove(CHECKIN_PROGRESS_KEY);
+}
+let patternState = loadCheckinProgress() || (savedAssessmentResult
   ? {step:"results", mode:savedAssessmentResult.mode, ageGroup:savedAssessmentResult.ageGroup, index:0, answers:savedAssessmentResult.answers, consented:true}
-  : {step:"intro",mode:"self",ageGroup:null,index:0,answers:{},consented:false};
+  : {step:"intro",mode:"self",ageGroup:null,index:0,answers:{},consented:false});
 function currentAgeGroup(){return AGE_GROUPS[patternState.ageGroup];}
 function assessmentQuestions(ageGroupId){return (window.OG_ASSESSMENT_BANKS&&window.OG_ASSESSMENT_BANKS[ageGroupId])||[];}
 function interpretCategory(categoryId,percentage){const cat=ASSESSMENT_CATEGORIES.find(c=>c.id===categoryId);const table=cat&&cat.scoringType==="strength"?STRENGTH_TIERS:CHALLENGE_TIERS;return (table.find(t=>percentage<=t.max)||table[table.length-1]).label;}
@@ -1137,6 +1162,7 @@ function assessmentRadarSVG(categories){
   return `<svg viewBox="${-vpad} 0 ${size+vpad*2} ${size+24}" role="img" aria-label="Category scores shown as a shape"><g transform="translate(0,12)">${rings}${spokes}<polygon points="${poly}" fill="rgba(122,166,158,.4)" stroke="#7aa69e" stroke-width="2" />${labels}</g></svg>`;
 }
 function assessment(){
+  saveCheckinProgress();
   if(patternState.step==="intro") return `<section class="scene assessment-experience pattern-experience" aria-labelledby="patterns-h"><div class="assessment-desk"><div class="assessment-folder pattern-folder"><p class="exp-kicker">What feels familiar</p><h1 id="patterns-h">A short check-in</h1><p>This is a light, age-aware check-in about everyday experiences. It gives plain-language results, not a diagnosis, a label, or a comparison to anyone else.</p><p class="pattern-welcome">You are welcome if you are diagnosed, self-identify, are questioning, or are simply curious about your experiences. Stress, anxiety, ADHD, trauma, sensory differences, personality, and life circumstances can overlap with many of these experiences.</p><div class="pattern-paths"><button data-pattern-mode="self"><strong>Check in for myself</strong><span>For teens and adults, about your own experiences</span></button><button data-pattern-mode="together"><strong>Check in together</strong><span>For a parent or supporter, about a younger child</span></button></div><p class="assessment-privacy">Plain-language results · skip anything · never a diagnosis</p></div></div><button class="return-home" data-route="home">Return home</button></section>`;
   if(patternState.step==="together") return `<section class="scene assessment-experience pattern-experience"><header class="exp-head"><p class="exp-kicker">Notice together</p><h1>Be curious before making a conclusion</h1><p class="exp-lede">A supporter can notice what happens outside. Only she can tell you what it feels like inside, and sometimes she may not have words yet.</p></header><div class="notice-together-board">${[["What have you noticed?","Describe the situation without assigning a motive."],["What has she told you?","Use her words when possible. Do not replace them with your interpretation."],["What could you ask?","Try: ‘What part was hardest?’ or ‘Would you like ideas or just company?’"],["What could you try together?","Choose one small, optional change. Make sure no is allowed."],["Did it actually help?","Ask later. Keep, change, or stop the idea based on her experience."]].map(([h,p],i)=>`<article><span>0${i+1}</span><h2>${h}</h2><p>${p}</p></article>`).join("")}</div><div class="pattern-footer-actions"><button class="primary-action" data-pattern-back="intro">Back</button><button class="text-action" data-route="parents">Open Parents & Supporters →</button></div><button class="return-home" data-route="home">Return home</button></section>`;
   if(patternState.step==="ageSelect"){
@@ -1684,7 +1710,7 @@ function teachers() {
   return experienceShell("teachers", "teachers-h", "For teachers & schools", "Supporting an autistic girl in your classroom", "Practical starting points. Ask the student first.", `
     <p class="audience-draft"><strong>Draft.</strong> This page has not yet been reviewed by autistic educators or clinicians. Treat it as a starting point and check it with the student.</p>
     <div class="audience-sections">${sections.map(([h, note, items]) => `<section><h2>${h}</h2><p>${note}</p><ul>${items.map(i => `<li>${i}</li>`).join("")}</ul></section>`).join("")}</div>
-    <div class="audience-actions"><button data-route="schoolguide">School support guide (IEPs and 504 plans)</button><button data-route="parents">For parents &amp; supporters</button><button data-route="trust">How Luneura works</button></div>
+    <div class="audience-actions"><button data-action="print-page">Print this page</button><button data-route="schoolguide">School support guide (IEPs and 504 plans)</button><button data-route="parents">For parents &amp; supporters</button><button data-route="trust">How Luneura works</button></div>
   `, "teachers");
 }
 
@@ -1698,7 +1724,7 @@ function clinicians() {
   ];
   return experienceShell("clinicians", "clinicians-h", "For clinicians & professionals", "What Luneura is and is not", "A short summary for anyone deciding whether to mention it to a client.", `
     <div class="audience-sections">${sections.map(([h, note, items]) => `<section><h2>${h}</h2><p>${note}</p><ul>${items.map(i => `<li>${i}</li>`).join("")}</ul></section>`).join("")}</div>
-    <div class="audience-actions"><button data-route="research">Research library</button><button data-route="trust">Trust &amp; privacy</button><button data-route="assessment">Try the check-in</button></div>
+    <div class="audience-actions"><button data-action="print-page">Print this page</button><button data-route="research">Research library</button><button data-route="trust">Trust &amp; privacy</button><button data-route="assessment">Try the check-in</button></div>
   `, "clinicians");
 }
 
@@ -1708,7 +1734,7 @@ function legalPage(route, id, kicker, title, lede, sections) {
   return experienceShell(route, id, kicker, title, lede, `
     <p class="audience-draft"><strong>Last updated ${LEGAL_UPDATED}.</strong> This page is written in plain language and has not yet been reviewed by a lawyer.</p>
     <div class="audience-sections">${sections.map(([h, paras]) => `<section><h2>${h}</h2>${paras.map(p => `<p>${p}</p>`).join("")}</section>`).join("")}</div>
-    <div class="audience-actions"><button data-route="trust">Trust &amp; privacy</button><button data-route="home">Return home</button></div>
+    <div class="audience-actions"><button data-action="print-page">Print this page</button><button data-route="trust">Trust &amp; privacy</button><button data-route="home">Return home</button></div>
   `, route);
 }
 
@@ -1716,7 +1742,7 @@ function privacy() {
   return legalPage("privacy", "privacy-h", "Privacy policy", "What happens to your information", "Short version: Luneura keeps what you write on your own device. It has no accounts, no ads, no cookies and no analytics.", [
     ["Who runs Luneura", ["Luneura is made by a team led by Principal Investigator Sahar Jahanikia (see the Trust page for the team). Questions about privacy: " + LEGAL_CONTACT + "."]],
     ["What we collect", ["We do not collect your name, email, journal entries, check-in answers or anything else you type. There are no accounts. Luneura does not use cookies, advertising, or analytics or tracking tools.", "Like any website, whoever hosts these pages may keep basic server logs, such as your IP address and which pages were requested. We do not use them to identify visitors."]],
-    ["What stays on your device", ["Anything you save, such as journal entries, your plan, your support kit, saved items, check-in answers and results, drafts, language and display settings, and how Luna looks, is stored in your browser's local storage on this device. Choosing the session-only Journal option means it is erased when you close the tab.", "It does not follow you to another device. Anyone who can use this browser profile could open it, so use the session-only option on shared computers.", "You control it. In My Luneura you can download your data or clear everything saved on this device. Clearing your browser data also erases it."]],
+    ["What stays on your device", ["Anything you save, such as journal entries, your plan, your support kit, saved items, check-in answers and results, drafts, language and display settings, and how Luna looks, is stored in your browser's local storage on this device. A check-in you have not finished is kept only until you close the tab. Choosing the session-only Journal option means it is erased when you close the tab.", "It does not follow you to another device. Anyone who can use this browser profile could open it, so use the session-only option on shared computers.", "You control it. In My Luneura you can download your data or clear everything saved on this device. Clearing your browser data also erases it."]],
     ["Luna, the optional voice and text guide", ["Luna is an AI guide that runs on an outside service, ElevenLabs. Nothing is sent to ElevenLabs until you agree and press start. After that, what you say or type is processed, and may be recorded and stored, by ElevenLabs and the AI providers it uses, and your browser contacts ElevenLabs and the services it uses to load Luna. Their handling of that information is covered by their own policies, which we do not control. ElevenLabs' policy: <a href=\"https://elevenlabs.io/privacy-policy\" target=\"_blank\" rel=\"noopener noreferrer\">ElevenLabs privacy policy</a>.", "Please do not share last names, addresses, school names or medical details with Luna. Luna is meant for people 13 and older. If you are under 18, ask a parent or guardian before using her. Everything else on Luneura works without Luna."]],
     ["Children", ["Luneura does not collect information from anyone, including children, because it does not collect information at all. A parent or supporter can use \"Check in together\" to answer about a younger child. The answers stay on that device like everything else.", "Luna is the one exception, and is not meant for children under 13."]],
     ["Links to other sites", ["Luneura links to other websites, such as research papers, Spotify, bookstores and support organizations. Those sites have their own privacy practices. We do not add tracking to these links."]],
@@ -1743,6 +1769,7 @@ function accessibilityStatement() {
     ["Our goal", ["We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.2, level AA. We have not had an independent accessibility audit, so we cannot say we fully meet it."]],
     ["What is built in", ["There is a skip link, every page has a title and main heading, and the site can be used with a keyboard. \"Make this easier\" at the top lets you choose calmer colors, larger text, higher contrast, and reduced motion. The 3D scrapbook and Coping Skills Lab have simpler 2D versions. Nothing plays sound or video on its own. Text can be read aloud, and Luna can be used by typing instead of speaking."]],
     ["Known gaps", ["Page links are buttons, not links, so they cannot be opened in a new tab. Some headings skip a level on the home page. A few tap targets are smaller than 44 pixels. Spanish and French translations are partial. The intro video has a written text version but no caption file yet. We have not yet tested with screen readers or with disabled users, and plan to."]],
+    ["Browsers and devices", ["Luneura needs JavaScript. It is built for current browsers: Chrome and Edge 111 or newer, Firefox 121 or newer, and Safari 16.4 or newer, on computers, phones and tablets. Older browsers may show missing colors or broken layouts, and the 3D views may not work."]],
     ["Tell us what is hard", ["If something on Luneura is hard to use, or you need information in another form, tell us: " + LEGAL_CONTACT + ". Please say which page and what device or assistive technology you use."]]
   ]);
 }
@@ -2338,6 +2365,7 @@ document.addEventListener("click", event => {
   const copyCard=event.target.closest("[data-copy-card]");
   if(copyCard){const card=communicationCards().find(c=>c.id===copyCard.dataset.copyCard);if(card)navigator.clipboard?.writeText(card.text);live.textContent="Flashcard copied";return;}
   if(event.target.closest("[data-action='print-scrapbook']")){window.print();return;}
+  if(event.target.closest("[data-action='print-page']")){window.print();return;}
   const profileEntry=event.target.closest("[data-profile-entry]");
   if(profileEntry){activeEntryId=profileEntry.dataset.profileEntry;render("journal");return;}
   const profilePlanDay=event.target.closest("[data-profile-plan-day]");
@@ -2543,7 +2571,7 @@ document.addEventListener("click", event => {
   if (event.target.closest("[data-action='clear-all-data']")) {
     if (confirm("Clear all local Luneura data? This removes your journal, kit, saved research, and preferences from this device.")) {
       storageKeys().filter(k=>k.startsWith("luneura-v4-")).forEach(k=>storageRemove(k));
-      sessionRemove("luneura-v4-journal-session"); sessionJournalEntries=[];
+      sessionRemove("luneura-v4-journal-session"); sessionRemove(CHECKIN_PROGRESS_KEY); sessionJournalEntries=[];
       render("home");
       live.textContent = "All local data cleared";
     }
@@ -2971,6 +2999,19 @@ document.querySelectorAll("[data-customize]").forEach(button => button.addEventL
 
 applyAppearance();
 applyLanguage();
+
+// Tell people on a browser that is too old for the site's CSS, instead of showing a broken page.
+(function showOldBrowserNotice() {
+  try {
+    const supported = window.CSS && CSS.supports && CSS.supports("color: color-mix(in srgb, red, blue)") && CSS.supports("selector(:has(a))");
+    if (supported) return;
+    const note = document.createElement("p");
+    note.className = "browser-note";
+    note.setAttribute("role", "note");
+    note.textContent = "Your browser is a bit out of date, so some colors or layouts may look off. Updating it should fix that.";
+    main.before(note);
+  } catch {}
+})();
 const requestedBookPage=new URLSearchParams(location.search).get("book");
 if(requestedBookPage&&location.hash.slice(1)==="profile"){const pages={cover:0,planner:1,journal:2,supports:3,flashcards:4,saved:5,noticed:6,share:7};if(requestedBookPage in pages)profileBookPage=pages[requestedBookPage];}
 render(location.hash.slice(1) || "home", false);
