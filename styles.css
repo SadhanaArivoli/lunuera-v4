@@ -1826,3 +1826,14 @@ html.reduce-motion .hm-breath-disc,html.reduce-motion .hm-flip-inner{transition:
 
 .page-credit { max-width: 70ch; margin: 28px auto 8px; padding: 0 clamp(18px, 3.5vw, 54px); color: var(--muted); font-size: 14px; line-height: 1.55; }
 .page-credit .text-action { display: inline; min-height: 44px; padding: 0 2px; border: 0; background: transparent; color: var(--ink); font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+/* Visible keyboard focus on selected (pressed) controls, which had no outline */
+[aria-pressed="true"]:focus-visible, .chip.is-active:focus-visible, .language-controls button[aria-pressed="true"]:focus-visible {
+  outline: 3px solid var(--focus, #264d48) !important; outline-offset: 3px !important; box-shadow: none !important;
+}
+/* Text version of the intro video */
+.video-modal video { max-height: 58vh; }
+.video-transcript > div { max-height: 26vh; overflow: auto; padding-top: 4px; }
+.video-transcript { padding: 12px 18px 18px; background: #fff; color: var(--ink); border-radius: 0 0 18px 18px; font-size: 15px; line-height: 1.55; }
+.video-transcript summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 700; }
+.video-transcript p { margin: 0 0 10px; }

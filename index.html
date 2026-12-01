@@ -14,7 +14,7 @@
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <title>Luneura: private support for autistic girls and women</title>
     <script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/examples/jsm/"}}</script>
-    <link rel="stylesheet" href="styles.css?v=93" />
+    <link rel="stylesheet" href="styles.css?v=95" />
     <link rel="stylesheet" href="lab/lab.css?v=1" />
     <link rel="stylesheet" href="luna/luna.css?v=5" />
     <script>
@@ -106,7 +106,7 @@
       <button data-route="trust"><span>11</span><b data-i18n="space-trust">Trust, privacy & how it works</b></button>
     </aside>
 
-    <aside class="preferences-panel" id="preferences-panel" hidden>
+    <aside class="preferences-panel" id="preferences-panel" role="dialog" aria-label="Display preferences" hidden>
       <h2 data-i18n="preferences-title">Make this page easier</h2>
       <label><input type="checkbox" id="calmer-colors" /> <span data-i18n="preferences-colors">Calmer colors</span></label>
       <label><input type="checkbox" id="larger-text" /> <span data-i18n="preferences-text">Larger text</span></label>
@@ -148,6 +148,16 @@
       <div class="video-modal-frame">
         <button class="video-modal-close" id="intro-video-close" aria-label="Close video">✕</button>
         <video id="intro-video-el" src="assets/video/intro.mp4" controls playsinline preload="none"></video>
+        <details class="video-transcript">
+          <summary>Read a text version of this video</summary>
+          <div>
+            <p>This is a description of what the video shows, written from its on-screen text. It lasts about 90 seconds.</p>
+            <p><strong>Opening.</strong> The Luneura logo appears with the words "Understand yourself. Find what helps."</p>
+            <p><strong>Support: Find what helps.</strong> Support cards appear: noise-canceling headphones, earplugs, a stim or fidget item, and a weighted lap pad. The headphones card explains what they are (over-ear headphones that reduce background sound), when they might help (loud, unpredictable, or crowded environments), what the evidence suggests (widely used sensory accommodation, with strong anecdotal and clinical-practice support, though rigorous controlled studies are limited), and when they may not help (they can make it harder to hear speech or hazards, so consider transparency-mode options where safety matters). A button says "Add to my kit." Then a Calm reset circle says "Breathe in."</p>
+            <p><strong>Reflect in your own way.</strong> Two communication cards appear: "I would be able to participate more fully if we could adjust this. What I need is…" and "I need more time." A journal page dated August 26, 2026 begins "Hallway between 2nd", with a sticky note that says "no perfect words needed." A chat labeled "Luneura Guide, rule-based, not AI" shows a message, "I'm not sure what I need right now," and the guide replying, "That's okay to not know yet. Want to notice a pattern, write something down, or just look at what's here?" A caption reads "Or just ask," followed by a line saying it is a simple chat helper, not a substitute for real support.</p>
+            <p><strong>My Luneura.</strong> A spiral notebook opens with tabs for Cover, Journal, Supports, Noticed, and Share. One page, "Thing I noticed," reads "Sensory environments. Busy or unpredictable places can take more energy than other people realize." Another, "Support kit," reads "Noise-canceling headphones. Kept because it actually helped: loud, unpredictable environments."</p>
+          </div>
+        </details>
       </div>
     </div>
 
@@ -169,8 +179,8 @@
     <script src="iep-guide.js?v=1"></script>
     <script src="books-guide.js?v=1"></script>
     <script src="assessment-bank.js?v=1"></script>
-    <script src="app.js?v=104"></script>
+    <script src="app.js?v=105"></script>
     <script src="luna/luna-config.js?v=2"></script>
-    <script src="luna/luna.js?v=14"></script>
+    <script src="luna/luna.js?v=15"></script>
   </body>
 </html>
