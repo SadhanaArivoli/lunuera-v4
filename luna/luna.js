@@ -32,7 +32,7 @@
   var AURA = [["#a385c9", "Lavender"], ["#7ec4a8", "Mint"], ["#7da8d4", "Sky"], ["#d8a5b3", "Rose"], ["#d6b85c", "Gold"]];
   var EXPRESSIONS = [["soft", "Soft smile"], ["calm", "Calm eyes"], ["focused", "Focused"], ["bright", "Bright"], ["thinking", "Thinking"]];
   var STYLES = [["short", "Short"], ["long", "Long"], ["curly", "Curly"], ["braids", "Two braids"], ["ponytail", "Ponytail"], ["bun", "Bun"]];
-  var ACCESSORIES = [["none", "None"], ["glasses", "Glasses"], ["headphones", "Headphones"], ["clip", "Hair clip"], ["bow", "Bow"], ["flower", "Flower"], ["headband", "Headband"], ["earrings", "Earrings"], ["stars", "Stars"]];
+  var ACCESSORIES = [["none", "None"], ["glasses", "Glasses"], ["headphones", "Headphones"], ["clip", "Hair clip"], ["bow", "Bow"], ["flower", "Flower"], ["headband", "Headband"], ["earrings", "Earrings"], ["butterfly", "Butterfly clip"], ["tiara", "Tiara"], ["beanie", "Beanie"], ["beret", "Beret"], ["scarf", "Scarf"], ["freckles", "Freckles"], ["stars", "Stars"]];
   var DEFAULT_LOOK = { hair: "#a385c9", style: "long", skin: "#d9a8a0", aura: "#a385c9", expression: "soft", accessory: "clip" };
 
   function inList(list, value) {
@@ -177,7 +177,31 @@
       }
       s += '<circle cx="68" cy="33" r="2.6" fill="#f2c84b"/></g>';
     } else if (a === "earrings") {
-      s += '<g fill="none" stroke="#d6b85c" stroke-width="1.8"><circle cx="24.5" cy="68" r="3"/><circle cx="75.5" cy="68" r="3"/></g>';
+      s += '<g fill="none" stroke="#b98a2e" stroke-width="2"><circle cx="24.5" cy="68" r="3"/><circle cx="75.5" cy="68" r="3"/></g>';
+    } else if (a === "butterfly") {
+      s += '<g transform="rotate(-18 33 37)"><ellipse cx="29" cy="34" rx="4.6" ry="3.6" fill="' + accent + '"/><ellipse cx="37" cy="34" rx="4.6" ry="3.6" fill="' + accent + '"/>' +
+        '<ellipse cx="29.8" cy="39.4" rx="3.2" ry="2.6" fill="#f2a9bf"/><ellipse cx="36.2" cy="39.4" rx="3.2" ry="2.6" fill="#f2a9bf"/>' +
+        '<rect x="32" y="31" width="2" height="11" rx="1" fill="#2b2440"/></g>';
+    } else if (a === "tiara") {
+      s += '<path d="M35 34 L38 26.5 L42.5 31 L50 21.5 L57.5 31 L62 26.5 L65 34 Q50 30.5 35 34 Z" fill="#d6b85c" stroke="#b98a2e" stroke-width="0.8" stroke-linejoin="round"/>' +
+        '<circle cx="50" cy="27.5" r="2.2" fill="#f2a9bf"/><circle cx="39.5" cy="30.5" r="1.3" fill="#7da8d4"/><circle cx="60.5" cy="30.5" r="1.3" fill="#7da8d4"/>';
+    } else if (a === "beanie") {
+      s += '<path d="M23 44 C23 28 35 19.5 50 19.5 C65 19.5 77 28 77 44 Z" fill="' + accent + '"/>' +
+        '<g stroke="#2b2440" stroke-opacity="0.14" stroke-width="1.4"><path d="M36 24 L35 41"/><path d="M50 20 L50 41"/><path d="M64 24 L65 41"/></g>' +
+        '<rect x="21" y="39.5" width="58" height="8.5" rx="4.25" fill="#6d5196"/>' +
+        '<circle cx="50" cy="17" r="5.2" fill="#f2a9bf"/>';
+    } else if (a === "beret") {
+      s += '<g transform="rotate(-10 55 32)"><ellipse cx="55" cy="32.5" rx="25" ry="8.5" fill="' + accent + '"/><ellipse cx="55" cy="35.5" rx="20" ry="3" fill="#6d5196"/>' +
+        '<rect x="54" y="21" width="2.4" height="4.5" rx="1.2" fill="#6d5196"/></g>';
+    } else if (a === "scarf") {
+      s += '<path d="M33 85 Q50 95 67 85 L69 91.5 Q50 103 31 91.5 Z" fill="' + accent + '"/>' +
+        '<path d="M57 92 L60.5 106 L67.5 104 L64 90 Z" fill="#6d5196"/>' +
+        '<g stroke="#fff" stroke-opacity="0.45" stroke-width="1.2"><path d="M40 91 L41 95"/><path d="M50 93 L50 97.5"/><path d="M60 91 L59 95"/></g>';
+    } else if (a === "freckles") {
+      s += '<g fill="#8a4a2e" opacity="0.8">' +
+        [[34.5, 58.5], [38, 59.5], [35.5, 61.5], [40.5, 61], [65.5, 58.5], [62, 59.5], [64.5, 61.5], [59.5, 61]].map(function (d) {
+          return '<circle cx="' + d[0] + '" cy="' + d[1] + '" r="0.9"/>';
+        }).join("") + "</g>";
     } else if (a === "headband") {
       s += '<path d="M24.5 49 C27 35 37.5 29.5 50 29.5 C62.5 29.5 73 35 75.5 49" stroke="' + accent + '" stroke-width="4.2" fill="none" stroke-linecap="round"/>';
     }
