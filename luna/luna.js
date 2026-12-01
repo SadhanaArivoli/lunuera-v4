@@ -64,6 +64,9 @@
     if (style === "long") {
       return '<path d="M21 52 C18 70 19 88 24 98 L76 98 C81 88 82 70 79 52 Z" fill="' + color + '"/>';
     }
+    if (style === "short") {
+      return '<path d="M21 52 C19.5 64 20 74 23 81 Q50 86 77 81 C80 74 80.5 64 79 52 Z" fill="' + color + '"/>';
+    }
     if (style === "curly") {
       var out = '<g fill="' + color + '">';
       for (var a = 150; a <= 390; a += 20) {
@@ -86,8 +89,9 @@
     // Half-circle cap with a soft side-swept fringe; sides stop above the ears.
     var cap = '<path d="M22 56 C20.5 40 33 26.5 50 26.5 C67 26.5 79.5 40 78 56 C76.5 46 70 39.5 61 38.5 Q47 40 36 47 C30 49.5 25 52 22 56 Z" fill="' + color + '"/>';
     if (style === "short") {
-      cap += '<path d="M21.6 48 C20.8 55 21.3 61 23.6 66 L28.4 64 C27.2 58 27.6 52 29.6 46 Z" fill="' + color + '"/>' +
-        '<path d="M78.4 48 C79.2 55 78.7 61 76.4 66 L71.6 64 C72.8 58 72.4 52 70.4 46 Z" fill="' + color + '"/>';
+      // neck-length bob: side pieces cover the ears and curve in just below the jaw
+      cap += '<path d="M21.2 47 C18.8 58 19.4 71 23 79 Q27.5 82 32 79.5 C28.6 70 27.8 58 29.6 46 Z" fill="' + color + '"/>' +
+        '<path d="M78.8 47 C81.2 58 80.6 71 77 79 Q72.5 82 68 79.5 C71.4 70 72.2 58 70.4 46 Z" fill="' + color + '"/>';
     }
     if (style === "long") {
       cap += '<path d="M21.5 48 C19.5 64 20.5 78 25.5 90 L31.5 90 C27.5 77 27 63 30 46 Z" fill="' + color + '"/>' +
