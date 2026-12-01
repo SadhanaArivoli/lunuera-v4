@@ -2,6 +2,7 @@
   "name": "luneura-v4",
   "private": true,
   "scripts": {
-    "test": "node --test tests/*.test.mjs"
+    "test": "node --test tests/*.test.mjs",
+    "stamp": "node tools/stamp-versions.mjs"
   }
 }

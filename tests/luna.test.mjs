@@ -3,11 +3,12 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 const read = (p) => readFile(new URL(p, import.meta.url), "utf8");
-const [html, lunaJs, lunaConfig, appJs] = await Promise.all([
+const [html, lunaJs, lunaConfig, appJs, lunaCss] = await Promise.all([
   read("../index.html"),
   read("../luna/luna.js"),
   read("../luna/luna-config.js"),
   read("../app.js"),
+  read("../luna/luna.css"),
 ]);
 
 test("index.html loads Luna's files locally but never an outside script directly", () => {
@@ -36,11 +37,60 @@ test("consent is session-only and the avatar look is device-only, both under the
 });
 
 test("Luna's look can be customized and is limited to known options", () => {
-  for (const group of ["Hair", "Skin", "Glow", "Expression", "Accessory"]) {
+  for (const group of ["Hair colour", "Hair style", "Skin", "Expression", "Top", "Top colour", "On the head", "In the hair", "Glasses", "Ears", "Around the neck", "Face", "Accessory colour"]) {
     assert.match(lunaJs, new RegExp(`group\\("${group}"`));
   }
   assert.match(lunaJs, /Reset to the original Luna/);
-  assert.match(lunaJs, /inList\(HAIR, saved\.hair\)/);
+  assert.match(lunaJs, /Surprise me/);
+  assert.match(lunaJs, /if \(inList\(OPTIONS\[k\], saved\[k\]\)\) look\[k\] = saved\[k\];/);
+});
+
+// Load the avatar code (pure functions, no DOM) so it can be exercised directly.
+const avatar = (() => {
+  const code = lunaJs.slice(lunaJs.indexOf("  var HAIR = "), lunaJs.indexOf("  function prefersStill"));
+  const store = new Map();
+  const localStorage = { getItem: k => store.get(k) ?? null, setItem: (k, v) => store.set(k, String(v)) };
+  const api = new Function("localStorage", "AVATAR_KEY", `${code}; return { faceSvg, readLook, OPTIONS, DEFAULT_LOOK };`)(localStorage, "luneura-v4-luna-avatar");
+  return { ...api, store };
+})();
+
+test("Luna's face renders every option in every slot as well-formed SVG", () => {
+  const { faceSvg, OPTIONS, DEFAULT_LOOK } = avatar;
+  assert.deepEqual(OPTIONS.style.map(o => o[0]), ["short", "long", "curly", "braids", "ponytail", "bun"]);
+  const check = (look, label) => {
+    const svg = faceSvg(look, { animate: true });
+    assert.match(svg, /^<svg [^>]*>[\s\S]*<\/svg>$/, label);
+    assert.doesNotMatch(svg, /undefined|NaN|null/, label);
+    assert.equal((svg.match(/<g\b/g) || []).length, (svg.match(/<\/g>/g) || []).length, `${label}: groups balanced`);
+  };
+  for (const [key, list] of Object.entries(OPTIONS)) {
+    for (const [value] of list) for (const [style] of OPTIONS.style) check({ ...DEFAULT_LOOK, style, [key]: value }, `${key}=${value}/${style}`);
+  }
+});
+
+test("accessories can be combined, one per slot", () => {
+  const svg = avatar.faceSvg({ ...avatar.DEFAULT_LOOK, head: "beanie", glasses: "round", face: "freckles", ears: "studs", neck: "scarf", hairAcc: "bow" });
+  for (const mark of ['cx="50" cy="17"', 'cx="42" cy="54" r="7"', 'cx="34.5" cy="58.5"', 'cx="24.5" cy="64.5"', "M33 85 Q50 95 67 85", "M68 32 L57 25"]) {
+    assert.ok(svg.includes(mark), `missing ${mark}`);
+  }
+});
+
+test("looks saved with the old single accessory are carried over", () => {
+  const { readLook, store } = avatar;
+  store.set("luneura-v4-luna-avatar", JSON.stringify({ hair: "#1c1c1c", skin: "#d9a8a0", accessory: "glasses" }));
+  assert.equal(readLook().glasses, "round");
+  assert.equal(readLook().hairAcc, "none");
+  store.set("luneura-v4-luna-avatar", JSON.stringify({ accessory: "none" }));
+  assert.equal(readLook().hairAcc, "none");
+  store.set("luneura-v4-luna-avatar", JSON.stringify({ accessory: "beanie", hair: "<script>" }));
+  assert.equal(readLook().head, "beanie");
+  assert.equal(readLook().hair, avatar.DEFAULT_LOOK.hair);
+});
+
+test("the launcher blink and sway respect reduced motion", () => {
+  assert.match(lunaJs, /faceUri\(readLook\(\), \{ animate: !prefersStill\(\) \}\)/);
+  assert.match(lunaJs, /classList\.contains\("reduce-motion"\)/);
+  assert.match(lunaCss, /@media \(prefers-reduced-motion: no-preference\)[\s\S]*html:not\(\.reduce-motion\) \.luna-launcher \.luna-face/);
 });
 
 test("Luna can be switched off by clearing the agent id", () => {

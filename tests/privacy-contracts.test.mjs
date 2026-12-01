@@ -11,8 +11,11 @@ test("journal still offers device and session-only privacy modes", () => {
 });
 
 test("share builder does not automatically source full Journal entries", () => {
-  assert.match(source, /Your private Journal is not available here/);
-  assert.match(source, /journal pages.*never appears around the scrapbook automatically/is);
+  const candidates = source.match(/function scrapbookCandidates\(\)\{[\s\S]*?\n\}/);
+  assert.ok(candidates, "scrapbookCandidates() should exist");
+  assert.doesNotMatch(candidates[0], /journal-entries|journalEntries/i, "share candidates must not read Journal entries");
+  assert.match(source, /Nothing is selected by default/);
+  assert.match(source, /Full Journal text never appears around the scrapbook automatically/);
 });
 
 test("local data can be exported and cleared", () => {
@@ -25,4 +28,29 @@ test("persistent tools retain their established storage keys", () => {
   for (const key of ["luneura-v4-journal-entries", "luneura-v4-custom-flashcards", "luneura-v4-plan-days", "luneura-v4-kit"]) {
     assert.ok(source.includes(key), `missing ${key}`);
   }
+});
+
+test("escapeHTML neutralises markup in user text", () => {
+  const def = source.match(/function escapeHTML\(value=""\)\{[^\n]*\}/);
+  assert.ok(def, "escapeHTML should exist");
+  const escapeHTML = new Function(`${def[0]}; return escapeHTML;`)();
+  assert.equal(escapeHTML(`<img src=x onerror="a('b')">&`), "&lt;img src=x onerror=&quot;a(&#39;b&#39;)&quot;&gt;&amp;");
+  assert.equal(escapeHTML("</textarea>"), "&lt;/textarea&gt;");
+});
+
+test("user-written text is escaped wherever it is rendered as HTML", () => {
+  // Typed text (flashcards, journal pages, sticky notes, margin notes) must never be
+  // interpolated raw: "<3" or "a <b> c" would otherwise break or rewrite the page.
+  const raw = [
+    /\$\{card\.(title|text)\}/,
+    /\$\{c\.(title|text)\}/,
+    /\$\{noteText\(/,
+    /\$\{record\.note/,
+    /\$\{\(?e(ntry)?\.text\s*(\|\||\}|\)|\.slice)/,
+    /\$\{active\.text/,
+    /\$\{readJSON\("luneura-v4-story-notes"/,
+    /\$\{localStorage\.getItem\("luneura-v4-parent-notes"\)/,
+  ];
+  for (const pattern of raw) assert.doesNotMatch(source, pattern);
+  assert.match(source, /cardName=escapeHTML\(card\.title\), cardText=escapeHTML\(card\.text\)/);
 });

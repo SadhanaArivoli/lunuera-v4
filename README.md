@@ -8,7 +8,7 @@ Luneura does not diagnose, treat, or replace professional care. It is a support 
 
 This is an **ASDRP** project conducted under the **Sahar Jahanikia Lab**.
 
-**Editors:** Sadhana Arivoli, Lorem Ipsum, Lorem Ipsum
+**Editors:** Sadhana Arivoli
 
 ## What's inside
 
@@ -37,7 +37,7 @@ Luneura runs entirely client-side. There is no account, no server, and no analyt
 
 ## Tech stack
 
-Plain HTML, CSS, and vanilla JavaScript. No framework, no build step, no analytics; the only external service is the optional, consent-gated Luna agent. The optional 3D views use a local copy of three.js and `.glb` models built in Blender. The Blender source files are kept locally and are not included in this repository, so the models cannot be rebuilt from here.
+Plain HTML, CSS, and vanilla JavaScript. No framework, no build step, no analytics; the only external service is the optional, consent-gated Luna agent. The optional 3D views use a local copy of three.js and prebuilt `.glb` models in `assets/3d/`. The Blender build scripts described in `docs-coping-lab.md` and `docs-3d-scrapbook.md` (`blender-src/`) are not included in this repository.
 
 ## Running locally
 
@@ -47,18 +47,30 @@ python3 -m http.server 3021
 
 Then open `http://localhost:3021`.
 
+## Tests and cache-busting
+
+```bash
+npm test         # node --test suites (also run by GitHub Actions on every push)
+npm run stamp    # refresh the ?v= hashes on scripts/styles in index.html and demo/demo.html
+```
+
+Script and stylesheet links carry a `?v=` hash of the file's contents so browsers fetch new versions after a change. After editing a JS or CSS file, run `npm run stamp`; `npm test` fails if a stamp is out of date.
+
 ## Project structure
 
 ```
 luneura-v4/
-├── index.html          # Shell: header, nav, preferences panel
+├── index.html           # Shell: header, nav, preferences panel
 ├── app.js               # All routing, state, and rendering logic
 ├── styles.css            # Full design system and layout
 ├── assessment-bank.js    # Question banks for Notice Patterns
 ├── scrapbook3d.js        # 3D My Luneura book (see docs-3d-scrapbook.md)
 ├── lab/                  # Coping Skills Lab modules + styles (see docs-coping-lab.md)
-├── vendor/three/         # Local three.js (no CDN)
+├── luna/                 # Optional, consent-gated Luna voice/text guide
+├── demo/                 # Cinematic walkthrough (demo/demo.html)
+├── vendor/               # Local three.js and ElevenLabs widget (no CDN)
 ├── tests/                # node --test suites (npm test)
+├── tools/                # stamp-versions.mjs, build-character-vectors.sh
 └── assets/                # Static assets, including assets/3d/*.glb
 ```
 
