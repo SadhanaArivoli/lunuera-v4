@@ -1,0 +1,12 @@
+Copyright (c) 2026 the Luneura team. All rights reserved.
+
+The Luneura source code, writing, design, and illustrations in this repository
+may not be copied, modified, distributed, or used to build other products
+without written permission from the Luneura team.
+
+Third-party software included in this repository (three.js and the ElevenLabs
+conversational AI widget) is used under its own MIT license. See
+vendor/three/LICENSE and vendor/elevenlabs-convai/LICENSE, and
+THIRD_PARTY_NOTICES.md.
+
+To ask for permission, contact the people listed on the Trust page of the site.

@@ -61,3 +61,7 @@ luneura-v4/
 ├── tests/                # node --test suites (npm test)
 └── assets/                # Static assets, including assets/3d/*.glb
 ```
+
+## License
+
+All rights reserved by the Luneura team for now. See `LICENSE`. Third-party components keep their own licenses, listed in `THIRD_PARTY_NOTICES.md`.
