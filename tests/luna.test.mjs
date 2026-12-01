@@ -36,11 +36,25 @@ test("consent is session-only and the avatar look is device-only, both under the
 });
 
 test("Luna's look can be customized and is limited to known options", () => {
-  for (const group of ["Hair", "Skin", "Glow", "Expression", "Accessory"]) {
+  for (const group of ["Hair colour", "Hair style", "Skin", "Glow", "Expression", "Accessory"]) {
     assert.match(lunaJs, new RegExp(`group\\("${group}"`));
   }
   assert.match(lunaJs, /Reset to the original Luna/);
   assert.match(lunaJs, /inList\(HAIR, saved\.hair\)/);
+  assert.match(lunaJs, /inList\(STYLES, saved\.style\)/);
+});
+
+test("Luna's face renders every hair style and accessory as plain SVG", () => {
+  const faceSvg = new Function(`${lunaJs.slice(lunaJs.indexOf("  function hairBack"), lunaJs.indexOf("  function faceUri"))}; return faceSvg;`)();
+  const list = name => [...lunaJs.match(new RegExp(`var ${name} = (\\[.*\\]);`))[1].matchAll(/\["([a-z]+)"/g)].map(m => m[1]);
+  const styles = list("STYLES"), accessories = list("ACCESSORIES");
+  assert.deepEqual(styles, ["short", "long", "curly"]);
+  for (const style of styles) for (const accessory of accessories) {
+    const svg = faceSvg({ hair: "#a385c9", style, skin: "#d9a8a0", aura: "#a385c9", expression: "soft", accessory });
+    assert.match(svg, /^<svg [^>]*>[\s\S]*<\/svg>$/);
+    assert.doesNotMatch(svg, /undefined|NaN/, `${style}/${accessory}`);
+    assert.equal((svg.match(/<g\b/g) || []).length, (svg.match(/<\/g>/g) || []).length, `${style}/${accessory} groups balanced`);
+  }
 });
 
 test("Luna can be switched off by clearing the agent id", () => {

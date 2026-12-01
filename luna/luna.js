@@ -31,8 +31,9 @@
   var SKIN = [["#f3c98b", "Light"], ["#d9a8a0", "Rosy"], ["#c8893f", "Tan"], ["#8a5524", "Brown"], ["#4a2f24", "Deep"]];
   var AURA = [["#a385c9", "Lavender"], ["#7ec4a8", "Mint"], ["#7da8d4", "Sky"], ["#d8a5b3", "Rose"], ["#d6b85c", "Gold"]];
   var EXPRESSIONS = [["soft", "Soft smile"], ["calm", "Calm eyes"], ["focused", "Focused"], ["bright", "Bright"], ["thinking", "Thinking"]];
-  var ACCESSORIES = [["none", "None"], ["glasses", "Glasses"], ["headphones", "Headphones"], ["clip", "Hair clip"], ["stars", "Stars"]];
-  var DEFAULT_LOOK = { hair: "#a385c9", skin: "#d9a8a0", aura: "#a385c9", expression: "soft", accessory: "clip" };
+  var STYLES = [["short", "Short"], ["long", "Long"], ["curly", "Curly"]];
+  var ACCESSORIES = [["none", "None"], ["glasses", "Glasses"], ["headphones", "Headphones"], ["clip", "Hair clip"], ["bow", "Bow"], ["flower", "Flower"], ["headband", "Headband"], ["earrings", "Earrings"], ["stars", "Stars"]];
+  var DEFAULT_LOOK = { hair: "#a385c9", style: "long", skin: "#d9a8a0", aura: "#a385c9", expression: "soft", accessory: "clip" };
 
   function inList(list, value) {
     return list.some(function (item) { return item[0] === value; });
@@ -44,6 +45,7 @@
       var saved = JSON.parse(localStorage.getItem(AVATAR_KEY) || "null");
       if (saved) {
         if (inList(HAIR, saved.hair)) look.hair = saved.hair;
+        if (inList(STYLES, saved.style)) look.style = saved.style;
         if (inList(SKIN, saved.skin)) look.skin = saved.skin;
         if (inList(AURA, saved.aura)) look.aura = saved.aura;
         if (inList(EXPRESSIONS, saved.expression)) look.expression = saved.expression;
@@ -54,6 +56,44 @@
   }
   function writeLook(look) {
     try { localStorage.setItem(AVATAR_KEY, JSON.stringify(look)); } catch (e) { /* not saved; fine */ }
+  }
+
+  // Hair is drawn in layers: anything that falls behind the head first, then the
+  // head itself, then a half-circle "cap" on top with a fringe, then front strands.
+  function hairBack(style, color) {
+    if (style === "long") {
+      return '<path d="M21 52 C18 70 19 88 24 98 L76 98 C81 88 82 70 79 52 Z" fill="' + color + '"/>';
+    }
+    if (style === "curly") {
+      var out = '<g fill="' + color + '">';
+      for (var a = 150; a <= 390; a += 20) {
+        var r = a * Math.PI / 180;
+        out += '<circle cx="' + (50 + 28 * Math.cos(r)).toFixed(1) + '" cy="' + (54 + 27 * Math.sin(r)).toFixed(1) + '" r="8.5"/>';
+      }
+      out += '<circle cx="21" cy="68" r="8"/><circle cx="79" cy="68" r="8"/><circle cx="23" cy="78" r="7"/><circle cx="77" cy="78" r="7"/></g>';
+      return out;
+    }
+    return "";
+  }
+  function hairFront(style, color) {
+    if (style === "curly") {
+      var out = '<g fill="' + color + '"><path d="M25.5 43 C27.5 33 37 27.5 50 27.5 C63 27.5 72.5 33 74.5 43 Q50 37 25.5 43 Z"/>';
+      [29, 37, 45, 53, 61, 69].forEach(function (x, i) {
+        out += '<circle cx="' + x + '" cy="' + (i % 2 ? 40 : 42) + '" r="5.6"/>';
+      });
+      return out + "</g>";
+    }
+    // Half-circle cap with a soft side-swept fringe; sides stop above the ears.
+    var cap = '<path d="M22 56 C20.5 40 33 26.5 50 26.5 C67 26.5 79.5 40 78 56 C76.5 46 70 39.5 61 38.5 Q47 40 36 47 C30 49.5 25 52 22 56 Z" fill="' + color + '"/>';
+    if (style === "short") {
+      cap += '<path d="M21.6 48 C20.8 55 21.3 61 23.6 66 L28.4 64 C27.2 58 27.6 52 29.6 46 Z" fill="' + color + '"/>' +
+        '<path d="M78.4 48 C79.2 55 78.7 61 76.4 66 L71.6 64 C72.8 58 72.4 52 70.4 46 Z" fill="' + color + '"/>';
+    }
+    if (style === "long") {
+      cap += '<path d="M21.5 48 C19.5 64 20.5 78 25.5 90 L31.5 90 C27.5 77 27 63 30 46 Z" fill="' + color + '"/>' +
+        '<path d="M78.5 48 C80.5 64 79.5 78 74.5 90 L68.5 90 C72.5 77 73 63 70 46 Z" fill="' + color + '"/>';
+    }
+    return cap;
   }
 
   function faceSvg(look) {
@@ -67,9 +107,15 @@
     var s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="256" height="256">' +
       '<rect width="100" height="100" fill="#f7f3ff"/>' +
       '<circle cx="50" cy="50" r="45" fill="' + look.aura + '" opacity="0.18"/>' +
-      '<path d="M22 52 A28 28 0 0 1 78 52" stroke="' + look.hair + '" stroke-width="9" fill="none" stroke-linecap="round"/>' +
-      '<rect x="13" y="48" width="17" height="27" rx="8" fill="' + look.hair + '"/>' +
-      '<rect x="70" y="48" width="17" height="27" rx="8" fill="' + look.hair + '"/>' +
+      '<g transform="translate(0 -4)">' +
+      // shoulders and a simple top
+      '<path d="M13 108 C15 93 30 88 50 88 C70 88 85 93 87 108 Z" fill="' + look.aura + '"/>' +
+      '<path d="M41 88.5 Q50 95 59 88.5" stroke="#2b2440" stroke-opacity="0.18" stroke-width="2" fill="none" stroke-linecap="round"/>' +
+      hairBack(look.style, look.hair) +
+      // neck, ears, head
+      '<rect x="43" y="74" width="14" height="16" rx="6" fill="' + look.skin + '"/>' +
+      '<rect x="43" y="74" width="14" height="16" rx="6" fill="#2b2440" opacity="0.08"/>' +
+      '<circle cx="24.5" cy="60" r="4.6" fill="' + look.skin + '"/><circle cx="75.5" cy="60" r="4.6" fill="' + look.skin + '"/>' +
       '<circle cx="50" cy="56" r="26" fill="' + look.skin + '"/>';
     if (calm) {
       s += '<path d="M38 54 Q42 57 46 54" stroke="#2b2440" stroke-width="2.4" fill="none" stroke-linecap="round"/>' +
@@ -79,20 +125,35 @@
       if (bright) s += '<circle cx="43.2" cy="52.7" r="1" fill="#fff"/><circle cx="59.2" cy="52.7" r="1" fill="#fff"/>';
     }
     s += '<circle cx="37" cy="62" r="4.2" fill="#f2a9bf" opacity="0.75"/><circle cx="63" cy="62" r="4.2" fill="#f2a9bf" opacity="0.75"/>' +
-      '<path d="' + mouth + '" stroke="#2b2440" stroke-width="2.6" fill="none" stroke-linecap="round"/>';
-    if (look.accessory === "glasses") {
+      '<path d="' + mouth + '" stroke="#2b2440" stroke-width="2.6" fill="none" stroke-linecap="round"/>' +
+      hairFront(look.style, look.hair);
+    var a = look.accessory;
+    if (a === "glasses") {
       s += '<g stroke="#2b2440" stroke-width="2.4" fill="none" opacity="0.88"><circle cx="42" cy="54" r="8"/><circle cx="58" cy="54" r="8"/></g>';
-    } else if (look.accessory === "headphones") {
-      s += '<g fill="none" stroke="' + accent + '" stroke-width="4" stroke-linecap="round"><path d="M26 48 A24 24 0 0 1 74 48"/>' +
-        '<rect x="20" y="48" width="9" height="18" rx="4" fill="' + accent + '" stroke="none"/>' +
-        '<rect x="71" y="48" width="9" height="18" rx="4" fill="' + accent + '" stroke="none"/></g>';
-    } else if (look.accessory === "clip") {
+    } else if (a === "headphones") {
+      s += '<g fill="none" stroke="' + accent + '" stroke-width="4" stroke-linecap="round"><path d="M24 50 C24 32 36 23 50 23 C64 23 76 32 76 50"/>' +
+        '<rect x="18" y="50" width="10" height="19" rx="4.5" fill="' + accent + '" stroke="none"/>' +
+        '<rect x="72" y="50" width="10" height="19" rx="4.5" fill="' + accent + '" stroke="none"/></g>';
+    } else if (a === "clip") {
       s += '<g transform="rotate(-14 34 36)"><rect x="28" y="31" width="18" height="8" rx="4" fill="' + accent + '"/><circle cx="47" cy="35" r="3" fill="#fff" opacity="0.82"/></g>';
-    } else if (look.accessory === "stars") {
+    } else if (a === "stars") {
       s += '<g fill="' + accent + '" opacity="0.9"><path d="M29 32 L31 37 L36 39 L31 41 L29 46 L27 41 L22 39 L27 37 Z"/>' +
         '<path d="M72 31 L73.5 34.5 L77 36 L73.5 37.5 L72 41 L70.5 37.5 L67 36 L70.5 34.5 Z"/></g>';
+    } else if (a === "bow") {
+      s += '<g transform="rotate(12 68 32)" fill="' + accent + '"><path d="M68 32 L57 25 Q55 32 57 39 Z"/><path d="M68 32 L79 25 Q81 32 79 39 Z"/><circle cx="68" cy="32" r="3.4" fill="#f2a9bf"/></g>';
+    } else if (a === "flower") {
+      s += '<g fill="#f2a9bf">';
+      for (var p = 0; p < 5; p++) {
+        var t = (p * 72 - 90) * Math.PI / 180;
+        s += '<circle cx="' + (68 + 4.2 * Math.cos(t)).toFixed(1) + '" cy="' + (33 + 4.2 * Math.sin(t)).toFixed(1) + '" r="3.4"/>';
+      }
+      s += '<circle cx="68" cy="33" r="2.6" fill="#f2c84b"/></g>';
+    } else if (a === "earrings") {
+      s += '<g fill="none" stroke="#d6b85c" stroke-width="1.8"><circle cx="24.5" cy="68" r="3"/><circle cx="75.5" cy="68" r="3"/></g>';
+    } else if (a === "headband") {
+      s += '<path d="M24.5 49 C27 35 37.5 29.5 50 29.5 C62.5 29.5 73 35 75.5 49" stroke="' + accent + '" stroke-width="4.2" fill="none" stroke-linecap="round"/>';
     }
-    return s + "</svg>";
+    return s + "</g></svg>";
   }
   function faceUri(look) {
     // encodeURIComponent leaves ( ) ' ! * alone; the widget puts this address
@@ -332,7 +393,8 @@
       wrap.appendChild(row);
       panel.appendChild(wrap);
     }
-    group("Hair", "hair", HAIR, true);
+    group("Hair colour", "hair", HAIR, true);
+    group("Hair style", "style", STYLES, false);
     group("Skin", "skin", SKIN, true);
     group("Glow", "aura", AURA, true);
     group("Expression", "expression", EXPRESSIONS, false);
