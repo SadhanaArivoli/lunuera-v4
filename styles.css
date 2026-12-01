@@ -1807,7 +1807,6 @@ html.reduce-motion .hm-breath-disc,html.reduce-motion .hm-flip-inner{transition:
 .audience-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .audience-actions button { min-height: 44px; padding: 10px 16px; border: 1px solid var(--ink); border-radius: 999px; background: transparent; color: var(--ink); font: inherit; cursor: pointer; }
 
-.team-list { margin: 8px 0 12px; padding-left: 20px; line-height: 1.7; }
 
 .team-list { margin: 10px 0 0; padding: 0; list-style: none; }
 .team-list li { display: grid; grid-template-columns: minmax(150px, 1.1fr) minmax(150px, 1.3fr) minmax(180px, 1.6fr); gap: 4px 16px; padding: 10px 0; border-top: 1px solid var(--line); }
