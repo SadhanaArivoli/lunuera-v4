@@ -31,7 +31,7 @@
   var SKIN = [["#f3c98b", "Light"], ["#d9a8a0", "Rosy"], ["#c8893f", "Tan"], ["#8a5524", "Brown"], ["#4a2f24", "Deep"]];
   var AURA = [["#a385c9", "Lavender"], ["#7ec4a8", "Mint"], ["#7da8d4", "Sky"], ["#d8a5b3", "Rose"], ["#d6b85c", "Gold"]];
   var EXPRESSIONS = [["soft", "Soft smile"], ["calm", "Calm eyes"], ["focused", "Focused"], ["bright", "Bright"], ["thinking", "Thinking"]];
-  var STYLES = [["short", "Short"], ["long", "Long"], ["curly", "Curly"]];
+  var STYLES = [["short", "Short"], ["long", "Long"], ["curly", "Curly"], ["braids", "Two braids"], ["ponytail", "Ponytail"], ["bun", "Bun"]];
   var ACCESSORIES = [["none", "None"], ["glasses", "Glasses"], ["headphones", "Headphones"], ["clip", "Hair clip"], ["bow", "Bow"], ["flower", "Flower"], ["headband", "Headband"], ["earrings", "Earrings"], ["stars", "Stars"]];
   var DEFAULT_LOOK = { hair: "#a385c9", style: "long", skin: "#d9a8a0", aura: "#a385c9", expression: "soft", accessory: "clip" };
 
@@ -67,6 +67,15 @@
     if (style === "short") {
       return '<path d="M21 52 C19.5 64 20 74 23 81 Q50 86 77 81 C80 74 80.5 64 79 52 Z" fill="' + color + '"/>';
     }
+    if (style === "ponytail") {
+      // a high ponytail swinging out from behind the right side of the head
+      return '<path d="M64 31 C80 24 91 40 88 60 C86.5 72 82 80 76 84 C80.5 70 80.5 52 70 41 Z" fill="' + color + '"/>' +
+        '<path d="M64 31 C80 24 91 40 88 60" stroke="#2b2440" stroke-opacity="0.12" stroke-width="1.6" fill="none"/>';
+    }
+    if (style === "bun") {
+      return '<circle cx="50" cy="22" r="10.5" fill="' + color + '"/>' +
+        '<path d="M42.5 18 Q50 13.5 57.5 18" stroke="#2b2440" stroke-opacity="0.14" stroke-width="1.6" fill="none" stroke-linecap="round"/>';
+    }
     if (style === "curly") {
       var out = '<g fill="' + color + '">';
       for (var a = 150; a <= 390; a += 20) {
@@ -88,6 +97,18 @@
     }
     // Half-circle cap with a soft side-swept fringe; sides stop above the ears.
     var cap = '<path d="M22 56 C20.5 40 33 26.5 50 26.5 C67 26.5 79.5 40 78 56 C76.5 46 70 39.5 61 38.5 Q47 40 36 47 C30 49.5 25 52 22 56 Z" fill="' + color + '"/>';
+    if (style === "braids") {
+      [21.5, 78.5].forEach(function (x) {
+        for (var i = 0; i < 6; i++) {
+          cap += '<ellipse cx="' + (x + (i % 2 ? 0.9 : -0.9)) + '" cy="' + (60 + i * 6) + '" rx="5" ry="4" fill="' + color + '"/>' +
+            '<path d="M' + (x - 3.6) + ' ' + (61.5 + i * 6) + ' Q' + x + ' ' + (64 + i * 6) + ' ' + (x + 3.6) + ' ' + (61.5 + i * 6) + '" stroke="#2b2440" stroke-opacity="0.16" stroke-width="1.2" fill="none"/>';
+        }
+        cap += '<rect x="' + (x - 3.4) + '" y="93" width="6.8" height="3.4" rx="1.7" fill="#8465af"/>' +
+          '<path d="M' + (x - 3) + ' 96 L' + x + ' 102 L' + (x + 3) + ' 96 Z" fill="' + color + '"/>';
+      });
+    }
+    if (style === "ponytail") cap += '<circle cx="66" cy="31.5" r="3.4" fill="#8465af"/>';
+    if (style === "bun") cap += '<rect x="44" y="25" width="12" height="3.4" rx="1.7" fill="#8465af"/>';
     if (style === "short") {
       // neck-length bob: side pieces cover the ears and curve in just below the jaw
       cap += '<path d="M21.2 47 C18.8 58 19.4 71 23 79 Q27.5 82 32 79.5 C28.6 70 27.8 58 29.6 46 Z" fill="' + color + '"/>' +

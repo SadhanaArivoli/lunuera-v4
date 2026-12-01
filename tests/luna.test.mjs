@@ -48,7 +48,7 @@ test("Luna's face renders every hair style and accessory as plain SVG", () => {
   const faceSvg = new Function(`${lunaJs.slice(lunaJs.indexOf("  function hairBack"), lunaJs.indexOf("  function faceUri"))}; return faceSvg;`)();
   const list = name => [...lunaJs.match(new RegExp(`var ${name} = (\\[.*\\]);`))[1].matchAll(/\["([a-z]+)"/g)].map(m => m[1]);
   const styles = list("STYLES"), accessories = list("ACCESSORIES");
-  assert.deepEqual(styles, ["short", "long", "curly"]);
+  assert.deepEqual(styles, ["short", "long", "curly", "braids", "ponytail", "bun"]);
   for (const style of styles) for (const accessory of accessories) {
     const svg = faceSvg({ hair: "#a385c9", style, skin: "#d9a8a0", aura: "#a385c9", expression: "soft", accessory });
     assert.match(svg, /^<svg [^>]*>[\s\S]*<\/svg>$/);
