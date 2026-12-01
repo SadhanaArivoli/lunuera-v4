@@ -54,3 +54,13 @@ test("user-written text is escaped wherever it is rendered as HTML", () => {
   for (const pattern of raw) assert.doesNotMatch(source, pattern);
   assert.match(source, /cardName=escapeHTML\(card\.title\), cardText=escapeHTML\(card\.text\)/);
 });
+
+test("dark mode is an opt-in Make-this-easier switch saved on this device", async () => {
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
+  assert.match(html, /<input type="checkbox" id="dark-mode"/);
+  assert.match(html, /localStorage\.getItem\("luneura-v4-dark-mode"\) === "true"/);
+  assert.match(source, /\["dark-mode", "dark-mode"\]/);
+  assert.match(css, /html\.dark-mode \{ filter:/);
+  assert.match(css, /html\.reduce-motion #scene-main\.scene-enter > \* \{ animation: none; \}/);
+});

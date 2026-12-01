@@ -1509,7 +1509,7 @@ function home() {
   const activeNeed = homeFlows?.panel(homeNeedOpen);
   const triedItem = KIT_ITEMS.find(item => item.id === homeTryItem);
   const tryKitCard = `<div class="hm-peek-card hm-peek-kit hm-try-card">
-            <div class="hm-peek-head"><h3>Support kit</h3><span class="hm-peek-tag">Try it · nothing saved</span></div>
+            <div class="hm-peek-head"><h3>Support kit</h3></div>
             <p class="hm-try-hint">Tap a support to tuck it in.</p>
             <div class="hm-try-chips">${HOME_TRY_ITEMS.map(([id, label]) => `<button class="hm-try-chip ${homeTryItem === id ? "is-in" : ""}" data-home-try="${id}" aria-pressed="${homeTryItem === id}">${homeTryItem === id ? "✓ " : ""}${label}</button>`).join("")}</div>
             <div class="hm-try-result" aria-live="polite">${triedItem ? `<p><b>${escapeHTML(triedItem.name)}</b> might help when: ${escapeHTML(triedItem.when)}</p><button class="hm-try-link" data-route="coping">See the evidence and build my kit →</button>` : `<p class="hm-try-empty">Each one comes with what it is, when it helps, and when it might not.</p>`}</div>
@@ -1519,13 +1519,13 @@ function home() {
   const stackCount = Math.min(8, entries.length + kit.length + (planText ? 1 : 0) + readJSON("luneura-v4-custom-flashcards", []).length + personalKnowledge().length);
   const planDay = HOME_PLAN_DAYS[homePlanDay] || HOME_PLAN_DAYS[1];
   const planTryCard = `<div class="hm-peek-card hm-peek-plan hm-try-card">
-            <div class="hm-peek-head"><h3>Planner</h3><span class="hm-peek-tag">Try it · nothing saved</span></div>
+            <div class="hm-peek-head"><h3>Planner</h3></div>
             <div class="hm-day-row" role="group" aria-label="Pick a day to see its note">${HOME_PLAN_DAYS.map(([name, letter], i) => `<button class="hm-day ${i === homePlanDay ? "is-on" : ""}" data-home-plan-day="${i}" aria-pressed="${i === homePlanDay}" aria-label="${name}"><b>${letter}</b><i></i></button>`).join("")}</div>
             <p class="hm-sticky" aria-live="polite"><b>${planDay[0]}:</b> ${escapeHTML(planDay[2])}</p>
             <button class="hm-try-link" data-route="plan">Open the planner →</button>
           </div>`;
   const journalTryCard = `<div class="hm-peek-card hm-peek-journal hm-try-card">
-            <div class="hm-peek-head"><h3>Journal</h3><span class="hm-peek-tag">Try it · nothing saved</span></div>
+            <div class="hm-peek-head"><h3>Journal</h3></div>
             <label class="hm-journal-try"><span>Add a line to three example entries and watch the words update.</span><textarea data-home-journal-demo maxlength="140" rows="2" placeholder="Start anywhere. Fragments count.">${escapeHTML(homeJournalDraft)}</textarea></label>
             <div class="hm-words" role="group" aria-label="Words that come up often in the examples">${homeJournalWordsInner(homeJournalDraft)}</div>
             <small>Words that repeat · not an interpretation</small>
@@ -1563,6 +1563,7 @@ function home() {
         </div>
         <svg class="home-book-connectors" aria-hidden="true"></svg>
         <div class="home-book-previews" aria-label="A preview of what your scrapbook can contain">
+          <p class="hm-try-note">Try anything in these cards. Nothing is saved until you open a space.</p>
           ${plannerPeek.example ? planTryCard : `<button class="hm-peek-card hm-peek-plan" data-route="plan">
             <div class="hm-peek-head"><h3>Planner</h3>${plannerPeek.example ? `<span class="hm-peek-tag">Example preview</span>` : `<span class="hm-peek-tag is-yours">Your saved data</span>`}</div>
             <div class="hm-mini-calendar" aria-hidden="true"><b>M</b><b>T</b><b>W</b><b>T</b><b>F</b><i></i><i></i><i class="has-note"></i><i></i><i></i></div>
@@ -2036,6 +2037,7 @@ function render(route, announce = true) {
   }
   if (window.speechSynthesis) window.speechSynthesis.cancel();
   setReadAloudState("idle");
+  main.classList.remove("scene-enter"); void main.offsetWidth; main.classList.add("scene-enter");
   main.innerHTML = routes[currentRoute]();
   if (CREDIT_PLACES.has(currentRoute)) { const credit = pageCredit(currentRoute), anchor = main.querySelector(".return-home"); if (anchor) anchor.insertAdjacentHTML("beforebegin", credit); else main.insertAdjacentHTML("beforeend", credit); }
   applyLanguage();
@@ -2910,7 +2912,7 @@ document.querySelectorAll("[data-customize]").forEach(button => button.addEventL
   applyAppearance();
   live.textContent = "Accent color updated";
 }));
-[["calmer-colors", "calmer-colors"], ["larger-text", "larger-text"], ["higher-contrast", "higher-contrast"], ["reduce-motion", "reduce-motion"]].forEach(([id, className]) => {
+[["calmer-colors", "calmer-colors"], ["larger-text", "larger-text"], ["higher-contrast", "higher-contrast"], ["reduce-motion", "reduce-motion"], ["dark-mode", "dark-mode"]].forEach(([id, className]) => {
   const input = document.querySelector(`#${id}`);
   const savedRaw = localStorage.getItem(`luneura-v4-${id}`);
   const osReduced = id === "reduce-motion" && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;

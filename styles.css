@@ -1847,3 +1847,48 @@ p, li, dd, label, summary { line-height: 1.55; }
 /* italics are harder to read; keep them only for quotations and the user's own Journal */
 body *:not(#journal-text):not(blockquote):not(blockquote *):not(q):not(cite) { font-style: normal; }
 h1, h2, h3 { line-height: 1.15; }
+
+/* ==== Calmer, more consistent look (keep after the type block) ========================= */
+
+/* 1 + 5. Gentler headlines, one size per header type */
+#scene-main .home-intro h1 { font-size: clamp(40px, 5.2vw, 60px); font-weight: 600; line-height: 1.06; }
+#scene-main .exp-head h1 { font-size: clamp(32px, 4.2vw, 50px); font-weight: 600; line-height: 1.08; }
+#scene-main .exp-head .exp-lede { max-width: 62ch; }
+
+/* 2. One shape for actions: pills. Primary = filled, secondary = outlined. */
+#scene-main :is(.primary-action, .home-manage-cta, .sb-open-book, .primary) {
+  border-radius: 999px; font-weight: 700; min-height: 44px; padding-inline: 22px;
+}
+#scene-main :is(.home-watch-intro, .home-story-open, .story-shuffle, .research-more-button) {
+  border-radius: 999px; font-weight: 700; min-height: 40px; border-width: 1.5px;
+}
+#scene-main :is(.chip, .plan-chip) { border-radius: 999px; }
+
+/* 3. One note instead of a badge on every home card */
+.hm-try-note { grid-column: 1 / -1; margin: 0 0 4px; color: var(--muted, #5d6b69); font-size: 14px; }
+
+/* 4. Lighter frames so content sits higher on the page */
+.research-monitor { padding: 26px 28px 30px; border-radius: 26px; background: #2a2d29; }
+
+/* 6. Calmer card colours on the home page */
+.hm-peek-card { background-image: linear-gradient(rgba(255, 253, 247, 0.4), rgba(255, 253, 247, 0.4)); }
+
+/* 8. Mobile bar: short labels on one line (English only; other languages keep their words) */
+@media (max-width: 900px) {
+  html[lang^="en"] .site-header nav button[data-short] { font-size: 0 !important; white-space: nowrap; }
+  html[lang^="en"] .site-header nav button[data-short]::after { content: attr(data-short); font-size: 12.5px; }
+}
+
+/* 9. One clear focus ring everywhere */
+:focus-visible { outline: 3px solid var(--sea-glass-deep, #3f6966) !important; outline-offset: 2px !important; }
+
+/* 10. Spaces fade in softly when opened */
+@keyframes scene-enter { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+#scene-main.scene-enter > * { animation: scene-enter 0.22s ease-out both; }
+html.reduce-motion #scene-main.scene-enter > * { animation: none; }
+@media (prefers-reduced-motion: reduce) { #scene-main.scene-enter > * { animation: none; } }
+
+/* 7. Dark mode (Make this easier). The page is inverted to a soft charcoal; photos,
+   illustrations rendered as images, video and 3D are flipped back so they look normal. */
+html.dark-mode { filter: invert(0.9) hue-rotate(180deg); background: #fff; }
+html.dark-mode :is(img, video, canvas, picture, iframe, elevenlabs-convai) { filter: invert(1) hue-rotate(180deg); }
