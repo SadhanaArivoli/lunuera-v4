@@ -6,3 +6,7 @@ node_modules/
 
 backups/
 package-lock.json
+
+# archives and local screenshots
+*.zip
+verification/
