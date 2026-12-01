@@ -99,6 +99,9 @@
     var cap = '<path d="M22 56 C20.5 40 33 26.5 50 26.5 C67 26.5 79.5 40 78 56 C76.5 46 70 39.5 61 38.5 Q47 40 36 47 C30 49.5 25 52 22 56 Z" fill="' + color + '"/>';
     if (style === "braids") {
       [21.5, 78.5].forEach(function (x) {
+        // hair gathered from the cap, down over the ear, into the top of the braid
+        var o = x < 50 ? 1 : -1;
+        cap += '<path d="M' + (x + o * 0.3) + ' 44 C' + (x - o * 1.6) + ' 50 ' + (x - o * 2.2) + ' 56 ' + (x - o * 3) + ' 61 L' + (x + o * 4.6) + ' 61 C' + (x + o * 5.2) + ' 55 ' + (x + o * 6.2) + ' 50 ' + (x + o * 8.6) + ' 44 Z" fill="' + color + '"/>';
         for (var i = 0; i < 6; i++) {
           cap += '<ellipse cx="' + (x + (i % 2 ? 0.9 : -0.9)) + '" cy="' + (60 + i * 6) + '" rx="5" ry="4" fill="' + color + '"/>' +
             '<path d="M' + (x - 3.6) + ' ' + (61.5 + i * 6) + ' Q' + x + ' ' + (64 + i * 6) + ' ' + (x + 3.6) + ' ' + (61.5 + i * 6) + '" stroke="#2b2440" stroke-opacity="0.16" stroke-width="1.2" fill="none"/>';
